@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>날씨 3파 × 12유형 연애·인간관계 테스트 | Weather 3-Wave Test</title>
-  <meta name="description" content="썬파·윈파·미파 3가지 날씨 기류와 12가지 세부 유형으로 알아보는 나의 연애·인간관계 스타일 테스트 (한국어/영어 지원)" />
+  <title>날씨 3파 × 12유형 연애·인간관계 테스트 | 감정·기상 연구소</title>
+  <meta name="description" content="썬파(직진)·윈파(유연)·미파(신중) 3가지 날씨 기류와 12가지 세부 유형으로 알아보는 연애·인간관계 테스트. 25문항 분석, 12유형 도감, 3×3 밈 조합표와 소감 남기기를 제공합니다." />
 
-  <!-- Open Graph (카카오톡·SNS 공유 미리보기) -->
+  <!-- Open Graph -->
   <meta property="og:type" content="website" />
   <meta property="og:title" content="날씨 3파 × 12유형 연애·인간관계 테스트" />
   <meta property="og:description" content="나는 썬파(직진), 윈파(유연), 미파(신중) 중 어떤 날씨일까? 25문항으로 내 관계 온도와 12유형을 확인해 보세요." />
@@ -23,21 +23,15 @@
       --primary: #FF6B35;
       --primary-hover: #E8590C;
 
-      /* 썬파 */
       --sun-main: #FF8A00;
-      --sun-sub: #FFB800;
       --sun-bg: #FFF4E6;
       --sun-badge: #E8590C;
 
-      /* 윈파 */
       --wind-main: #15AABF;
-      --wind-sub: #38D9A9;
       --wind-bg: #E3FAFC;
       --wind-badge: #0C8599;
 
-      /* 미파 */
       --mist-main: #748FFC;
-      --mist-sub: #9775FA;
       --mist-bg: #EDF2FF;
       --mist-badge: #4263EB;
     }
@@ -47,13 +41,14 @@
       margin: 0;
       padding: 0;
       word-break: keep-all;
+      overflow-wrap: break-word;
     }
 
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
       background-color: var(--bg);
       color: var(--text);
-      line-height: 1.6;
+      line-height: 1.65;
       -webkit-font-smoothing: antialiased;
     }
 
@@ -62,46 +57,57 @@
       text-decoration: none;
     }
 
-    /* 상단 내비게이션 & 국기 언어 선택기 */
+    /* 상단 헤더 */
     header {
       position: sticky;
       top: 0;
       z-index: 50;
-      background: rgba(250, 249, 246, 0.94);
+      background: rgba(250, 249, 246, 0.95);
       backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--border);
     }
 
     .nav-wrap {
-      max-width: 860px;
+      max-width: 880px;
       margin: 0 auto;
       padding: 12px 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 12px;
+      flex-wrap: wrap;
     }
 
     .brand {
       font-weight: 800;
-      font-size: 1.02rem;
+      font-size: 1rem;
       color: var(--text);
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 8px;
       cursor: pointer;
+    }
+
+    .brand-sub-tag {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--sun-badge);
+      background: var(--sun-bg);
+      padding: 2px 8px;
+      border-radius: 999px;
     }
 
     .nav-right {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
       flex-wrap: wrap;
     }
 
     .nav-tabs {
       display: flex;
       gap: 6px;
+      flex-wrap: wrap;
     }
 
     .nav-tab {
@@ -110,9 +116,10 @@
       color: var(--text-sub);
       padding: 7px 13px;
       border-radius: 999px;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       font-weight: 700;
       cursor: pointer;
+      transition: all 0.15s ease;
     }
 
     .nav-tab.active {
@@ -121,37 +128,50 @@
       border-color: var(--text);
     }
 
-    .lang-switcher {
+    /* 듀오링고 스타일 국기 전환 버튼 */
+    .flag-switcher {
       display: inline-flex;
-      background: #EFECE6;
-      padding: 3px;
+      align-items: center;
+      gap: 6px;
+      background: #F2EFE9;
+      padding: 4px;
       border-radius: 999px;
       border: 1px solid var(--border);
     }
 
-    .lang-btn {
-      border: none;
+    .flag-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 2px solid transparent;
       background: transparent;
-      padding: 5px 10px;
-      border-radius: 999px;
-      font-size: 0.82rem;
-      font-weight: 800;
-      color: var(--text-sub);
-      cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 4px;
+      justify-content: center;
+      cursor: pointer;
+      opacity: 0.58;
+      transform: scale(0.94);
+      transition: all 0.16s ease;
+      padding: 0;
+      overflow: hidden;
     }
 
-    .lang-btn.active {
+    .flag-btn:hover {
+      opacity: 0.9;
+      transform: scale(1);
+    }
+
+    .flag-btn.active {
+      opacity: 1;
       background: #FFFFFF;
-      color: var(--text);
-      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+      border-color: var(--primary);
+      transform: scale(1.04);
+      box-shadow: 0 3px 10px rgba(255, 107, 53, 0.22);
     }
 
-    /* 메인 컨테이너 */
+    /* 메인 레이아웃 */
     main {
-      max-width: 860px;
+      max-width: 880px;
       margin: 0 auto;
       padding: 24px 16px 56px;
     }
@@ -173,7 +193,7 @@
       margin-bottom: 20px;
     }
 
-    /* 인트로 히어로 */
+    /* 히어로 */
     .hero {
       text-align: center;
       padding: 36px 20px;
@@ -182,7 +202,7 @@
     .hero-pill {
       display: inline-block;
       background: #FFF0E8;
-      color: #E8590C;
+      color: var(--sun-badge);
       font-weight: 800;
       font-size: 0.82rem;
       padding: 6px 14px;
@@ -199,8 +219,8 @@
 
     .hero p {
       color: var(--text-sub);
-      font-size: 1rem;
-      max-width: 560px;
+      font-size: 0.98rem;
+      max-width: 580px;
       margin: 0 auto 24px;
     }
 
@@ -208,7 +228,7 @@
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 12px;
-      max-width: 540px;
+      max-width: 560px;
       margin: 0 auto 26px;
     }
 
@@ -224,7 +244,7 @@
     }
 
     .wave-mini-card:hover {
-      transform: translateY(-5px);
+      transform: translateY(-4px);
     }
 
     .wave-mini-card.sun { background: var(--sun-bg); border-color: #FFD8A8; }
@@ -250,10 +270,10 @@
       background: var(--primary);
       color: #FFFFFF;
       font-weight: 800;
-      font-size: 1.02rem;
+      font-size: 1rem;
       border: none;
       border-radius: 16px;
-      padding: 16px 28px;
+      padding: 15px 26px;
       cursor: pointer;
       min-width: 210px;
     }
@@ -274,16 +294,15 @@
       background: #F1EFEA;
       color: var(--text);
       font-weight: 700;
-      font-size: 0.94rem;
+      font-size: 0.92rem;
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 14px 18px;
+      padding: 13px 18px;
       cursor: pointer;
     }
 
-    /* 설명 & 비교 섹션 */
     .section-title {
-      font-size: 1.25rem;
+      font-size: 1.24rem;
       font-weight: 800;
       margin-bottom: 6px;
       text-align: center;
@@ -300,7 +319,6 @@
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
       gap: 12px;
-      margin-bottom: 8px;
     }
 
     .feature-box {
@@ -313,13 +331,14 @@
 
     .feature-box strong {
       display: block;
-      font-size: 0.96rem;
+      font-size: 0.95rem;
       margin-bottom: 4px;
     }
 
     .feature-box span {
       font-size: 0.84rem;
       color: var(--text-sub);
+      display: block;
     }
 
     .compare-grid {
@@ -387,14 +406,14 @@
       font-size: 0.9rem;
     }
 
-    /* 후기 섹션 */
+    /* 참여자 소감 카드 */
     .review-header-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 8px;
-      margin-bottom: 14px;
+      margin-bottom: 16px;
     }
 
     .review-badge-info {
@@ -512,7 +531,7 @@
     }
 
     .q-title {
-      font-size: 1.28rem;
+      font-size: 1.25rem;
       font-weight: 800;
       margin-bottom: 20px;
     }
@@ -531,7 +550,7 @@
       border: 2px solid var(--border);
       border-radius: 16px;
       padding: 16px 18px;
-      font-size: 0.98rem;
+      font-size: 0.96rem;
       font-weight: 700;
       color: var(--text);
       cursor: pointer;
@@ -566,7 +585,7 @@
       width: 92px;
       height: 92px;
       border-radius: 50%;
-      background: rgba(255, 255, 255, 0.88);
+      background: rgba(255, 255, 255, 0.9);
       margin: 0 auto 14px;
       display: flex;
       align-items: center;
@@ -585,14 +604,14 @@
     }
 
     .result-code-title {
-      font-size: 2.05rem;
+      font-size: 2rem;
       font-weight: 900;
       line-height: 1.2;
       margin-bottom: 6px;
     }
 
     .result-sub-title {
-      font-size: 1.04rem;
+      font-size: 1.02rem;
       font-weight: 800;
       color: var(--text);
       margin-bottom: 12px;
@@ -610,7 +629,7 @@
     }
 
     .result-catchphrase {
-      font-size: 1rem;
+      font-size: 0.98rem;
       font-weight: 700;
       color: var(--text-sub);
     }
@@ -676,7 +695,7 @@
       color: var(--text-sub);
     }
 
-    /* 결과 화면 소감 작성 & 인스타 태그 칩 */
+    /* 결과 화면 소감 작성 & 태그 칩 */
     .review-form-box {
       background: #FAF9F6;
       border: 1px solid var(--border);
@@ -777,7 +796,7 @@
     }
 
     .dex-card:hover {
-      transform: translateY(-5px);
+      transform: translateY(-4px);
     }
 
     .dex-icon-wrap {
@@ -800,7 +819,7 @@
     }
 
     .dex-name {
-      font-size: 1.18rem;
+      font-size: 1.15rem;
       font-weight: 900;
       margin-bottom: 2px;
     }
@@ -827,15 +846,16 @@
       color: var(--text-sub);
     }
 
-    /* 밈 조합표 */
+    /* 밈 조합표 & 표 아래 상세 설명 */
     .meme-table-wrap {
       overflow-x: auto;
+      margin-bottom: 22px;
     }
 
     table.meme-table {
       width: 100%;
       border-collapse: collapse;
-      min-width: 540px;
+      min-width: 560px;
       background: #FFFFFF;
       border-radius: 16px;
       overflow: hidden;
@@ -854,7 +874,51 @@
       font-weight: 800;
     }
 
-    /* 푸터 및 안내 섹션 */
+    .diag-header {
+      background: linear-gradient(135deg, #273043 0%, #3E4C66 100%);
+      color: #FFFFFF;
+      font-weight: 800;
+      line-height: 1.35;
+    }
+
+    .chip-pill {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #F3F1EC;
+      color: var(--text-sub);
+      margin-top: 6px;
+    }
+
+    .combo-detail-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .combo-detail-card {
+      background: #FAF9F6;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+    }
+
+    .combo-detail-card strong {
+      display: block;
+      font-size: 0.95rem;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+
+    .combo-detail-card p {
+      font-size: 0.87rem;
+      color: var(--text-sub);
+    }
+
+    /* 안내 문서 & 푸터 */
     .info-docs {
       margin-top: 28px;
       display: grid;
@@ -879,7 +943,7 @@
     }
 
     footer {
-      max-width: 860px;
+      max-width: 880px;
       margin: 0 auto;
       padding: 24px 16px 40px;
       border-top: 1px solid var(--border);
@@ -906,7 +970,6 @@
       text-decoration: underline;
     }
 
-    /* 모달 */
     .modal-backdrop {
       display: none;
       position: fixed;
@@ -943,6 +1006,9 @@
       .compare-grid {
         grid-template-columns: 1fr;
       }
+      .wave-icons-row {
+        gap: 8px;
+      }
       .nav-wrap {
         flex-direction: column;
         align-items: stretch;
@@ -956,16 +1022,44 @@
 <body>
   <header>
     <div class="nav-wrap">
-      <div class="brand" id="ui-brand" onclick="switchTab('test')">☀️ 날씨 3파 × 12유형</div>
+      <div class="brand" id="ui-brand" onclick="switchTab('test')">날씨 3파 × 12유형</div>
       <div class="nav-right">
         <div class="nav-tabs">
           <button class="nav-tab active" id="tab-test" onclick="switchTab('test')">테스트</button>
           <button class="nav-tab" id="tab-dex" onclick="switchTab('dex')">12유형 도감</button>
           <button class="nav-tab" id="tab-meme" onclick="switchTab('meme')">밈 조합표</button>
         </div>
-        <div class="lang-switcher" role="group" aria-label="Language Switcher">
-          <button type="button" class="lang-btn active" id="lang-ko" onclick="setLanguage('ko')">🇰🇷 KR</button>
-          <button type="button" class="lang-btn" id="lang-en" onclick="setLanguage('en')">🇺🇸 EN</button>
+
+        <!-- 듀오링고 스타일 국기 아이콘 전환 -->
+        <div class="flag-switcher" role="group" aria-label="Language Flag Switcher">
+          <button type="button" class="flag-btn active" id="flag-ko" onclick="setLanguage('ko')" title="한국어 (Korean)" aria-label="한국어">
+            <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="11" fill="#FFFFFF" stroke="#D8D4CC" stroke-width="1"/>
+              <path d="M12 5A7 7 0 0 1 12 19A3.5 3.5 0 0 1 12 12A3.5 3.5 0 0 0 12 5Z" fill="#CD2E3A"/>
+              <path d="M12 5A3.5 3.5 0 0 1 12 12A3.5 3.5 0 0 0 12 19A7 7 0 0 1 12 5Z" fill="#0047A0"/>
+            </svg>
+          </button>
+          <button type="button" class="flag-btn" id="flag-en" onclick="setLanguage('en')" title="English" aria-label="English">
+            <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+              <defs><clipPath id="clip-us"><circle cx="12" cy="12" r="11"/></clipPath></defs>
+              <g clip-path="url(#clip-us)">
+                <rect width="24" height="24" fill="#FFFFFF"/>
+                <rect y="0" width="24" height="2" fill="#B22234"/>
+                <rect y="4" width="24" height="2" fill="#B22234"/>
+                <rect y="8" width="24" height="2" fill="#B22234"/>
+                <rect y="12" width="24" height="2" fill="#B22234"/>
+                <rect y="16" width="24" height="2" fill="#B22234"/>
+                <rect y="20" width="24" height="2" fill="#B22234"/>
+                <rect width="12" height="13" fill="#3C3B6E"/>
+                <circle cx="4" cy="4" r="1" fill="#FFFFFF"/>
+                <circle cx="8" cy="4" r="1" fill="#FFFFFF"/>
+                <circle cx="6" cy="7" r="1" fill="#FFFFFF"/>
+                <circle cx="4" cy="10" r="1" fill="#FFFFFF"/>
+                <circle cx="8" cy="10" r="1" fill="#FFFFFF"/>
+              </g>
+              <circle cx="12" cy="12" r="11" fill="none" stroke="#D8D4CC" stroke-width="1"/>
+            </svg>
+          </button>
         </div>
       </div>
     </div>
@@ -1176,13 +1270,15 @@
     <!-- 3. 밈 조합표 섹션 -->
     <section id="view-meme" class="view-section">
       <div class="card">
-        <h2 class="section-title" id="ui-meme-title">날씨 3파 × 3파 관계 밈 조합표</h2>
-        <p class="section-desc" id="ui-meme-desc">나와 상대방의 주 기류가 만났을 때 나타나는 현실 대화·연애 케미입니다.</p>
+        <h2 class="section-title" id="ui-meme-title">감정·기상 연구소 · 3×3 관계 밈 조합표</h2>
+        <p class="section-desc" id="ui-meme-desc">나와 상대방의 주 기류가 만났을 때 나타나는 현실 대화·연애 밈과 상세 상호작용 가이드입니다.</p>
         <div class="meme-table-wrap" id="ui-meme-table-wrap"></div>
+        <h3 style="font-size: 1.05rem; margin-bottom: 6px;" id="ui-combo-detail-title">기류 조합별 상세 관측 노트</h3>
+        <div class="combo-detail-grid" id="ui-combo-detail-grid"></div>
       </div>
     </section>
 
-    <!-- 크롤러·방문자용 독립 안내 섹션 -->
+    <!-- 안내 문서 섹션 -->
     <section class="info-docs" id="ui-info-docs" aria-label="Service Information"></section>
   </main>
 
@@ -1192,7 +1288,7 @@
       <button class="footer-link-btn" id="ui-f-disc" onclick="openModal('disclaimer')">면책 조항</button>
       <button class="footer-link-btn" id="ui-f-priv" onclick="openModal('privacy')">개인정보처리방침</button>
     </div>
-    <div id="ui-footer-copy">© 2026 날씨 3파 × 12유형 테스트 · 문의: beaverjh@gamil.com</div>
+    <div id="ui-footer-copy">© 2026 날씨 3파 × 12유형 · 감정·기상 연구소 · 문의: beaverjh@gamil.com</div>
   </footer>
 
   <!-- 안내 모달 -->
@@ -1208,17 +1304,14 @@
 
   <script>
     // =========================================================================
-    // [연동 URL 설정 - 사용자 제공 주소 반영 완료]
-    // 1. 웹에 게시된 Google Sheets CSV 주소 ('후기목록' 탭)
+    // [연동 URL 설정]
     const SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQIxGVCPhJG_rWLgr_oDj2ab32XWPwjaOP0OLgURLbTB2OBtAeisYh0Qjcdo4plgfnYREj5TCCtX0fq/pub?gid=0&single=true&output=csv";
-    // 2. Google Forms 전송 및 열기 주소
     const GOOGLE_FORM_ACTION_URL = "https://docs.google.com/forms/u/0/d/e/1FAIpQLSeg8sora4oNi3HzwVVxgW2IEldD2j0QLOcExRH07gn-eOdOdw/formResponse";
     const GOOGLE_FORM_VIEW_URL = "https://docs.google.com/forms/d/e/1FAIpQLSeg8sora4oNi3HzwVVxgW2IEldD2j0QLOcExRH07gn-eOdOdw/viewform";
-    // (선택) 구글 폼 미리보기 소스에서 찾은 entry.숫자 3개를 입력하면 외부 이동 없이 시트로 자동 전송됩니다.
     const FORM_ENTRY_IDS = {
-      type: "",   // 예: "entry.123456789" (날씨유형)
-      stars: "",  // 예: "entry.987654321" (만족도)
-      text: ""    // 예: "entry.555666777" (한 줄 후기)
+      type: "",
+      stars: "",
+      text: ""
     };
     // =========================================================================
 
@@ -1231,7 +1324,6 @@
     let userAnswers = [];
     let latestResultCode = null;
 
-    // 12유형 마스터 데이터 (한글/영문 지원, 성향 분포 기준 합계 = 100%)
     const TYPES = {
       "썬번": {
         code: "썬번",
@@ -1511,7 +1603,6 @@
       }
     };
 
-    // 선명도 강화된 12종 고유 SVG 아이콘
     function getTypeSVG(code, size = 54) {
       const svgs = {
         "썬번": `<svg width="${size}" height="${size}" viewBox="0 0 64 64" fill="none">
@@ -1614,7 +1705,7 @@
       return svgs[code] || svgs["썬샤"];
     }
 
-    // 25문항 (핵심 20문항 + 보조 5문항, 겹받침 제거 및 영문 번역 포함)
+    // 25문항 (겹받침 제거 완료)
     const QUESTIONS = [
       {
         q: { ko: "모임에서 내 포지션은?", en: "What is your usual role in a group gathering?" },
@@ -1843,7 +1934,7 @@
 
     const I18N = {
       ko: {
-        brand: "☀️ 날씨 3파 × 12유형",
+        brand: "날씨 3파 × 12유형",
         tabTest: "테스트",
         tabDex: "12유형 도감",
         tabMeme: "밈 조합표",
@@ -1923,13 +2014,13 @@
           ["WIND", "윈파 (4종)"],
           ["MIST", "미파 (4종)"]
         ],
-        memeTitle: "날씨 3파 × 3파 관계 밈 조합표",
-        memeDesc: "나와 상대방의 주 기류가 만났을 때 나타나는 현실 대화·연애 케미입니다.",
+        memeTitle: "감정·기상 연구소 · 3×3 관계 밈 조합표",
+        memeDesc: "나와 상대방의 주 기류가 만났을 때 나타나는 현실 대화·연애 밈과 상세 상호작용 가이드입니다.",
         memeTableHTML: `
           <table class="meme-table">
             <thead>
               <tr>
-                <th>나 ＼ 상대</th>
+                <th class="diag-header">상대 ▶<br />▼ 나</th>
                 <th style="color: var(--sun-badge);">썬파 (직진·열정)</th>
                 <th style="color: var(--wind-badge);">윈파 (유연·센스)</th>
                 <th style="color: var(--mist-badge);">미파 (신중·깊이)</th>
@@ -1938,39 +2029,48 @@
             <tbody>
               <tr>
                 <th style="color: var(--sun-badge);">썬파</th>
-                <td><strong>불꽃 직진 듀오</strong><br />속도전 최고, 서로 솔직해서 답답함이 없음</td>
-                <td><strong>액셀과 핸들 조합</strong><br />썬파가 이끌고 윈파가 유연하게 분위기 조율</td>
-                <td><strong>햇살과 새벽안개</strong><br />썬파가 먼저 다가가고 미파가 깊이로 화답</td>
+                <td><strong>불꽃 직진 듀오</strong><br /><span class="chip-pill">속도전 · 밀당제로</span></td>
+                <td><strong>액셀과 핸들 조합</strong><br /><span class="chip-pill">직진 + 센스조율</span></td>
+                <td><strong>햇살과 새벽안개</strong><br /><span class="chip-pill">온도차 · 속도조절</span></td>
               </tr>
               <tr>
                 <th style="color: var(--wind-badge);">윈파</th>
-                <td><strong>티키타카 텐션업</strong><br />썬파의 추진력에 윈파의 센스가 더해져 활기참</td>
-                <td><strong>무해한 자유 비행</strong><br />구속 없이 편안하고 웃음 코드가 잘 맞음</td>
-                <td><strong>산들바람과 호수</strong><br />윈파가 부담 없이 다가와 미파의 긴장을 풀어줌</td>
+                <td><strong>티키타카 텐션업</strong><br /><span class="chip-pill">활기참 · 유쾌함</span></td>
+                <td><strong>무해한 자유 비행</strong><br /><span class="chip-pill">여유 · 자발성확인</span></td>
+                <td><strong>산들바람과 호수</strong><br /><span class="chip-pill">편안함 · 힐링케미</span></td>
               </tr>
               <tr>
                 <th style="color: var(--mist-badge);">미파</th>
-                <td><strong>진국과 직진의 만남</strong><br />속도 차이는 있지만 믿음이 생기면 가장 단단함</td>
-                <td><strong>잔잔한 힐링 케미</strong><br />윈파의 여유 덕분에 미파가 편하게 속마음 공유</td>
-                <td><strong>깊이 있는 소울메이트</strong><br />말하지 않아도 배려가 통하는 안정감 최상 조합</td>
+                <td><strong>진국과 직진의 만남</strong><br /><span class="chip-pill">깊은신뢰 · 호흡확인</span></td>
+                <td><strong>잔잔한 힐링 케미</strong><br /><span class="chip-pill">부담제로 · 진심공유</span></td>
+                <td><strong>깊이 있는 소울메이트</strong><br /><span class="chip-pill">천천히 · 단단한결속</span></td>
               </tr>
             </tbody>
           </table>`,
+        comboDetailTitle: "기류 조합별 상세 관측 노트",
+        comboDetails: [
+          ["썬파 × 썬파", "서로 감정을 숨기지 않고 빠르게 움직여 답답함이 없는 조합입니다. 대신 둘 다 속도가 빨라 감정 충돌이 생길 때도 순식간에 커질 수 있으니 한 박자씩 숨을 고르는 습관이 좋습니다."],
+          ["썬파 × 윈파", "썬파가 추진력을 내고 윈파가 분위기를 유연하게 다듬는 조합입니다. 썬파가 성급해질 때 윈파의 센스가 균형을 잡아주며, 윈파가 너무 흐지부지해질 때는 썬파의 분명한 표현이 방향을 잡아줍니다."],
+          ["썬파 × 미파", "표현 속도와 마음 여는 속도가 다른 조합입니다. 썬파의 직진이 미파에게는 부담이 될 수 있고, 미파의 신중함이 썬파에게는 답답하게 느껴질 수 있으므로 서로의 리듬을 존중하는 대화가 핵심입니다."],
+          ["윈파 × 윈파", "구속 없이 유쾌하고 편안하게 어울리는 조합입니다. 부담이 적어 오래 즐겁게 지낼 수 있지만, 중요한 결정을 미루거나 깊어지는 타이밍을 놓치지 않도록 가끔은 진심을 분명히 말하는 것이 좋습니다."],
+          ["윈파 × 미파", "윈파의 부드러운 여유가 미파의 긴장을 풀어주고, 미파의 진정성이 윈파에게 안정감을 주는 균형형 조합입니다. 과한 감정 소모 없이 차분하고 따뜻하게 이어지기 좋습니다."],
+          ["미파 × 미파", "신뢰가 쌓이기까지 시간이 걸리지만 한 번 마음을 나누면 가장 깊고 단단해지는 조합입니다. 서로 눈치만 보며 속마음을 삼키기보다 작은 감정이라도 먼저 꺼내 주는 용기가 관계를 더 가깝게 만듭니다."]
+        ],
         docs: [
-          ["서비스 소개", "날씨 3파 × 12유형 연애·인간관계 테스트는 일상 속 소통 방식, 갈등 해결 태도, 관계 거리감을 썬파(직진)·윈파(유연)·미파(신중) 세 가지 기류와 12가지 세부 날씨 캐릭터로 풀어낸 자기이해 콘텐츠입니다. 운영 및 제휴 문의: <strong>beaverjh@gamil.com</strong>"],
+          ["서비스 소개", "날씨 3파 × 12유형(감정·기상 연구소)은 일상 속 소통 방식, 갈등 해결 태도, 관계 거리감을 썬파(직진)·윈파(유연)·미파(신중) 세 가지 기류와 12가지 세부 날씨 캐릭터로 풀어낸 자기이해 콘텐츠입니다. 문의: <strong>beaverjh@gamil.com</strong>"],
           ["면책 조항", "본 테스트와 12유형 해설은 재미와 자기 성찰을 돕기 위해 제작된 콘텐츠이며, 전문적인 심리 진단이나 의학적·상담학적 평가를 대체하지 않습니다."],
-          ["개인정보처리방침", "본 웹 앱은 별도의 회원가입이나 주민등록번호·이메일 등 민감한 개인정보를 요구하지 않습니다. 테스트 응답 및 로컬 후기 미리보기는 사용자 브라우저 저장소(localStorage)에만 보관되며, 구글 폼을 통해 자발적으로 제출한 후기 내용은 서비스 후기 표시 목적으로만 활용됩니다."]
+          ["개인정보처리방침", "본 웹 앱은 별도의 회원가입이나 민감한 개인정보를 요구하지 않습니다. 테스트 응답 및 로컬 후기 미리보기는 사용자 브라우저 저장소(localStorage)에만 보관되며, 구글 폼을 통해 자발적으로 제출한 후기 내용은 서비스 후기 표시 목적으로만 활용됩니다."]
         ],
         fAbout: "서비스 소개",
         fDisc: "면책 조항",
         fPriv: "개인정보처리방침",
-        footerCopy: "© 2026 날씨 3파 × 12유형 테스트 · 문의: beaverjh@gamil.com",
+        footerCopy: "© 2026 날씨 3파 × 12유형 · 감정·기상 연구소 · 문의: beaverjh@gamil.com",
         alertEmpty: "태그를 선택하거나 한줄 소감을 입력해 주세요.",
         alertSubmitted: "나의 감정 날씨 테스트 소감이 등록되었습니다! 첫 화면에서도 바로 확인할 수 있습니다.",
         alertCopied: "테스트 링크가 복사되었습니다! 친구에게 공유해 보세요."
       },
       en: {
-        brand: "☀️ Weather 3-Wave × 12 Types",
+        brand: "Weather 3-Wave × 12 Types",
         tabTest: "Test",
         tabDex: "12 Types",
         tabMeme: "Chemistry",
@@ -2050,13 +2150,13 @@
           ["WIND", "WIND (4)"],
           ["MIST", "MIST (4)"]
         ],
-        memeTitle: "Weather 3-Wave × 3-Wave Chemistry Table",
-        memeDesc: "How each weather wave clicks when paired with another wave in real life.",
+        memeTitle: "Emotion & Weather Lab · 3×3 Chemistry Chart",
+        memeDesc: "Real-world banter memes and detailed notes when two weather waves meet.",
         memeTableHTML: `
           <table class="meme-table">
             <thead>
               <tr>
-                <th>Me ＼ Partner</th>
+                <th class="diag-header">Partner ▶<br />▼ Me</th>
                 <th style="color: var(--sun-badge);">SUN (Direct)</th>
                 <th style="color: var(--wind-badge);">WIND (Flexible)</th>
                 <th style="color: var(--mist-badge);">MIST (Thoughtful)</th>
@@ -2065,33 +2165,42 @@
             <tbody>
               <tr>
                 <th style="color: var(--sun-badge);">SUN</th>
-                <td><strong>Firework Duo</strong><br />Fast-paced, honest, zero guessing games</td>
-                <td><strong>Gas & Steering</strong><br />SUN leads boldly while WIND keeps the vibe smooth</td>
-                <td><strong>Sunlight & Dawn Fog</strong><br />SUN reaches out first; MIST answers with depth</td>
+                <td><strong>Spark Duo</strong><br /><span class="chip-pill">Fast Pace · Zero Games</span></td>
+                <td><strong>Gas & Steering</strong><br /><span class="chip-pill">Bold Lead · Smooth Vibe</span></td>
+                <td><strong>Sun & Dawn Fog</strong><br /><span class="chip-pill">Pace Gap · Warmth</span></td>
               </tr>
               <tr>
                 <th style="color: var(--wind-badge);">WIND</th>
-                <td><strong>High-Energy Banter</strong><br />SUN's drive meets WIND's wit for lively chemistry</td>
-                <td><strong>Effortless Free Flight</strong><br />Zero clinginess, endless laughs and freedom</td>
-                <td><strong>Breeze & Still Lake</strong><br />WIND brings gentle warmth that helps MIST relax</td>
+                <td><strong>High-Energy Banter</strong><br /><span class="chip-pill">Lively · Playful</span></td>
+                <td><strong>Free Flight</strong><br /><span class="chip-pill">Easygoing · Clear Intent</span></td>
+                <td><strong>Breeze & Still Lake</strong><br /><span class="chip-pill">Calm · Healing</span></td>
               </tr>
               <tr>
                 <th style="color: var(--mist-badge);">MIST</th>
-                <td><strong>Deep Roots & Spark</strong><br />Different paces, yet rock-solid once trust clicks</td>
-                <td><strong>Calm Healing Duo</strong><br />WIND's ease helps MIST open up comfortably</td>
-                <td><strong>Quiet Soulmates</strong><br />Deep unspoken care and maximum emotional safety</td>
+                <td><strong>Deep Roots & Spark</strong><br /><span class="chip-pill">Trust First · Steady</span></td>
+                <td><strong>Quiet Harmony</strong><br /><span class="chip-pill">Low Pressure · Sincere</span></td>
+                <td><strong>Quiet Soulmates</strong><br /><span class="chip-pill">Slow Burn · Deep Bond</span></td>
               </tr>
             </tbody>
           </table>`,
+        comboDetailTitle: "Detailed Wave Pairing Notes",
+        comboDetails: [
+          ["SUN × SUN", "Both move fast and speak openly with little guessing. Since momentum builds quickly, taking a calm breath during disagreements keeps things healthy."],
+          ["SUN × WIND", "SUN brings drive while WIND keeps the mood adaptable. WIND smooths out rush, and SUN helps turn playful banter into clear direction."],
+          ["SUN × MIST", "Pacing differs between quick expression and careful opening. Respecting each other's speed prevents pressure on MIST and frustration for SUN."],
+          ["WIND × WIND", "Lighthearted, low-pressure, and fun. Sharing clear feelings when decisions matter keeps the bond from staying overly casual."],
+          ["WIND × MIST", "WIND eases tension naturally while MIST brings steady depth. A calm, supportive pairing with low emotional friction."],
+          ["MIST × MIST", "Takes time to build trust, yet grows deeply loyal once open. Voicing small feelings early helps avoid silent guessing."]
+        ],
         docs: [
-          ["About", "Weather 3-Wave × 12 Types explores communication, conflict habits, and emotional pacing through three weather waves (SUN, WIND, MIST) and 12 detailed characters. Contact: <strong>beaverjh@gamil.com</strong>"],
-          ["Disclaimer", "This test and its 12 type guides are created for self-reflection and entertainment, and do not constitute professional psychological or medical advice."],
-          ["Privacy Policy", "No sign-up or sensitive personal data is required. Quiz responses and local review previews stay in your browser's localStorage, and voluntary Google Form submissions are used solely to display community reviews."]
+          ["About", "Weather 3-Wave × 12 Types (Emotion & Weather Lab) explores communication, conflict habits, and pacing through three weather waves (SUN, WIND, MIST) and 12 characters. Contact: <strong>beaverjh@gamil.com</strong>"],
+          ["Disclaimer", "This quiz and its 12 type guides are designed for self-reflection and entertainment, not professional psychological or medical diagnosis."],
+          ["Privacy Policy", "No sign-up or sensitive personal info is required. Quiz state and local review previews stay in your browser's localStorage, and voluntary Google Form reviews are used only to display community feedback."]
         ],
         fAbout: "About",
         fDisc: "Disclaimer",
         fPriv: "Privacy Policy",
-        footerCopy: "© 2026 Weather 3-Wave × 12 Types · Contact: beaverjh@gamil.com",
+        footerCopy: "© 2026 Weather 3-Wave × 12 Types · Emotion & Weather Lab · Contact: beaverjh@gamil.com",
         alertEmpty: "Please tap a tag or write a short review first.",
         alertSubmitted: "Your Emotional Weather review has been added! You can also see it on the home page.",
         alertCopied: "Link copied to clipboard! Share it with your friends."
@@ -2101,8 +2210,8 @@
     function setLanguage(lang) {
       currentLang = lang;
       document.documentElement.lang = lang;
-      document.getElementById("lang-ko").classList.toggle("active", lang === "ko");
-      document.getElementById("lang-en").classList.toggle("active", lang === "en");
+      document.getElementById("flag-ko").classList.toggle("active", lang === "ko");
+      document.getElementById("flag-en").classList.toggle("active", lang === "en");
 
       const t = I18N[lang];
       document.getElementById("ui-brand").textContent = t.brand;
@@ -2184,6 +2293,10 @@
       document.getElementById("ui-meme-title").textContent = t.memeTitle;
       document.getElementById("ui-meme-desc").textContent = t.memeDesc;
       document.getElementById("ui-meme-table-wrap").innerHTML = t.memeTableHTML;
+      document.getElementById("ui-combo-detail-title").textContent = t.comboDetailTitle;
+      document.getElementById("ui-combo-detail-grid").innerHTML = t.comboDetails
+        .map(([title, desc]) => `<div class="combo-detail-card"><strong>${title}</strong><p>${desc}</p></div>`)
+        .join("");
 
       document.getElementById("ui-info-docs").innerHTML = t.docs
         .map(([title, body]) => `<div class="info-doc-card"><h3>${title}</h3><p>${body}</p></div>`)
@@ -2373,7 +2486,7 @@
 
       document.getElementById("result-icon").innerHTML = getTypeSVG(bestType.code, 60);
       const wavePill = document.getElementById("result-wave-pill");
-      wavePill.textContent = `● ${bestType.waveLabel[currentLang]}`;
+      wavePill.textContent = bestType.waveLabel[currentLang];
       wavePill.style.color = bestType.color;
 
       const codeTitle = document.getElementById("result-code");
@@ -2557,12 +2670,10 @@
       const code = latestResultCode || "썬샤";
       const stars = parseInt(starsInput.value, 10) || 5;
 
-      // 1) 로컬 즉시 반영 (방문자 화면에서 바로 확인 가능)
       const localSaved = JSON.parse(localStorage.getItem("weather_love_reviews") || "[]");
       localSaved.unshift({ code, stars, text });
       localStorage.setItem("weather_love_reviews", JSON.stringify(localSaved.slice(0, 10)));
 
-      // 2) entry ID가 설정된 경우 Google Forms 백그라운드 자동 전송
       if (FORM_ENTRY_IDS.type && FORM_ENTRY_IDS.stars && FORM_ENTRY_IDS.text) {
         const formData = new URLSearchParams();
         formData.append(FORM_ENTRY_IDS.type, code);
