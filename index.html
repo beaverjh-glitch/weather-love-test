@@ -1700,7 +1700,7 @@
           cautionSolution: { ko: "해법: 급한 속도 압박에 조급해하지 않기 → 천천히 열리는 과정 공유", en: "Tip: Don't rush your pace → share that trust takes time" },
           bg: "#EDF2FF", color: "#364FC7"
         }
-      ];
+      };
 
       function displayCode(item) {
         return currentLang === "ko" ? item.code : item.enCode;
@@ -1724,7 +1724,6 @@
         return map[code] || map["썬샤"];
       }
 
-      /* 겹받침 없이 자연스러운 표현으로 다듬은 25문항 */
       const QUESTIONS = [
         { q: { ko: "여럿이 모인 자리에서 내 포지션에 가까운 쪽은?", en: "What is your usual role in a group gathering?" }, opts: [
           { t: { ko: "분위기를 이끌고 리액션을 크게 주도한다.", en: "Lead the vibe and react boldly" }, f: "PASSION", s: "썬번" },
@@ -2243,7 +2242,6 @@
         renderBestTwelveCards();
       }
 
-      /* 도감 카드: 한국어 모드는 한글 상성(찰떡 상성 → ... / 주의 상성 → ...), 영어 모드는 Best Match / Watch Out */
       function renderDex(filter = "ALL") {
         currentDexFilter = filter;
         const grid = document.getElementById("dex-cards-grid");
