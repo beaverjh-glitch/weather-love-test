@@ -4,7 +4,6 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>감정·기상 연구소 — 날씨 3파 × 12유형 관계 테스트</title>
-  <meta name="description" content="감정·기상 연구소(썬파·윈파·미파 × 12유형)에서 알아보는 나의 연애·인간관계 스타일 테스트. 성향 분포 희귀도, 심층 해설, 기상 현상 3×3 조합표와 12궁합 카드를 확인하세요." />
   <style>
     :root {
       --bg-page: #FAF8F5;
@@ -17,23 +16,16 @@
       --border-mid: #D8D1C7;
       --accent-cta: #FF6B35;
       --accent-cta-hover: #E8590C;
-      --accent-gold: #F59F00;
 
-      /* 썬파 (SUN) */
       --sun-primary: #FF8A00;
-      --sun-secondary: #FFB800;
       --sun-bg: #FFF4E6;
       --sun-badge: #D9480F;
 
-      /* 윈파 (WIND) */
       --wind-primary: #15AABF;
-      --wind-secondary: #20C997;
       --wind-bg: #E3FAFC;
       --wind-badge: #0B7285;
 
-      /* 미파 (MIST) */
       --mist-primary: #5C7CFA;
-      --mist-secondary: #8B5CF6;
       --mist-bg: #EDF2FF;
       --mist-badge: #364FC7;
     }
@@ -56,12 +48,6 @@
       flex-direction: column;
     }
 
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    /* 상단 네비게이션 */
     header {
       background-color: #FFFFFF;
       border-bottom: 1px solid var(--border-light);
@@ -134,7 +120,6 @@
       color: #FFFFFF;
     }
 
-    /* 언어 스위치 (국기 버튼) */
     .flag-switcher {
       display: inline-flex;
       align-items: center;
@@ -146,8 +131,8 @@
     }
 
     .flag-btn {
-      width: 32px;
-      height: 32px;
+      width: 30px;
+      height: 30px;
       border-radius: 50%;
       border: 2px solid transparent;
       background: transparent;
@@ -166,7 +151,6 @@
       border-color: var(--accent-cta);
     }
 
-    /* 메인 컨테이너 */
     main {
       flex: 1;
       max-width: 920px;
@@ -188,30 +172,29 @@
       border: 1px solid var(--border-light);
       border-radius: 20px;
       padding: 28px 24px;
-      margin-bottom: 22px;
+      margin-bottom: 20px;
     }
 
     .section-header {
       text-align: center;
-      margin-bottom: 22px;
+      margin-bottom: 20px;
     }
 
     .section-title {
-      font-size: 1.38rem;
+      font-size: 1.35rem;
       font-weight: 800;
       color: var(--text-main);
       margin-bottom: 6px;
     }
 
     .section-subtitle {
-      font-size: 0.94rem;
+      font-size: 0.92rem;
       color: var(--text-sub);
     }
 
-    /* 히어로 섹션 */
     .hero-card {
       text-align: center;
-      padding: 36px 24px;
+      padding: 34px 24px;
     }
 
     .wave-pills {
@@ -219,7 +202,7 @@
       justify-content: center;
       flex-wrap: wrap;
       gap: 8px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     .wave-pill {
@@ -247,25 +230,29 @@
     .pill-mist .pill-dot { background-color: var(--mist-primary); }
 
     .hero-title {
-      font-size: clamp(1.65rem, 4.2vw, 2.25rem);
+      font-size: clamp(1.6rem, 4vw, 2.15rem);
       font-weight: 900;
       line-height: 1.28;
-      margin-bottom: 12px;
-      color: var(--text-main);
+      margin-bottom: 10px;
     }
 
     .hero-kicker {
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       font-weight: 700;
       color: var(--text-sub);
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .hero-desc {
-      max-width: 620px;
-      margin: 0 auto 24px;
-      font-size: 0.96rem;
+      max-width: 600px;
+      margin: 0 auto 22px;
+      font-size: 0.95rem;
       color: var(--text-sub);
+    }
+
+    @keyframes ctaGlow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(255, 107, 53, 0.42), 0 8px 20px rgba(255, 107, 53, 0.24); }
+      50% { box-shadow: 0 0 0 9px rgba(255, 107, 53, 0), 0 10px 24px rgba(255, 107, 53, 0.34); }
     }
 
     .btn-primary {
@@ -283,6 +270,10 @@
       gap: 6px;
     }
 
+    .btn-primary.hero-cta {
+      animation: ctaGlow 2.2s infinite;
+    }
+
     .btn-primary:hover:not(:disabled) {
       background-color: var(--accent-cta-hover);
     }
@@ -297,8 +288,8 @@
       color: var(--text-main);
       border: 1px solid var(--border-mid);
       border-radius: 12px;
-      padding: 12px 20px;
-      font-size: 0.94rem;
+      padding: 11px 18px;
+      font-size: 0.92rem;
       font-weight: 700;
       cursor: pointer;
       display: inline-flex;
@@ -311,10 +302,9 @@
       background-color: #E7E1D8;
     }
 
-    /* 대표 5종 프리뷰 */
     .featured-strip {
-      margin-top: 30px;
-      padding-top: 24px;
+      margin-top: 26px;
+      padding-top: 22px;
       border-top: 1px solid var(--border-light);
       display: grid;
       grid-template-columns: repeat(5, 1fr);
@@ -331,9 +321,11 @@
       align-items: center;
       text-align: center;
       cursor: pointer;
+      transition: transform 0.18s ease, border-color 0.18s ease;
     }
 
     .featured-item:hover {
+      transform: translateY(-3px);
       border-color: var(--border-mid);
     }
 
@@ -356,61 +348,14 @@
     .featured-name {
       font-size: 0.88rem;
       font-weight: 800;
-      color: var(--text-main);
-      line-height: 1.3;
     }
 
     .featured-ratio {
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       color: var(--text-muted);
-      margin-top: 3px;
+      margin-top: 2px;
     }
 
-    /* 4가지 핵심 통찰 */
-    .insights-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 12px;
-    }
-
-    .insight-card {
-      background-color: #FCFBF9;
-      border: 1px solid var(--border-light);
-      border-radius: 16px;
-      padding: 18px 14px;
-      text-align: center;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
-
-    .insight-icon-circle {
-      width: 42px;
-      height: 42px;
-      border-radius: 50%;
-      background-color: var(--bg-soft);
-      color: var(--text-main);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 10px;
-      font-weight: 800;
-    }
-
-    .insight-title {
-      font-size: 0.96rem;
-      font-weight: 800;
-      margin-bottom: 6px;
-      color: var(--text-main);
-    }
-
-    .insight-desc {
-      font-size: 0.82rem;
-      color: var(--text-sub);
-      line-height: 1.5;
-    }
-
-    /* 차별점 비교 */
     .compare-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -435,7 +380,7 @@
     .compare-box-title {
       font-size: 1rem;
       font-weight: 800;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
       text-align: center;
     }
 
@@ -453,7 +398,7 @@
       display: flex;
       align-items: center;
       gap: 12px;
-      margin-bottom: 22px;
+      margin-bottom: 20px;
     }
 
     .btn-icon-close {
@@ -497,25 +442,24 @@
     }
 
     .question-number {
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       font-weight: 800;
       color: var(--accent-cta);
       margin-bottom: 6px;
     }
 
     .question-title {
-      font-size: 1.28rem;
+      font-size: 1.25rem;
       font-weight: 800;
-      color: var(--text-main);
-      margin-bottom: 20px;
+      margin-bottom: 18px;
       line-height: 1.42;
     }
 
     .options-list {
       display: flex;
       flex-direction: column;
-      gap: 12px;
-      margin-bottom: 24px;
+      gap: 11px;
+      margin-bottom: 22px;
     }
 
     .option-btn {
@@ -524,8 +468,8 @@
       background-color: #FFFFFF;
       border: 2px solid var(--border-light);
       border-radius: 14px;
-      padding: 15px 18px;
-      font-size: 0.96rem;
+      padding: 14px 16px;
+      font-size: 0.95rem;
       font-weight: 600;
       color: var(--text-main);
       cursor: pointer;
@@ -574,7 +518,7 @@
       justify-content: space-between;
       align-items: center;
       gap: 12px;
-      padding-top: 16px;
+      padding-top: 14px;
       border-top: 1px solid var(--border-light);
     }
 
@@ -585,83 +529,73 @@
     /* 결과 화면 */
     .result-banner {
       border-radius: 20px;
-      padding: 32px 22px;
+      padding: 30px 22px;
       text-align: center;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
       border: 1px solid var(--border-light);
     }
 
     .result-avatar-wrap {
-      width: 88px;
-      height: 88px;
+      width: 86px;
+      height: 86px;
       border-radius: 50%;
-      background-color: rgba(255, 255, 255, 0.92);
+      background-color: rgba(255, 255, 255, 0.94);
       display: flex;
       align-items: center;
       justify-content: center;
-      margin: 0 auto 14px;
+      margin: 0 auto 12px;
       border: 1px solid rgba(0, 0, 0, 0.06);
     }
 
     .result-wave-badge {
       display: inline-block;
-      padding: 5px 14px;
+      padding: 4px 12px;
       border-radius: 999px;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 800;
       background-color: #FFFFFF;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
 
     .result-type-title {
-      font-size: 1.95rem;
+      font-size: 1.9rem;
       font-weight: 900;
       line-height: 1.25;
-      margin-bottom: 6px;
+      margin-bottom: 4px;
     }
 
     .result-type-sub {
-      font-size: 1rem;
+      font-size: 0.98rem;
       font-weight: 700;
       color: var(--text-sub);
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
 
     .result-rarity-tag {
       display: inline-block;
-      background-color: rgba(255, 255, 255, 0.85);
+      background-color: rgba(255, 255, 255, 0.86);
       border: 1px solid rgba(0, 0, 0, 0.08);
       border-radius: 999px;
-      padding: 5px 14px;
-      font-size: 0.82rem;
+      padding: 4px 12px;
+      font-size: 0.8rem;
       font-weight: 700;
-      color: var(--text-main);
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .result-quote {
-      font-size: 0.98rem;
+      font-size: 0.96rem;
       font-weight: 700;
-      color: var(--text-main);
       max-width: 560px;
-      margin: 0 auto 22px;
+      margin: 0 auto 20px;
     }
 
     .ratio-panel {
-      background-color: rgba(255, 255, 255, 0.82);
+      background-color: rgba(255, 255, 255, 0.85);
       border-radius: 16px;
-      padding: 18px;
-      max-width: 540px;
+      padding: 16px;
+      max-width: 520px;
       margin: 0 auto;
       text-align: left;
-    }
-
-    .ratio-panel-title {
-      font-size: 0.9rem;
-      font-weight: 800;
-      color: var(--text-main);
-      margin-bottom: 12px;
-      text-align: center;
     }
 
     .ratio-row {
@@ -675,13 +609,13 @@
     .ratio-label-line {
       display: flex;
       justify-content: space-between;
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       font-weight: 700;
       margin-bottom: 4px;
     }
 
     .ratio-bar-bg {
-      height: 9px;
+      height: 8px;
       background-color: #E6E2DA;
       border-radius: 999px;
       overflow: hidden;
@@ -695,172 +629,111 @@
     .analysis-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 14px;
-      margin-bottom: 20px;
+      gap: 12px;
+      margin-bottom: 18px;
     }
 
     .analysis-card {
       background-color: var(--bg-card);
       border: 1px solid var(--border-light);
       border-radius: 16px;
-      padding: 18px;
+      padding: 16px;
     }
 
     .analysis-card-title {
-      font-size: 0.98rem;
+      font-size: 0.96rem;
       font-weight: 800;
-      margin-bottom: 8px;
-      color: var(--text-main);
+      margin-bottom: 6px;
     }
 
     .analysis-card-body {
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       color: var(--text-sub);
-      line-height: 1.6;
     }
 
-    /* 후기 작성 & 목록 */
-    .review-form-box {
-      background-color: #FCFBF9;
-      border: 1px solid var(--border-light);
-      border-radius: 16px;
-      padding: 18px;
-      margin-top: 14px;
-    }
-
-    .quick-tags-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-
-    .quick-tag-btn {
-      background-color: #FFFFFF;
-      border: 1px solid var(--border-mid);
-      color: var(--text-main);
-      font-size: 0.82rem;
-      font-weight: 700;
-      padding: 6px 12px;
-      border-radius: 999px;
-      cursor: pointer;
-    }
-
-    .quick-tag-btn.active {
-      background-color: #FFF4E6;
-      border-color: var(--accent-cta);
-      color: var(--accent-cta-hover);
-    }
-
-    .review-controls {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .review-select,
-    .review-input {
-      width: 100%;
-      padding: 12px 14px;
-      border-radius: 12px;
-      border: 1px solid var(--border-mid);
-      font-size: 0.92rem;
-      background-color: #FFFFFF;
-      color: var(--text-main);
-    }
-
-    .reviews-header-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 8px;
+    .chem-pair-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
       margin-bottom: 16px;
     }
 
-    .reviews-badge {
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: var(--text-sub);
-      background-color: var(--bg-soft);
-      padding: 4px 12px;
-      border-radius: 999px;
-    }
-
-    .reviews-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 14px;
-    }
-
-    .review-card {
-      border: 1px solid var(--border-light);
+    .chem-box {
       border-radius: 16px;
       padding: 16px;
-      background-color: #FFFFFF;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
+      border: 1px solid var(--border-light);
     }
 
-    .review-card-top {
-      display: flex;
-      align-items: center;
-      gap: 10px;
+    .chem-box.good {
+      background-color: #F4FBF7;
+      border-color: #B2F2BB;
     }
 
-    .review-mini-avatar {
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
+    .chem-box.caution {
+      background-color: #FFF8F6;
+      border-color: #FFC9C9;
     }
 
-    .review-type-label {
-      font-size: 0.9rem;
+    .chem-box-title {
+      font-size: 0.96rem;
       font-weight: 800;
-      display: block;
+      margin-bottom: 6px;
     }
 
-    .review-stars {
-      font-size: 0.82rem;
-      color: var(--accent-gold);
-      letter-spacing: 1px;
+    .twelve-rel-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 12px;
     }
 
-    .review-text {
-      font-size: 0.88rem;
-      color: var(--text-sub);
-      line-height: 1.55;
+    .twelve-rel-item {
+      background-color: #FCFBF9;
+      border: 1px solid var(--border-light);
+      border-radius: 14px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
     }
+
+    .rel-badge {
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      display: inline-block;
+      margin-bottom: 4px;
+    }
+
+    .rel-good { background-color: #E6FCF5; color: #087F5B; }
+    .rel-caution { background-color: #FFF5F5; color: #C92A2A; }
+    .rel-normal { background-color: var(--bg-soft); color: var(--text-sub); }
 
     .result-actions-row {
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
       justify-content: center;
-      margin-top: 20px;
+      margin-top: 18px;
     }
 
-    /* 12유형 도감 */
+    /* 12형 날씨 도감 */
     .filter-bar {
       display: flex;
       justify-content: center;
       flex-wrap: wrap;
       gap: 8px;
-      margin-bottom: 22px;
+      margin-bottom: 20px;
     }
 
     .filter-btn {
       background-color: #FFFFFF;
       border: 1px solid var(--border-mid);
       color: var(--text-sub);
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       font-weight: 700;
-      padding: 8px 16px;
+      padding: 7px 15px;
       border-radius: 999px;
       cursor: pointer;
     }
@@ -881,11 +754,16 @@
       background-color: #FFFFFF;
       border: 1px solid var(--border-light);
       border-radius: 18px;
-      padding: 20px 16px;
+      padding: 18px 15px;
       display: flex;
       flex-direction: column;
       align-items: center;
       text-align: center;
+      transition: transform 0.18s ease;
+    }
+
+    .dex-card:hover {
+      transform: translateY(-3px);
     }
 
     .dex-avatar {
@@ -895,235 +773,124 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .dex-wave-pill {
-      font-size: 0.76rem;
+      font-size: 0.74rem;
       font-weight: 800;
-      padding: 4px 10px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    .dex-title {
+      font-size: 1.1rem;
+      font-weight: 900;
+      margin-bottom: 2px;
+    }
+
+    .dex-sub {
+      font-size: 0.83rem;
+      font-weight: 700;
+      color: var(--text-sub);
+      margin-bottom: 5px;
+    }
+
+    .dex-rarity {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      background-color: var(--bg-soft);
+      padding: 2px 10px;
       border-radius: 999px;
       margin-bottom: 8px;
     }
 
-    .dex-title {
-      font-size: 1.12rem;
-      font-weight: 900;
-      margin-bottom: 3px;
-    }
-
-    .dex-sub {
-      font-size: 0.84rem;
-      font-weight: 700;
-      color: var(--text-sub);
-      margin-bottom: 6px;
-    }
-
-    .dex-rarity {
-      font-size: 0.76rem;
-      font-weight: 700;
-      color: var(--text-muted);
-      background-color: var(--bg-soft);
-      padding: 3px 10px;
-      border-radius: 999px;
-      margin-bottom: 10px;
-    }
-
     .dex-desc {
-      font-size: 0.86rem;
-      color: var(--text-sub);
-      line-height: 1.55;
-    }
-
-    /* 3×3 조합표 & 12궁합 카드 */
-    .matrix-scroll {
-      overflow-x: auto;
-      margin-bottom: 24px;
-    }
-
-    table.matrix-table {
-      width: 100%;
-      border-collapse: collapse;
-      min-width: 580px;
-      background-color: #FFFFFF;
-    }
-
-    table.matrix-table th,
-    table.matrix-table td {
-      border: 1px solid var(--border-light);
-      padding: 14px 12px;
-      text-align: center;
-      vertical-align: middle;
-    }
-
-    table.matrix-table th {
-      background-color: #F7F5F0;
-      font-size: 0.9rem;
-      font-weight: 800;
-    }
-
-    .matrix-corner {
-      background-color: #273043 !important;
-      color: #FFFFFF !important;
-      font-size: 0.82rem !important;
-      line-height: 1.35;
-    }
-
-    .combo-head {
-      font-size: 0.94rem;
-      font-weight: 800;
-      color: var(--text-main);
-      margin-bottom: 6px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-    }
-
-    .combo-chip {
-      display: inline-block;
-      font-size: 0.74rem;
-      font-weight: 700;
-      padding: 3px 9px;
-      border-radius: 999px;
-      background-color: var(--bg-soft);
+      font-size: 0.85rem;
       color: var(--text-sub);
     }
 
-    .duo-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 14px;
-      margin-top: 14px;
-    }
-
-    .duo-card {
+    /* 궁합 설명 (12×12 탐색) */
+    .compat-selector-box {
       background-color: #FCFBF9;
       border: 1px solid var(--border-light);
-      border-radius: 18px;
+      border-radius: 16px;
       padding: 18px;
+      margin-bottom: 18px;
     }
 
-    .duo-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 10px;
-      font-size: 0.8rem;
-      font-weight: 800;
-      color: var(--text-muted);
+    .compat-picker-row {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-top: 10px;
     }
 
-    .duo-stage {
+    .compat-select {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 12px;
+      border: 1px solid var(--border-mid);
+      font-size: 0.92rem;
+      font-weight: 700;
+      background-color: #FFFFFF;
+      color: var(--text-main);
+    }
+
+    .compat-detail-card {
+      background-color: #FFFFFF;
+      border: 1px solid var(--border-light);
+      border-radius: 18px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+
+    .compat-duo-head {
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 14px;
       margin-bottom: 12px;
-    }
-
-    .duo-mini-circle {
-      width: 52px;
-      height: 52px;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border: 1px solid var(--border-light);
-    }
-
-    .duo-bridge {
-      font-size: 0.76rem;
-      font-weight: 800;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background-color: #FFF4E6;
-      color: var(--sun-badge);
-    }
-
-    .duo-title {
-      font-size: 1rem;
-      font-weight: 800;
-      color: var(--text-main);
-      margin-bottom: 6px;
-      text-align: center;
-    }
-
-    .duo-desc {
-      font-size: 0.86rem;
-      color: var(--text-sub);
-      line-height: 1.55;
-      text-align: center;
-    }
-
-    /* 푸터 & 모달 */
-    footer {
-      background-color: #FFFFFF;
-      border-top: 1px solid var(--border-light);
-      padding: 24px 18px 36px;
-      text-align: center;
-      color: var(--text-muted);
-      font-size: 0.84rem;
-    }
-
-    .footer-links {
-      display: flex;
-      justify-content: center;
-      gap: 18px;
-      margin-bottom: 10px;
       flex-wrap: wrap;
     }
 
-    .footer-link-btn {
-      background: none;
-      border: none;
-      color: var(--text-sub);
-      font-weight: 700;
-      font-size: 0.84rem;
+    .compat-all-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .compat-mini-card {
+      background-color: #FCFBF9;
+      border: 1px solid var(--border-light);
+      border-radius: 14px;
+      padding: 12px;
       cursor: pointer;
-      text-decoration: underline;
     }
 
-    .modal-backdrop {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background-color: rgba(15, 23, 42, 0.45);
-      z-index: 200;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
+    .compat-mini-card:hover {
+      border-color: var(--accent-cta);
     }
 
-    .modal-backdrop.open {
-      display: flex;
-    }
-
-    .modal-card {
+    footer {
       background-color: #FFFFFF;
-      border-radius: 20px;
-      max-width: 520px;
-      width: 100%;
-      padding: 24px;
-      max-height: 80vh;
-      overflow-y: auto;
-    }
-
-    .modal-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 12px;
+      border-top: 1px solid var(--border-light);
+      padding: 20px 18px 28px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.84rem;
     }
 
     @media (max-width: 820px) {
       .featured-strip {
         grid-template-columns: repeat(3, 1fr);
       }
-      .insights-grid,
-      .reviews-grid,
       .dex-grid,
-      .analysis-grid {
+      .analysis-grid,
+      .compat-all-grid {
         grid-template-columns: repeat(2, 1fr);
       }
     }
@@ -1132,12 +899,13 @@
       .featured-strip {
         grid-template-columns: repeat(2, 1fr);
       }
-      .insights-grid,
       .compare-grid,
-      .reviews-grid,
       .dex-grid,
       .analysis-grid,
-      .duo-grid {
+      .chem-pair-grid,
+      .twelve-rel-list,
+      .compat-picker-row,
+      .compat-all-grid {
         grid-template-columns: 1fr;
       }
     }
@@ -1152,22 +920,22 @@
       </div>
 
       <div class="nav-controls">
-        <nav class="nav-tabs" aria-label="Main Tabs">
-          <button type="button" class="nav-tab-btn active" id="tab-test" data-tab="test">테스트</button>
-          <button type="button" class="nav-tab-btn" id="tab-dex" data-tab="dex">12유형 도감</button>
-          <button type="button" class="nav-tab-btn" id="tab-meme" data-tab="meme">밈 조합표</button>
+        <nav class="nav-tabs" aria-label="Main Navigation">
+          <button type="button" class="nav-tab-btn active" id="tab-home" data-tab="home">홈</button>
+          <button type="button" class="nav-tab-btn" id="tab-dex" data-tab="dex">날씨 도감</button>
+          <button type="button" class="nav-tab-btn" id="tab-compat" data-tab="compat">궁합 설명</button>
         </nav>
 
         <div class="flag-switcher" role="group" aria-label="Language Switcher">
           <button type="button" class="flag-btn active" id="flag-ko" data-lang="ko" title="한국어" aria-label="한국어">
-            <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
               <circle cx="12" cy="12" r="11" fill="#FFFFFF" stroke="#D8D4CC" stroke-width="1" />
               <path d="M12 5A7 7 0 0 1 12 19A3.5 3.5 0 0 1 12 12A3.5 3.5 0 0 0 12 5Z" fill="#CD2E3A" />
               <path d="M12 5A3.5 3.5 0 0 1 12 12A3.5 3.5 0 0 0 12 19A7 7 0 0 1 12 5Z" fill="#0047A0" />
             </svg>
           </button>
           <button type="button" class="flag-btn" id="flag-en" data-lang="en" title="English" aria-label="English">
-            <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
               <defs><clipPath id="us-clip"><circle cx="12" cy="12" r="11" /></clipPath></defs>
               <g clip-path="url(#us-clip)">
                 <rect width="24" height="24" fill="#FFFFFF" />
@@ -1193,8 +961,8 @@
   </header>
 
   <main>
-    <!-- 탭 1: 테스트 -->
-    <section id="panel-test" class="tab-panel active">
+    <!-- 탭 1: 홈 (인트로 / 퀴즈 / 결과) -->
+    <section id="panel-home" class="tab-panel active">
       <div id="intro-stage">
         <div class="card hero-card">
           <div class="wave-pills">
@@ -1206,39 +974,20 @@
           <h1 class="hero-title" id="ui-hero-title">내가 몰랐던 나의 연애 기상도를 만나보세요</h1>
           <div class="hero-kicker" id="ui-hero-kicker">감정·기상 연구소 · 날씨 3파 × 12유형 관계 분석</div>
           <p class="hero-desc" id="ui-hero-desc">
-            20가지 일상 상황 질문으로 나의 썬파·윈파·미파 비율과 12가지 세부 유형, 성향 분포 기준 희귀도, 심층 해설과 3×3 관계 조합표·12궁합 해설까지 한 번에 확인해 보세요.
+            25가지 일상 상황 질문으로 나의 썬파·윈파·미파 비율과 12가지 날씨 유형, 내 기준 12유형 궁합과 해법까지 한 번에 확인해 보세요.
           </p>
 
-          <button type="button" class="btn-primary" id="start-quiz-btn">지금 바로 날씨 유형 테스트 시작 →</button>
+          <button type="button" class="btn-primary hero-cta" id="start-quiz-btn">지금 바로 날씨 유형 테스트 시작 →</button>
 
           <div class="featured-strip" id="featured-five-grid"></div>
         </div>
 
         <div class="card">
           <div class="section-header">
-            <h2 class="section-title" id="ui-insight-title">나의 관계 패턴을 선명하게 이해할 수 있을까요?</h2>
-            <p class="section-subtitle" id="ui-insight-sub">연애와 인간관계를 풀어주는 4가지 핵심 통찰</p>
-          </div>
-          <div class="insights-grid" id="insights-grid"></div>
-        </div>
-
-        <div class="card">
-          <div class="section-header">
             <h2 class="section-title" id="ui-compare-title">감정·기상 연구소 테스트만의 차별점</h2>
-            <p class="section-subtitle" id="ui-compare-sub">가벼운 재미를 넘어 실전 관계 해석까지 담았습니다</p>
+            <p class="section-subtitle" id="ui-compare-sub">내 성향 기준 궁합 설명과 실전 해법까지 담았습니다</p>
           </div>
           <div class="compare-grid" id="compare-grid"></div>
-        </div>
-
-        <div class="card">
-          <div class="reviews-header-row">
-            <div>
-              <h2 class="section-title" style="text-align: left; margin-bottom: 4px;" id="ui-reviews-title">참여자 결과 소감</h2>
-              <p class="section-subtitle" style="text-align: left;" id="ui-reviews-sub">테스트를 마친 참여자들이 남긴 실제 유형별 소감입니다.</p>
-            </div>
-            <span class="reviews-badge" id="reviews-source-badge">유형 아이콘 기반 후기</span>
-          </div>
-          <div class="reviews-grid" id="reviews-grid"></div>
         </div>
       </div>
 
@@ -1249,8 +998,8 @@
             <button type="button" class="btn-icon-close" id="quiz-exit-btn" title="Exit">✕</button>
             <div class="progress-wrapper">
               <div class="progress-meta">
-                <span id="quiz-progress-label">질문 1 / 20</span>
-                <span id="quiz-progress-pct">5%</span>
+                <span id="quiz-progress-label">질문 1 / 25</span>
+                <span id="quiz-progress-pct">4%</span>
               </div>
               <div class="progress-track">
                 <div class="progress-fill" id="quiz-progress-fill"></div>
@@ -1280,7 +1029,6 @@
           <div class="result-quote" id="result-quote"></div>
 
           <div class="ratio-panel">
-            <div class="ratio-panel-title" id="ui-ratio-title">나의 날씨 3파 에너지 비율</div>
             <div class="ratio-row">
               <div class="ratio-label-line">
                 <span style="color: var(--sun-badge);" id="ui-ratio-sun">썬파 (직진·열정)</span>
@@ -1314,118 +1062,103 @@
         <div class="analysis-grid" id="result-analysis-grid"></div>
 
         <div class="card">
-          <h3 style="font-size: 1.08rem; font-weight: 800; margin-bottom: 4px;" id="ui-form-title">나의 감정 날씨 테스트 소감 남기기</h3>
-          <p style="font-size: 0.88rem; color: var(--text-sub);" id="ui-form-sub">태그 버튼을 누르거나 짧은 소감을 적어 내 날씨 아이콘과 함께 남겨보세요.</p>
+          <h3 style="font-size: 1.12rem; font-weight: 800; margin-bottom: 10px;" id="ui-chem-highlight-title">내 유형 기준 찰떡궁합 & 주의궁합 해법</h3>
+          <div class="chem-pair-grid" id="result-chem-pair-grid"></div>
 
-          <div class="review-form-box">
-            <div class="quick-tags-row" id="quick-tags-row"></div>
-            <div class="review-controls">
-              <select id="review-stars-select" class="review-select"></select>
-              <input type="text" id="review-text-input" class="review-input" maxlength="140" />
-              <button type="button" class="btn-primary" style="width: 100%;" id="submit-review-btn">소감 남기기</button>
-            </div>
-            <div style="margin-top: 12px; text-align: center;">
-              <a
-                id="google-form-link"
-                href="https://docs.google.com/forms/d/e/1FAIpQLSeg8sora4oNi3HzwVVxgW2IEldD2j0QLOcExRH07gn-eOdOdw/viewform"
-                target="_blank"
-                rel="noopener"
-                style="font-size: 0.84rem; font-weight: 700; color: var(--accent-cta); text-decoration: underline;"
-              >구글 폼 창에서 직접 소감 제출하기</a>
-            </div>
-          </div>
+          <h4 style="font-size: 1rem; font-weight: 800; margin-top: 14px; margin-bottom: 4px;" id="ui-twelve-rel-title">내 성향 기준 12가지 유형과의 궁합 설명</h4>
+          <p style="font-size: 0.86rem; color: var(--text-sub);" id="ui-twelve-rel-sub">나를 포함한 12가지 날씨 유형과 만났을 때의 흐름과 포인트를 정리했습니다.</p>
+          <div class="twelve-rel-list" id="result-twelve-rel-list"></div>
 
           <div class="result-actions-row">
-            <button type="button" class="btn-secondary" id="copy-link-btn">결과 링크 복사</button>
-            <button type="button" class="btn-secondary" id="go-dex-btn">12유형 도감 보기</button>
-            <button type="button" class="btn-secondary" id="go-meme-btn">밈 조합표 보기</button>
+            <button type="button" class="btn-secondary" id="go-dex-btn">날씨 도감 보기</button>
+            <button type="button" class="btn-secondary" id="go-compat-btn">궁합 설명 보기</button>
             <button type="button" class="btn-primary" id="retry-quiz-btn">테스트 다시 하기</button>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 탭 2: 12유형 도감 -->
+    <!-- 탭 2: 날씨 도감 -->
     <section id="panel-dex" class="tab-panel">
       <div class="card">
         <div class="section-header">
-          <h2 class="section-title" id="ui-dex-title">감정·기상 연구소 · 12유형 도감</h2>
-          <p class="section-subtitle" id="ui-dex-sub">기류별 필터로 12가지 세부 날씨 캐릭터의 특징과 성향 분포를 살펴보세요.</p>
+          <h2 class="section-title" id="ui-dex-title">감정·기상 연구소 · 날씨 도감</h2>
+          <p class="section-subtitle" id="ui-dex-sub">12가지 날씨 유형의 특징과 성향 분포 기준을 살펴보세요.</p>
         </div>
         <div class="filter-bar" id="dex-filter-bar"></div>
         <div class="dex-grid" id="dex-cards-grid"></div>
       </div>
     </section>
 
-    <!-- 탭 3: 밈 조합표 -->
-    <section id="panel-meme" class="tab-panel">
+    <!-- 탭 3: 궁합 설명 (12×12 조합 탐색) -->
+    <section id="panel-compat" class="tab-panel">
       <div class="card">
         <div class="section-header">
-          <h2 class="section-title" id="ui-meme-title">감정·기상 연구소 · 3×3 기류 조합표 & 12궁합</h2>
-          <p class="section-subtitle" id="ui-meme-sub">이모지 대신 3파 컬러 도트와 태그 칩으로 정리한 현실 관계 조합표와 12가지 듀오 스토리입니다.</p>
+          <h2 class="section-title" id="ui-compat-title">감정·기상 연구소 · 궁합 설명 (12×12)</h2>
+          <p class="section-subtitle" id="ui-compat-sub">내 유형과 상대 유형을 선택해 12×12 전체 조합 중 원하는 궁합을 바로 확인해 보세요.</p>
         </div>
 
-        <div class="matrix-scroll" id="matrix-table-wrap"></div>
+        <div class="compat-selector-box">
+          <div style="font-size: 0.9rem; font-weight: 800;" id="ui-picker-label">내 유형과 상대 유형 선택</div>
+          <div class="compat-picker-row">
+            <div>
+              <label for="compat-my-select" style="display:block; font-size:0.78rem; font-weight:700; color:var(--text-sub); margin-bottom:4px;" id="ui-my-type-label">내 유형</label>
+              <select id="compat-my-select" class="compat-select"></select>
+            </div>
+            <div>
+              <label for="compat-partner-select" style="display:block; font-size:0.78rem; font-weight:700; color:var(--text-sub); margin-bottom:4px;" id="ui-partner-type-label">상대 유형</label>
+              <select id="compat-partner-select" class="compat-select"></select>
+            </div>
+          </div>
+        </div>
 
-        <h3 style="font-size: 1.12rem; font-weight: 800; margin-top: 24px; margin-bottom: 4px;" id="ui-duo-title">12가지 날씨 커플 조합 (1위~12위)</h3>
-        <p style="font-size: 0.88rem; color: var(--text-sub); margin-bottom: 12px;" id="ui-duo-sub">두 기류가 만났을 때 나타나는 케미와 현실 조언을 확인해 보세요.</p>
-        <div class="duo-grid" id="duo-cards-grid"></div>
+        <div class="compat-detail-card" id="compat-detail-card"></div>
+
+        <h3 style="font-size: 1.02rem; font-weight: 800; margin-top: 12px;" id="ui-compat-all-title">선택한 내 유형 기준 12가지 상대 조합 전체 보기</h3>
+        <div class="compat-all-grid" id="compat-all-grid"></div>
       </div>
     </section>
   </main>
 
   <footer>
-    <div class="footer-links">
-      <button type="button" class="footer-link-btn" id="footer-about-btn" data-doc="about">서비스 소개</button>
-      <button type="button" class="footer-link-btn" id="footer-disc-btn" data-doc="disclaimer">면책 조항</button>
-      <button type="button" class="footer-link-btn" id="footer-priv-btn" data-doc="privacy">개인정보처리방침</button>
-    </div>
-    <div id="ui-footer-copy">© 2026 감정·기상 연구소 · 날씨 3파 × 12유형 · 문의: beaverjh@gamil.com</div>
+    <div id="ui-footer-copy">© 2026 감정·기상 연구소 · 날씨 3파 × 12유형 · 자기이해 콘텐츠</div>
   </footer>
-
-  <div class="modal-backdrop" id="info-modal">
-    <div class="modal-card">
-      <div class="modal-header">
-        <h3 id="info-modal-title" style="font-size: 1.08rem; font-weight: 800;">안내</h3>
-        <button type="button" class="btn-icon-close" id="info-modal-close">✕</button>
-      </div>
-      <div id="info-modal-body" style="font-size: 0.9rem; color: var(--text-sub); line-height: 1.65;"></div>
-    </div>
-  </div>
 
   <script>
     (function () {
-      const SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQIxGVCPhJG_rWLgr_oDj2ab32XWPwjaOP0OLgURLbTB2OBtAeisYh0Qjcdo4plgfnYREj5TCCtX0fq/pub?gid=0&single=true&output=csv";
-      const GOOGLE_FORM_ACTION_URL = "https://docs.google.com/forms/u/0/d/e/1FAIpQLSeg8sora4oNi3HzwVVxgW2IEldD2j0QLOcExRH07gn-eOdOdw/formResponse";
-      const GOOGLE_FORM_VIEW_URL = "https://docs.google.com/forms/d/e/1FAIpQLSeg8sora4oNi3HzwVVxgW2IEldD2j0QLOcExRH07gn-eOdOdw/viewform";
-      const FORM_ENTRY_IDS = { type: "", stars: "", text: "" };
-
-      const formLink = document.getElementById("google-form-link");
-      if (formLink) formLink.href = GOOGLE_FORM_VIEW_URL;
-
       let currentLang = "ko";
-      let currentTab = "test";
+      let currentTab = "home";
       let currentDexFilter = "ALL";
       let shuffledQuestions = [];
       let currentQIdx = 0;
       let answers = [];
-      let latestCode = null;
+      let latestCode = "썬샤";
+      let selectedMyCompat = "썬샤";
+      let selectedPartnerCompat = "미듀";
+
+      const TYPE_ORDER = [
+        "썬번", "썬샤", "썬스", "썬플",
+        "윈브", "윈클", "윈레", "윈스",
+        "미듀", "미문", "미레", "미포"
+      ];
 
       const TYPES = {
         "썬번": {
-          code: "썬번", en: "SUN-BOLT", wave: "SUN",
+          code: "썬번", en: "SUN-BOLT", wave: "SUN", goodMatch: "윈레", cautionMatch: "미포",
           waveName: { ko: "썬파 · 직진·열정", en: "SUN · Direct & Bold" },
           sub: { ko: "한낮의 번개", en: "Midday Bolt" },
-          shortDesc: { ko: "꽂히면 망설임 없이 바로 직진하는 행동파", en: "Acts immediately once attraction sparks" },
+          shortDesc: { ko: "꽂히면 망설임 없이 바로 움직이는 시원한 직진형", en: "Moves fast once attraction sparks" },
           rarity: { ko: "분포 7.5% · 시원한 직진 행동형", en: "7.5% share · Bold Action Type" },
           quote: { ko: "\"마음이 움직이면 고민보다 행동이 먼저 나가는 타입\"", en: "\"When feelings spark, action moves before doubt.\"" },
-          love: { ko: "호감이 생기면 숨기지 않고 바로 다가가며, 애매한 썸보다 확실한 신호를 선호합니다.", en: "Approaches openly with clear interest and prefers certainty over guessing games." },
-          talk: { ko: "핵심을 빠르게 말하고, 서운한 점도 오래 끌지 않고 그 자리에서 풀려 합니다.", en: "Speaks directly and clears up misunderstandings right away without holding grudges." },
-          tip: { ko: "상대가 마음을 정리할 시간을 잠깐 주면 직진의 매력이 더 안정적으로 전해집니다.", en: "Give your partner brief breathing room to match your pace." },
+          love: { ko: "호감이 생기면 숨기지 않고 바로 다가가며, 애매한 신호보다 분명한 마음을 선호합니다.", en: "Approaches openly with clear interest and prefers certainty over guessing." },
+          talk: { ko: "핵심을 빠르게 말하고, 서운한 점도 오래 끌지 않고 그 자리에서 풀려 합니다.", en: "Speaks directly and clears friction right away without holding grudges." },
+          tip: { ko: "상대가 마음을 정리할 시간을 잠깐 주면 직진의 매력이 더 안정적으로 전해집니다.", en: "Give your partner brief space to match your pace." },
+          goodReason: { ko: "윈레의 센스와 유쾌함이 직진 에너지를 부드럽게 살려 주고, 서로 지루할 틈 없이 즐거운 호흡을 만듭니다.", en: "WIND-RAINBOW's wit pairs smoothly with bold momentum for lively, fun chemistry." },
+          cautionFix: { ko: "미포는 마음을 여는 데 시간이 걸립니다. 재촉하기보다 속도를 늦춰 기다려 주는 것이 해법입니다.", en: "MIST-FOG opens up slowly; slow down and give steady patience rather than rushing." },
           bg: "#FFF4E6", color: "#D9480F"
         },
         "썬샤": {
-          code: "썬샤", en: "SUN-SHINE", wave: "SUN",
+          code: "썬샤", en: "SUN-SHINE", wave: "SUN", goodMatch: "미듀", cautionMatch: "윈클",
           waveName: { ko: "썬파 · 직진·열정", en: "SUN · Direct & Bold" },
           sub: { ko: "아침 햇살", en: "Morning Shine" },
           shortDesc: { ko: "밝고 따뜻하게 상대를 녹이는 다정 에너지", en: "Warm, bright energy that lifts the mood" },
@@ -1433,11 +1166,13 @@
           quote: { ko: "\"곁에 있는 것만으로도 주변 온도를 훈훈하게 만드는 타입\"", en: "\"Brings warm sunlight and easy smiles wherever you go.\"" },
           love: { ko: "칭찬과 애정 표현을 아끼지 않으며 상대의 표정과 기분을 밝게 만들어 줍니다.", en: "Generous with warmth and encouragement, brightening a partner's day." },
           talk: { ko: "리액션이 크고 다정해서 대화 분위기를 자연스럽게 살려 줍니다.", en: "Expressive and supportive, keeping conversations lively and welcoming." },
-          tip: { ko: "남을 챙기느라 내 에너지를 소진하지 않도록 쉬는 시간도 꼭 확보해 주세요.", en: "Recharge your own battery instead of giving all your energy away." },
+          tip: { ko: "남을 챙기느라 내 에너지를 다 쓰지 않도록 쉬는 시간도 꼭 챙겨 주세요.", en: "Keep rest time for yourself so you don't drain your energy." },
+          goodReason: { ko: "미듀의 세심한 배려가 썬샤의 밝은 열기를 깊고 단단하게 받쳐 주어 오래가기 좋은 균형을 이룹니다.", en: "MIST-DEW's quiet thoughtfulness anchors SUN-SHINE's warmth for lasting balance." },
+          cautionFix: { ko: "윈클은 자유로운 호흡을 중시합니다. 연락 빈도를 맞추려 애쓰기보다 각자의 여유를 존중해 보세요.", en: "WIND-CLOUD values free space; respect natural rhythm rather than forcing frequent check-ins." },
           bg: "#FFF4E6", color: "#D9480F"
         },
         "썬스": {
-          code: "썬스", en: "SUN-STORM", wave: "SUN",
+          code: "썬스", en: "SUN-STORM", wave: "SUN", goodMatch: "미레", cautionMatch: "윈스",
           waveName: { ko: "썬파 · 직진·열정", en: "SUN · Direct & Bold" },
           sub: { ko: "열대 폭풍", en: "Tropical Storm" },
           shortDesc: { ko: "감정선도 추진력도 화끈한 몰입 승부사", en: "High-energy all-in romantic with strong drive" },
@@ -1446,22 +1181,26 @@
           love: { ko: "사랑에도 관계에도 뜨겁게 몰입하며, 결정적인 순간에 확실히 움직입니다.", en: "Commits with high energy and makes decisive moves when it counts." },
           talk: { ko: "감정 표현이 선명해서 상대에게 내 진심을 분명하게 전달합니다.", en: "Clear and honest about feelings so there is little guesswork." },
           tip: { ko: "감정이 격해질 때 한 박자만 숨을 고르면 대화가 훨씬 매끄러워집니다.", en: "Take one calm breath before reacting when emotions run high." },
+          goodReason: { ko: "미레의 차분한 안정감이 몰입할 때 과열되는 온도를 잔잔하게 잡아 주어 신뢰를 쌓기 좋습니다.", en: "MIST-LAKE's calm stability balances intense drive and builds steady trust." },
+          cautionFix: { ko: "윈스는 담백하고 가볍게 넘기는 편입니다. 진지한 몰입을 강요하기보다 핵심만 짧게 전하는 것이 좋습니다.", en: "WIND-SKY keeps things light and candid; share key feelings simply without heavy pressure." },
           bg: "#FFF4E6", color: "#D9480F"
         },
         "썬플": {
-          code: "썬플", en: "SUN-FLARE", wave: "SUN",
+          code: "썬플", en: "SUN-FLARE", wave: "SUN", goodMatch: "미문", cautionMatch: "윈레",
           waveName: { ko: "썬파 · 직진·열정", en: "SUN · Direct & Bold" },
           sub: { ko: "노을 불꽃", en: "Sunset Flare" },
-          shortDesc: { ko: "평소엔 쿨하다가 결정적일 때 불타는 반전형", en: "Cool outside, intense once certain" },
+          shortDesc: { ko: "평소엔 담백하다가 확신이 서면 불타는 반전형", en: "Calm outside, intense once certain" },
           rarity: { ko: "분포 8.0% · 확신 서면 직진하는 반전형", en: "8.0% share · Decisive Flare Type" },
           quote: { ko: "\"평소엔 담백하지만 확신이 서면 누구보다 뜨거워지는 타입\"", en: "\"Calm on the surface, bold once certainty locks in.\"" },
           love: { ko: "쉽게 흔들리지 않다가도 진짜 내 사람이라는 확신이 서면 확실히 표현합니다.", en: "Measured at first, then unmistakable once mutual trust feels real." },
           talk: { ko: "일상 대화는 담백하지만 중요한 순간엔 진심을 담아 말합니다.", en: "Keeps casual chat crisp and speaks firmly on meaningful topics." },
           tip: { ko: "가끔은 속마음의 온도를 조금 더 보여주면 상대가 안심하기 쉽습니다.", en: "Share small signs of warmth so calmness isn't read as distance." },
+          goodReason: { ko: "미문의 한결같은 신뢰와 썬플의 확실한 진심이 만나 조용하지만 단단한 유대를 만듭니다.", en: "MIST-MOON's steady reliability and SUN-FLARE's sincerity form a firm bond." },
+          cautionFix: { ko: "윈레는 장난과 농담으로 분위기를 푸는 편입니다. 진지한 신호를 놓치지 않도록 마음을 말로 확인해 보세요.", en: "WIND-RAINBOW often uses humor; check in plainly so serious feelings aren't missed." },
           bg: "#FFF4E6", color: "#D9480F"
         },
         "윈브": {
-          code: "윈브", en: "WIND-BREEZE", wave: "WIND",
+          code: "윈브", en: "WIND-BREEZE", wave: "WIND", goodMatch: "미문", cautionMatch: "썬스",
           waveName: { ko: "윈파 · 유연·자유", en: "WIND · Flexible & Free" },
           sub: { ko: "산들바람", en: "Gentle Breeze" },
           shortDesc: { ko: "부담 없이 자연스럽게 스며드는 편안한 매력", en: "Easygoing charm that fits in naturally" },
@@ -1470,10 +1209,12 @@
           love: { ko: "상대에게 압박을 주지 않으면서 자연스러운 일상 공유로 가까워집니다.", en: "Builds closeness smoothly through comfortable everyday moments." },
           talk: { ko: "유연한 말투로 상대가 편하게 속마음을 꺼내도록 돕습니다.", en: "Creates a relaxed tone where others can speak freely." },
           tip: { ko: "상대에게 맞추기만 하지 말고 내가 원하는 방향도 분명히 말해 보세요.", en: "State your own preferences clearly alongside adapting to others." },
+          goodReason: { ko: "윈브의 유연한 소통과 미문의 깊은 신뢰가 만나 숨 막힘 없이 편안한 관계를 이어 갑니다.", en: "WIND-BREEZE's ease and MIST-MOON's trust create a relaxed, lasting bond." },
+          cautionFix: { ko: "썬스의 빠른 직진과 열기에 밀릴 수 있습니다. 애매하게 넘기기보다 내 기준과 선을 분명히 말해 보세요.", en: "SUN-STORM moves fast and intensely; state your boundaries clearly instead of glossing over." },
           bg: "#E3FAFC", color: "#0B7285"
         },
         "윈클": {
-          code: "윈클", en: "WIND-CLOUD", wave: "WIND",
+          code: "윈클", en: "WIND-CLOUD", wave: "WIND", goodMatch: "미레", cautionMatch: "썬샤",
           waveName: { ko: "윈파 · 유연·자유", en: "WIND · Flexible & Free" },
           sub: { ko: "뭉게구름", en: "Drifting Cloud" },
           shortDesc: { ko: "구속보다 자유로운 호흡을 즐기는 여유파", en: "Values breathing room and relaxed pacing" },
@@ -1482,10 +1223,12 @@
           love: { ko: "집착이나 과한 간섭 없이 각자의 일상을 존중하며 건강하게 만납니다.", en: "Prefers steady trust and personal space over clinginess." },
           talk: { ko: "무거운 분위기도 가볍게 환기하며 여유 있는 시선을 유지합니다.", en: "Eases heavy tension with calm perspective and lightness." },
           tip: { ko: "여유로운 태도가 무관심으로 비치지 않게 가끔 애정을 표현해 주세요.", en: "Add occasional clear affection so space isn't mistaken for distance." },
+          goodReason: { ko: "미레의 차분한 안정감 속에서 윈클의 자유로운 호흡이 자연스럽게 어우러집니다.", en: "MIST-LAKE's calm grounding pairs naturally with WIND-CLOUD's easy pace." },
+          cautionFix: { ko: "썬샤는 따뜻한 관심과 표현을 자주 원합니다. 혼자 쉬는 시간을 가질 때 미리 알려 주면 오해가 줄어듭니다.", en: "SUN-SHINE likes frequent warmth; let them know ahead when you need quiet solo time." },
           bg: "#E3FAFC", color: "#0B7285"
         },
         "윈레": {
-          code: "윈레", en: "WIND-RAINBOW", wave: "WIND",
+          code: "윈레", en: "WIND-RAINBOW", wave: "WIND", goodMatch: "썬번", cautionMatch: "미포",
           waveName: { ko: "윈파 · 유연·자유", en: "WIND · Flexible & Free" },
           sub: { ko: "무지개", en: "Prism Rainbow" },
           shortDesc: { ko: "센스 있게 분위기를 살리는 티키타카 장인", en: "Lifts the mood with quick wit and banter" },
@@ -1494,10 +1237,12 @@
           love: { ko: "재치 있는 대화와 적당한 거리 감각으로 함께 있을 때 즐거운 에너지를 줍니다.", en: "Keeps connection upbeat through humor and natural pacing." },
           talk: { ko: "상대의 말맛을 잘 살려 받고 어색한 공기도 부드럽게 넘깁니다.", en: "Picks up cues quickly and keeps conversation engaging." },
           tip: { ko: "농담 뒤에 숨은 진지한 진심도 가끔은 담백하게 전해 보세요.", en: "Let genuine feelings show plainly without always using humor." },
+          goodReason: { ko: "썬번의 거침없는 추진력과 윈레의 재치가 만나 활기차고 웃음 많은 관계가 됩니다.", en: "SUN-BOLT's momentum and WIND-RAINBOW's wit create bright, lively energy." },
+          cautionFix: { ko: "미포는 가벼운 농담보다 진중한 신뢰를 먼저 확인하려 합니다. 장난을 줄이고 진심을 차분히 보여 주세요.", en: "MIST-FOG values sincerity over banter; dial back jokes and show steady care." },
           bg: "#E3FAFC", color: "#0B7285"
         },
         "윈스": {
-          code: "윈스", en: "WIND-SKY", wave: "WIND",
+          code: "윈스", en: "WIND-SKY", wave: "WIND", goodMatch: "미듀", cautionMatch: "썬스",
           waveName: { ko: "윈파 · 유연·자유", en: "WIND · Flexible & Free" },
           sub: { ko: "맑은 하늘", en: "Clear Sky" },
           shortDesc: { ko: "뒤끝 없이 쿨하고 솔직하게 어울리는 관계형", en: "Candid, drama-free communication style" },
@@ -1506,10 +1251,12 @@
           love: { ko: "밀당이나 감정 소모보다 솔직하고 개운한 관계를 선호합니다.", en: "Values straightforwardness and low-drama honesty." },
           talk: { ko: "할 말은 담백하게 나누고 불필요한 오해를 오래 쌓지 않습니다.", en: "Communicates openly and moves forward without lingering friction." },
           tip: { ko: "상대가 공감을 원할 때는 해결책보다 짧은 공감 한마디를 먼저 건네 보세요.", en: "Offer brief emotional validation before practical advice." },
+          goodReason: { ko: "미듀의 섬세한 챙김이 윈스의 담백한 소통에 깊이를 더해 주어 믿음직하게 이어집니다.", en: "MIST-DEW's care adds depth to WIND-SKY's clear, honest communication." },
+          cautionFix: { ko: "썬스의 뜨거운 반응이 부담스럽게 느껴질 수 있습니다. 피하기보다 핵심 의사를 짧고 명확하게 전해 보세요.", en: "SUN-STORM's intensity can feel heavy; state your intent briefly rather than pulling away." },
           bg: "#E3FAFC", color: "#0B7285"
         },
         "미듀": {
-          code: "미듀", en: "MIST-DEW", wave: "MIST",
+          code: "미듀", en: "MIST-DEW", wave: "MIST", goodMatch: "썬샤", cautionMatch: "윈클",
           waveName: { ko: "미파 · 신중·깊이", en: "MIST · Thoughtful & Deep" },
           sub: { ko: "새벽 이슬", en: "Morning Dew" },
           shortDesc: { ko: "조용히 기억했다가 세심하게 챙기는 배려파", en: "Remembers small details and cares quietly" },
@@ -1518,10 +1265,12 @@
           love: { ko: "요란한 표현보다 일상의 작은 필요를 챙기는 세심함으로 마음을 전합니다.", en: "Expresses care through attentive everyday gestures." },
           talk: { ko: "상대의 말투와 컨디션을 세심히 살피며 차분히 듣습니다.", en: "Listens closely and notices subtle shifts in mood." },
           tip: { ko: "말하지 않아도 알아주길 기다리기보다 내 바람도 조금씩 말해 보세요.", en: "Share your own needs openly instead of waiting for hints." },
+          goodReason: { ko: "썬샤의 따뜻한 표현력과 미듀의 세심한 배려가 서로의 빈틈을 채워 줍니다.", en: "SUN-SHINE's warmth and MIST-DEW's thoughtfulness complement each other naturally." },
+          cautionFix: { ko: "윈클의 느슨한 호흡 때문에 서운함을 혼자 삼키기 쉽습니다. 원하는 바를 짧게 말로 꺼내 보세요.", en: "WIND-CLOUD's loose pace can cause quiet hurt; voice what you need plainly." },
           bg: "#EDF2FF", color: "#364FC7"
         },
         "미문": {
-          code: "미문", en: "MIST-MOON", wave: "MIST",
+          code: "미문", en: "MIST-MOON", wave: "MIST", goodMatch: "윈브", cautionMatch: "썬번",
           waveName: { ko: "미파 · 신중·깊이", en: "MIST · Thoughtful & Deep" },
           sub: { ko: "은은한 달빛", en: "Soft Moonlight" },
           shortDesc: { ko: "묵묵히 곁을 지키며 깊은 신뢰를 주는 타입", en: "Steady presence that builds deep trust" },
@@ -1530,10 +1279,12 @@
           love: { ko: "시간이 흐를수록 믿음이 깊어지며 한결같은 태도로 상대를 대합니다.", en: "Builds enduring trust through calm consistency." },
           talk: { ko: "가벼운 빈말 대신 진심을 담아 신중하게 말합니다.", en: "Chooses words thoughtfully with genuine sincerity." },
           tip: { ko: "믿는 사람에게는 고민을 혼자 삭이지 말고 나누어 보세요.", en: "Let trusted people share your worries instead of holding them alone." },
+          goodReason: { ko: "윈브의 편안한 호흡이 미문의 신중함을 부드럽게 풀어 주어 오래 믿고 함께할 수 있습니다.", en: "WIND-BREEZE's ease softens MIST-MOON's caution for steady companionship." },
+          cautionFix: { ko: "썬번의 빠른 결정과 직진에 압도될 수 있습니다. 고민 중이라면 지금 생각하는 시간을 갖고 있다고 알려 주세요.", en: "SUN-BOLT's fast pace can feel overwhelming; share that you're thinking it through." },
           bg: "#EDF2FF", color: "#364FC7"
         },
         "미레": {
-          code: "미레", en: "MIST-LAKE", wave: "MIST",
+          code: "미레", en: "MIST-LAKE", wave: "MIST", goodMatch: "윈클", cautionMatch: "썬스",
           waveName: { ko: "미파 · 신중·깊이", en: "MIST · Thoughtful & Deep" },
           sub: { ko: "잔잔한 호수", en: "Still Lake" },
           shortDesc: { ko: "감정 기복이 적고 안정감을 주는 버팀목형", en: "Calm, grounded presence that brings stability" },
@@ -1542,10 +1293,12 @@
           love: { ko: "감정 기복이 크지 않아 상대가 편하게 기댈 수 있는 안정감을 줍니다.", en: "Brings steady calm and low-volatility support." },
           talk: { ko: "흥분하기보다 차분히 생각을 정리해 전달합니다.", en: "Organizes thoughts calmly and speaks with steady clarity." },
           tip: { ko: "기쁠 때나 반가울 때는 표정과 말을 조금 더 크게 표현해 보세요.", en: "Show joy a bit more openly so calmness feels warm." },
+          goodReason: { ko: "미레의 평온한 기준과 윈클의 자유로움이 만나 서로에게 부담 없는 안식처가 됩니다.", en: "MIST-LAKE's calm and WIND-CLOUD's freedom create an easy, low-stress space." },
+          cautionFix: { ko: "썬스의 몰아치는 감정 표현에 지칠 수 있습니다. 차분히 듣되 내 감정의 한계도 분명히 말해 주세요.", en: "SUN-STORM's high intensity can tire you; listen calmly while stating your limits." },
           bg: "#EDF2FF", color: "#364FC7"
         },
         "미포": {
-          code: "미포", en: "MIST-FOG", wave: "MIST",
+          code: "미포", en: "MIST-FOG", wave: "MIST", goodMatch: "썬플", cautionMatch: "썬번",
           waveName: { ko: "미파 · 신중·깊이", en: "MIST · Thoughtful & Deep" },
           sub: { ko: "새벽 안개", en: "Dawn Fog" },
           shortDesc: { ko: "천천히 마음을 열지만 한 번 열면 깊은 진국", en: "Slow to open up, deeply devoted once close" },
@@ -1554,11 +1307,13 @@
           love: { ko: "신뢰가 쌓이기까지 시간이 걸리지만 한 번 마음을 열면 깊게 아낍니다.", en: "Takes time to open up, then cares deeply and loyally." },
           talk: { ko: "가벼운 대화보다 진심이 담긴 깊은 대화를 선호합니다.", en: "Prefers meaningful depth over surface chatter." },
           tip: { ko: "내 속도를 존중해 주는 사람과 천천히 신뢰를 쌓아 가세요.", en: "Build trust gradually with people who respect your pace." },
+          goodReason: { ko: "썬플의 진중한 확신과 미포의 깊은 진심이 맞물리면 시간이 갈수록 깊어지는 관계가 됩니다.", en: "SUN-FLARE's certainty and MIST-FOG's depth grow stronger over time." },
+          cautionFix: { ko: "썬번의 즉각적인 반응 요구가 부담스러울 수 있습니다. 천천히 마음을 여는 과정임을 솔직하게 말해 보세요.", en: "SUN-BOLT's immediate pace can feel fast; say openly that you warm up gradually." },
           bg: "#EDF2FF", color: "#364FC7"
         }
       };
 
-      function getAvatarSVG(code, size = 50) {
+      function getAvatarSVG(code, size = 48) {
         const map = {
           "썬번": `<svg width="${size}" height="${size}" viewBox="0 0 64 64" fill="none"><circle cx="32" cy="32" r="25" fill="#FFE8CC"/><path d="M36 10L18 35H31L27 54L46 29H33L36 10Z" fill="#FF8A00" stroke="#D9480F" stroke-width="2.5" stroke-linejoin="round"/><circle cx="29" cy="32" r="2" fill="#1E293B"/><circle cx="36" cy="32" r="2" fill="#1E293B"/></svg>`,
           "썬샤": `<svg width="${size}" height="${size}" viewBox="0 0 64 64" fill="none"><circle cx="32" cy="32" r="14" fill="#FFB800" stroke="#D9480F" stroke-width="2.5"/><g stroke="#FF8A00" stroke-width="3" stroke-linecap="round"><line x1="32" y1="8" x2="32" y2="13"/><line x1="32" y1="51" x2="32" y2="56"/><line x1="8" y1="32" x2="13" y2="32"/><line x1="51" y1="32" x2="56" y2="32"/><line x1="15" y1="15" x2="19" y2="19"/><line x1="45" y1="45" x2="49" y2="49"/><line x1="49" y1="15" x2="45" y2="19"/><line x1="19" y1="45" x2="15" y2="49"/></g><circle cx="28" cy="31" r="2.2" fill="#1E293B"/><circle cx="36" cy="31" r="2.2" fill="#1E293B"/><path d="M29 35.5C30.5 37.5 33.5 37.5 35 35.5" stroke="#1E293B" stroke-width="2.2" stroke-linecap="round"/></svg>`,
@@ -1578,19 +1333,19 @@
 
       const QUESTIONS = [
         { q: { ko: "여럿이 모인 자리에서 내 포지션에 가까운 쪽은?", en: "What is your usual role in a group gathering?" }, opts: [
-          { t: { ko: "분위기를 이끌고 리액션을 크게 주도한다.", en: "Lead the vibe and react enthusiastically" }, w: "SUN", s: "썬번" },
+          { t: { ko: "분위기를 이끌고 리액션을 크게 주도한다.", en: "Lead the vibe and react boldly" }, w: "SUN", s: "썬번" },
           { t: { ko: "이리저리 오가며 웃음 포인트를 만든다.", en: "Move around and spark fun moments" }, w: "WIND", s: "윈레" },
           { t: { ko: "말수는 적어도 한두 사람과 깊게 이야기한다.", en: "Talk quietly with one or two close people" }, w: "MIST", s: "미포" }
         ]},
         { q: { ko: "상대방의 답장이 평소보다 반나절 이상 늦을 때?", en: "When someone takes half a day or more to reply?" }, opts: [
-          { t: { ko: "무슨 일 있나 궁금해서 마음이 먼저 앞선다.", en: "Feel impatient and wonder right away what happened" }, w: "SUN", s: "썬스" },
-          { t: { ko: "바쁘겠지 뭐 하고 내 할 일 하면서 기다린다.", en: "Assume they're busy and focus on my own day" }, w: "WIND", s: "윈클" },
-          { t: { ko: "혹시 내가 실수했나 혼자 속으로 생각 정리한다.", en: "Quietly check if I said something wrong" }, w: "MIST", s: "미듀" }
+          { t: { ko: "무슨 일 있나 궁금해서 마음이 먼저 앞선다.", en: "Feel curious right away about what happened" }, w: "SUN", s: "썬스" },
+          { t: { ko: "바쁘겠지 하고 내 할 일을 하며 편하게 기다린다.", en: "Assume they're busy and focus on my own day" }, w: "WIND", s: "윈클" },
+          { t: { ko: "혹시 내가 실수했나 혼자 속으로 생각을 정리한다.", en: "Quietly check if I said something off" }, w: "MIST", s: "미듀" }
         ]},
         { q: { ko: "마음이 식을 때 나타나는 내 반응은?", en: "How do you react when feelings start cooling down?" }, opts: [
-          { t: { ko: "표현과 온도가 확 식으며 태도가 금방 달라진다.", en: "My warmth drops fast and my attitude shifts" }, w: "SUN", s: "썬플" },
+          { t: { ko: "표현과 온도가 확 식으며 태도가 금방 달라진다.", en: "My warmth drops fast and attitude shifts" }, w: "SUN", s: "썬플" },
           { t: { ko: "연락 간격이 길어지며 자연스럽게 멀어진다.", en: "Replies space out and distance grows naturally" }, w: "WIND", s: "윈스" },
-          { t: { ko: "겉으로 티 안 내도 속으로 마음을 접으며 선을 긋는다.", en: "Stay polite outside while quietly closing the door inside" }, w: "MIST", s: "미문" }
+          { t: { ko: "겉으로 티 안 내도 속으로 마음을 접으며 선을 긋는다.", en: "Stay polite outside while quietly closing inside" }, w: "MIST", s: "미문" }
         ]},
         { q: { ko: "호감 가는 사람이 생겼을 때?", en: "When you start liking someone new?" }, opts: [
           { t: { ko: "망설임 없이 먼저 다가가고 호감을 표현한다.", en: "Step forward first and show clear interest" }, w: "SUN", s: "썬번" },
@@ -1598,17 +1353,17 @@
           { t: { ko: "천천히 지켜보며 마음이 확신될 때 다가간다.", en: "Observe calmly until feelings feel sure" }, w: "MIST", s: "미포" }
         ]},
         { q: { ko: "친구가 고민을 털어놓을 때?", en: "When a friend shares a worry?" }, opts: [
-          { t: { ko: "같이 움직여 주며 현실적인 해결책을 함께 찾는다.", en: "Jump in to help and find practical solutions" }, w: "SUN", s: "썬샤" },
-          { t: { ko: "유쾌하게 기분을 환기하며 무거운 공기를 덜어준다.", en: "Lighten the mood and ease the tension" }, w: "WIND", s: "윈레" },
+          { t: { ko: "같이 움직여 주며 현실적인 해결책을 함께 찾는다.", en: "Jump in to help and find practical answers" }, w: "SUN", s: "썬샤" },
+          { t: { ko: "유쾌하게 기분을 환기하며 무거운 공기를 덜어준다.", en: "Lighten the mood and ease heavy tension" }, w: "WIND", s: "윈레" },
           { t: { ko: "끝까지 조용히 들어주며 세심하게 공감한다.", en: "Listen patiently and empathize with care" }, w: "MIST", s: "미듀" }
         ]},
         { q: { ko: "관계에서 서운한 점이 생겼을 때?", en: "When you feel hurt in a relationship?" }, opts: [
-          { t: { ko: "그 자리에서 솔직하게 말해야 속이 후련하다.", en: "Speak honestly right away so it doesn't linger" }, w: "SUN", s: "썬번" },
+          { t: { ko: "그 자리에서 솔직하게 말해야 속이 후련하다.", en: "Speak honestly right away so it clears up" }, w: "SUN", s: "썬번" },
           { t: { ko: "모나지 않게 넘기려 하며 부담 없이 푼다.", en: "Keep things smooth and resolve it lightly" }, w: "WIND", s: "윈브" },
           { t: { ko: "감정이 가라앉은 뒤 조심스럽게 꺼낸다.", en: "Bring it up thoughtfully after cooling down" }, w: "MIST", s: "미레" }
         ]},
         { q: { ko: "낯선 사람이 많은 자리에선?", en: "In a room full of unfamiliar people?" }, opts: [
-          { t: { ko: "먼저 말을 걸고 에너지를 띄우며 어울린다.", en: "Start conversations first and energize the group" }, w: "SUN", s: "썬샤" },
+          { t: { ko: "먼저 말을 걸고 에너지를 띄우며 어울린다.", en: "Start conversations first and energize the room" }, w: "SUN", s: "썬샤" },
           { t: { ko: "편한 사람들과 자연스럽게 호흡을 맞춘다.", en: "Match the flow comfortably with relaxed people" }, w: "WIND", s: "윈브" },
           { t: { ko: "조용히 관찰하다가 마음이 맞는 이와 깊어진다.", en: "Observe quietly and connect deeply with a few" }, w: "MIST", s: "미포" }
         ]},
@@ -1623,19 +1378,19 @@
           { t: { ko: "속이 깊고 한결같이 믿음직하다.", en: "Thoughtful inside and steady over time" }, w: "MIST", s: "미문" }
         ]},
         { q: { ko: "상대가 갑자기 거리를 두는 것 같을 때?", en: "When someone seems to pull away suddenly?" }, opts: [
-          { t: { ko: "이유를 묻거나 솔직하게 확인해 본다.", en: "Ask directly to clear up what's happening" }, w: "SUN", s: "썬스" },
+          { t: { ko: "이유를 묻거나 솔직하게 확인해 본다.", en: "Ask directly to clear up what is happening" }, w: "SUN", s: "썬스" },
           { t: { ko: "한 발 물러서서 흐름을 지켜보며 여유를 둔다.", en: "Step back calmly and give natural space" }, w: "WIND", s: "윈클" },
           { t: { ko: "혼자만의 시간을 가지며 마음을 정리한다.", en: "Spend quiet time alone to sort my feelings" }, w: "MIST", s: "미레" }
         ]},
         { q: { ko: "선물이나 챙김의 스타일은?", en: "What fits your style of gift-giving or care?" }, opts: [
           { t: { ko: "확실하고 기분 좋게 놀라게 해주는 쪽", en: "Bold, cheerful gestures that brighten the day" }, w: "SUN", s: "썬샤" },
-          { t: { ko: "센스 있는 한마디나 취향 저격 간식", en: "Clever notes or casual treats they enjoy" }, w: "WIND", s: "윈레" },
+          { t: { ko: "센스 있는 한마디나 취향에 맞는 가벼운 선물", en: "Clever notes or casual treats they enjoy" }, w: "WIND", s: "윈레" },
           { t: { ko: "흘린 말까지 기억했다가 꼭 맞는 걸 챙기는 쪽", en: "Remembering a passing note and caring quietly" }, w: "MIST", s: "미듀" }
         ]},
         { q: { ko: "연애에서 가장 소중한 분위기는?", en: "What atmosphere matters most in a relationship?" }, opts: [
           { t: { ko: "뜨겁고 확실하게 부딪히는 열정", en: "Warm, unmistakable spark and devotion" }, w: "SUN", s: "썬스" },
           { t: { ko: "구속 없이 편안하고 자유로운 호흡", en: "Easy breathing room without pressure" }, w: "WIND", s: "윈클" },
-          { t: { ko: "시간이 지나도 차분히 깊어지는 안정감", en: "Calm stability that deepens over time" }, w: "MIST", s: "미레" }
+          { t: { ko: "차분하게 깊어지는 신뢰와 안정", en: "Calm trust that deepens over time" }, w: "MIST", s: "미레" }
         ]},
         { q: { ko: "갈등이 생겼을 때 내 해결 방식은?", en: "How do you usually handle disagreements?" }, opts: [
           { t: { ko: "빨리 이야기하고 털어내는 편", en: "Talk it out promptly and clear the air" }, w: "SUN", s: "썬번" },
@@ -1663,9 +1418,9 @@
           { t: { ko: "상대 일정과 컨디션을 먼저 살핀다.", en: "Check the other person's schedule and energy first" }, w: "MIST", s: "미듀" }
         ]},
         { q: { ko: "관계에서 선을 긋게 되는 계기는?", en: "What makes you draw a clear boundary?" }, opts: [
-          { t: { ko: "태도나 행동이 선을 넘을 때 바로", en: "When boundaries or respect are crossed" }, w: "SUN", s: "썬플" },
+          { t: { ko: "태도나 행동이 선을 넘을 때 바로", en: "When attitude or actions cross a line right away" }, w: "SUN", s: "썬플" },
           { t: { ko: "대화 결이 안 맞고 피곤할 때", en: "When the rhythm feels draining and off" }, w: "WIND", s: "윈스" },
-          { t: { ko: "신뢰가 깨지거나 진심이 없다고 느껴질 때", en: "When trust breaks or sincerity is missing" }, w: "MIST", s: "미포" }
+          { t: { ko: "신뢰가 깨지거나 속내를 감출 때", en: "When trust breaks or true feelings are hidden" }, w: "MIST", s: "미포" }
         ]},
         { q: { ko: "친해지는 속도를 돌아보면 나는?", en: "How fast do you warm up to new people?" }, opts: [
           { t: { ko: "결이 맞으면 순식간에 가까워진다.", en: "Click fast when the energy matches" }, w: "SUN", s: "썬샤" },
@@ -1676,259 +1431,136 @@
           { t: { ko: "솔직한 표현과 변치 않는 열정", en: "Honest expression and steady enthusiasm" }, w: "SUN", s: "썬스" },
           { t: { ko: "서로 숨 막히지 않는 여유와 즐거운 소통", en: "Easy breathing room and enjoyable talk" }, w: "WIND", s: "윈브" },
           { t: { ko: "깊은 신뢰와 서로를 아끼는 진심", en: "Deep trust and mutual care" }, w: "MIST", s: "미문" }
+        ]},
+        { q: { ko: "데이트 코스를 짤 때 내 성향은?", en: "How do you plan a date?" }, opts: [
+          { t: { ko: "가 보고 싶은 곳을 골라 먼저 제안한다.", en: "Pick a fun spot I want and suggest it directly" }, w: "SUN", s: "썬번" },
+          { t: { ko: "분위기 좋은 곳 위주로 가볍게 골라 본다.", en: "Choose easygoing spots that fit the mood" }, w: "WIND", s: "윈브" },
+          { t: { ko: "상대가 좋아할 만한 취향과 동선을 떠올린다.", en: "Think of places and routes suited to them" }, w: "MIST", s: "미듀" }
+        ]},
+        { q: { ko: "연락 빈도에 대한 내 생각은?", en: "How do you feel about messaging frequency?" }, opts: [
+          { t: { ko: "보고 싶을 때 자주 나누는 편이 좋다.", en: "Frequent messages feel natural when I miss them" }, w: "SUN", s: "썬스" },
+          { t: { ko: "서로 부담 없는 리듬이면 충분하다.", en: "Any comfortable, low-pressure rhythm works" }, w: "WIND", s: "윈클" },
+          { t: { ko: "짧아도 진심이 담긴 대화가 더 중요하다.", en: "Sincere talks matter more than constant pings" }, w: "MIST", s: "미문" }
+        ]},
+        { q: { ko: "오해가 생겼을 때 내 태도는?", en: "What is your attitude when a misunderstanding happens?" }, opts: [
+          { t: { ko: "오래 끌지 않고 바로 짚고 넘어가려 한다.", en: "Clear it up promptly without letting it linger" }, w: "SUN", s: "썬플" },
+          { t: { ko: "부드럽게 웃으며 풀고 분위기를 가볍게 만든다.", en: "Smooth things over gently and keep it light" }, w: "WIND", s: "윈스" },
+          { t: { ko: "상대 입장을 한 번 더 헤아린 뒤 말한다.", en: "Consider their side first before speaking" }, w: "MIST", s: "미레" }
+        ]},
+        { q: { ko: "내가 진심을 다해 마음을 열 때는?", en: "When do you truly open your heart?" }, opts: [
+          { t: { ko: "마음이 닿았다고 느꼈을 때 망설이지 않는다.", en: "Once I feel the connection, I don't hold back" }, w: "SUN", s: "썬샤" },
+          { t: { ko: "함께 있을 때 꾸밈없이 편하다고 느낄 때다.", en: "When I can be completely relaxed and myself" }, w: "WIND", s: "윈브" },
+          { t: { ko: "시간을 거치며 믿음이 확실해졌을 때다.", en: "After trust becomes clear over time" }, w: "MIST", s: "미포" }
+        ]},
+        { q: { ko: "나를 가장 잘 설명하는 관계 키워드는?", en: "Which keyword best describes your relationship style?" }, opts: [
+          { t: { ko: "선명한 열정과 빠른 실행력", en: "Clear passion and fast action" }, w: "SUN", s: "썬스" },
+          { t: { ko: "유연한 호흡과 자연스러운 여유", en: "Flexible flow and easy breathing room" }, w: "WIND", s: "윈클" },
+          { t: { ko: "차분한 신뢰와 깊은 진심", en: "Calm trust and genuine depth" }, w: "MIST", s: "미레" }
         ]}
-      ];
-
-      const DUO_LIST = [
-        { rank: 1, a: "썬샤", b: "미듀", tag: "온기와 섬세함의 조화", title: "따뜻한 햇살과 새벽 이슬", desc: "썬샤의 밝은 온기가 분위기를 살리고, 미듀의 세심한 배려가 관계를 깊고 단단하게 이어 줍니다." },
-        { rank: 2, a: "윈브", b: "미문", tag: "여유와 신뢰의 균형", title: "산들바람과 은은한 달빛", desc: "윈브의 편안한 호흡과 미문의 한결같은 신뢰가 만나 과한 감정 소모 없이 오래가기 좋습니다." },
-        { rank: 3, a: "썬번", b: "윈레", tag: "빠른 추진력과 센스", title: "한낮의 번개와 무지개", desc: "썬번의 거침없는 추진력에 윈레의 재치가 더해져 지루할 틈 없는 유쾌한 케미를 만듭니다." },
-        { rank: 4, a: "미레", b: "윈클", tag: "차분함과 자유로움", title: "잔잔한 호수와 뭉게구름", desc: "서로의 공간을 존중하면서도 차분한 안정감을 나누는 부담 없는 균형 커플입니다." },
-        { rank: 5, a: "썬플", b: "미포", tag: "깊은 진심의 공명", title: "노을 불꽃과 새벽 안개", desc: "처음엔 조심스럽지만 한 번 마음이 통하면 누구보다 진지하고 깊은 애정을 나눕니다." },
-        { rank: 6, a: "윈스", b: "썬샤", tag: "담백함과 밝은 에너지", title: "맑은 하늘과 아침 햇살", desc: "뒤끝 없이 솔직한 소통과 밝은 에너지가 만나 오해가 쌓이지 않고 시원하게 풀립니다." },
-        { rank: 7, a: "썬스", b: "썬번", tag: "초고속 직진 듀오", title: "열대 폭풍과 한낮의 번개", desc: "감정도 행동도 빠르게 움직여 속도가 잘 맞지만, 충돌할 때는 한 박자 쉬어 가는 여유가 필요합니다." },
-        { rank: 8, a: "윈레", b: "윈브", tag: "유쾌한 티키타카", title: "무지개와 산들바람", desc: "대화 호흡이 잘 맞고 즐겁지만, 중요한 결정은 미루지 않고 분명히 정하는 것이 좋습니다." },
-        { rank: 9, a: "미문", b: "미레", tag: "단단한 신뢰 버팀목", title: "은은한 달빛과 잔잔한 호수", desc: "차분하고 믿음직한 관계로 흘러가며, 가끔은 기쁜 감정을 더 크게 표현하면 더 따뜻해집니다." },
-        { rank: 10, a: "썬번", b: "미포", tag: "속도 차 조율 필요", title: "한낮의 번개와 새벽 안개", desc: "직진하는 속도와 천천히 마음을 여는 속도가 달라 서로의 리듬을 존중하는 대화가 중요합니다." },
-        { rank: 11, a: "윈클", b: "썬스", tag: "여유와 몰입의 온도차", title: "뭉게구름과 열대 폭풍", desc: "한쪽은 여유를 원하고 한쪽은 몰입을 원할 수 있어, 기대치와 연락 속도를 조율하면 좋습니다." },
-        { rank: 12, a: "미듀", b: "윈스", tag: "섬세함과 쿨함의 차이", title: "새벽 이슬과 맑은 하늘", desc: "세심한 챙김과 쿨한 넘김의 차이가 생길 수 있으니, 서운함은 혼자 안기보다 짧게 말로 전하는 것이 좋습니다." }
-      ];
-
-      const QUICK_TAGS = {
-        ko: ["#소름돋게정확함", "#연애스타일딱맞음", "#12유형도감재밌음", "#친구랑공유각"],
-        en: ["#ScaryAccurate", "#SpotOnStyle", "#LoveTheDex", "#MustShare"]
-      };
-
-      const DEFAULT_REVIEWS = [
-        { code: "썬번", stars: 5, text: "꽂히면 바로 직진하는 성향까지 콕 짚어줘서 친구들이랑 결과 공유하면서 웃었어요." },
-        { code: "윈레", stars: 5, text: "대화 호흡이나 연락 스타일이 딱 맞아서 12유형 도감이랑 조합표까지 다 읽어봤습니다." },
-        { code: "미듀", stars: 5, text: "조용히 챙기는 성향인데 3파 에너지 비율까지 같이 보여줘서 내 패턴이 한눈에 정리됩니다." }
       ];
 
       const I18N = {
         ko: {
           brand: "감정·기상 연구소",
-          tabTest: "테스트",
-          tabDex: "12유형 도감",
-          tabMeme: "밈 조합표",
+          tabs: { home: "홈", dex: "날씨 도감", compat: "궁합 설명" },
           pillSun: "썬파 · 직진·열정",
           pillWind: "윈파 · 유연·자유",
           pillMist: "미파 · 신중·깊이",
           heroTitle: "내가 몰랐던 나의 연애 기상도를 만나보세요",
           heroKicker: "감정·기상 연구소 · 날씨 3파 × 12유형 관계 분석",
-          heroDesc: "20가지 일상 상황 질문으로 나의 썬파·윈파·미파 비율과 12가지 세부 유형, 성향 분포 기준 희귀도, 심층 해설과 3×3 관계 조합표·12궁합 해설까지 한 번에 확인해 보세요.",
+          heroDesc: "25가지 일상 상황 질문으로 나의 썬파·윈파·미파 비율과 12가지 날씨 유형, 내 기준 12유형 궁합과 해법까지 한 번에 확인해 보세요.",
           startBtn: "지금 바로 날씨 유형 테스트 시작 →",
-          insightTitle: "나의 관계 패턴을 선명하게 이해할 수 있을까요?",
-          insightSub: "연애와 인간관계를 풀어주는 4가지 핵심 통찰",
-          insights: [
-            ["1", "자기 이해", "호감이 생겼을 때와 마음이 식을 때 나타나는 나만의 감정 속도와 표현 방식을 객관적으로 파악합니다."],
-            ["2", "더 좋은 연애·썸", "상대와의 온도 차이로 생기는 오해를 줄이고, 내 유형에 맞는 호감 표현과 갈등 대처법을 확인합니다."],
-            ["3", "모임 포지션 파악", "새로운 모임이나 친구 사이에서 내가 자연스럽게 맡는 역할과 관계 피로도가 쌓이는 지점을 짚어줍니다."],
-            ["4", "3×3 밈 조합표", "썬파·윈파·미파가 만났을 때 벌어지는 조합과 12가지 세부 유형 특성을 한눈에 비교합니다."]
-          ],
           compareTitle: "감정·기상 연구소 테스트만의 차별점",
-          compareSub: "가벼운 재미를 넘어 실전 관계 해석까지 담았습니다",
+          compareSub: "내 성향 기준 궁합 설명과 실전 해법까지 담았습니다",
           basicTitle: "일반 간단 테스트",
           basicItems: [
             "× 3~4가지 단순 유형으로만 뭉뚱그려 분류",
-            "× 한두 문항 선택에 따라 결과가 크게 흔들림",
-            "× 내 안의 기류 비율과 궁합 맥락이 부족함"
+            "× 3×3 큰 기류 표만 봐서 내 세부 유형이 안 보임",
+            "× 관계에서 막힐 때 어떤 해법이 맞는지 부족함"
           ],
           labTitle: "감정·기상 연구소 테스트",
           labItems: [
-            "✓ 상위 3파 비율(%) + 세부 12유형 정밀 매칭",
-            "✓ 20문항 교차검증으로 일관된 관계 성향 도출",
-            "✓ 연애·대화·갈등 팁과 3×3 조합표·12궁합 제공"
+            "✓ 3파 에너지 비율(%) + 12가지 날씨 유형 정밀 매칭",
+            "✓ 내 기준 찰떡궁합·주의궁합 해법 및 12유형 궁합 제공",
+            "✓ 궁합 설명 탭에서 12×12 전체 조합 탐색 가능"
           ],
-          reviewsTitle: "참여자 결과 소감",
-          reviewsSub: "테스트를 마친 참여자들이 남긴 실제 유형별 소감입니다.",
-          badgeDefault: "유형 아이콘 기반 후기",
-          badgeSheet: "구글 시트 실시간 연동 후기",
           qLabel: (c, t) => `질문 ${c} / ${t}`,
           prevBtn: "이전",
           nextBtn: "다음",
           finishBtn: "결과 확인하기",
-          ratioTitle: "나의 날씨 3파 에너지 비율",
           ratioSun: "썬파 (직진·열정)",
           ratioWind: "윈파 (유연·자유)",
           ratioMist: "미파 (신중·깊이)",
           analysisHeaders: ["연애 · 호감 시그널", "대화 · 갈등 습관", "관계 편안 팁"],
-          formTitle: "나의 감정 날씨 테스트 소감 남기기",
-          formSub: "태그 버튼을 누르거나 짧은 소감을 적어 내 날씨 아이콘과 함께 남겨보세요.",
-          starOpts: [
-            "★★★★★ (5점 · 딱 내 얘기예요)",
-            "★★★★☆ (4점 · 꽤 정확해요)",
-            "★★★☆☆ (3점 · 흥미로워요)"
-          ],
-          inputPlaceholder: "태그를 누르거나 짧은 소감을 직접 적어주세요",
-          submitBtn: "소감 남기기",
-          googleFormLink: "구글 폼 창에서 직접 소감 제출하기",
-          copyBtn: "결과 링크 복사",
-          goDexBtn: "12유형 도감 보기",
-          goMemeBtn: "밈 조합표 보기",
+          chemTitle: "내 유형 기준 찰떡궁합 & 주의궁합 해법",
+          goodLabel: "찰떡궁합",
+          cautionLabel: "주의궁합 · 풀어나가는 해법",
+          twelveRelTitle: "내 성향 기준 12가지 유형과의 궁합 설명",
+          twelveRelSub: "나를 포함한 12가지 날씨 유형과 만났을 때의 흐름과 포인트를 정리했습니다.",
+          goDexBtn: "날씨 도감 보기",
+          goCompatBtn: "궁합 설명 보기",
           retryBtn: "테스트 다시 하기",
-          dexTitle: "감정·기상 연구소 · 12유형 도감",
-          dexSub: "기류별 필터로 12가지 세부 날씨 캐릭터의 특징과 성향 분포를 살펴보세요.",
+          dexTitle: "감정·기상 연구소 · 날씨 도감",
+          dexSub: "12가지 날씨 유형의 특징과 성향 분포 기준을 살펴보세요.",
           filters: [["ALL", "전체 (12종)"], ["SUN", "썬파 (4종)"], ["WIND", "윈파 (4종)"], ["MIST", "미파 (4종)"]],
-          memeTitle: "감정·기상 연구소 · 3×3 기류 조합표 & 12궁합",
-          memeSub: "이모지 대신 3파 컬러 도트와 태그 칩으로 정리한 현실 관계 조합표와 12가지 듀오 스토리입니다.",
-          matrixHTML: `
-            <table class="matrix-table">
-              <thead>
-                <tr>
-                  <th class="matrix-corner">상대 ▶<br />▼ 나</th>
-                  <th style="color: var(--sun-badge);">썬파 (직진·열정)</th>
-                  <th style="color: var(--wind-badge);">윈파 (유연·자유)</th>
-                  <th style="color: var(--mist-badge);">미파 (신중·깊이)</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <th style="color: var(--sun-badge);">썬파</th>
-                  <td><div class="combo-head"><span class="pill-dot" style="background:var(--sun-primary)"></span>폭염 직진 듀오</div><span class="combo-chip">초고속 · 밀당제로</span></td>
-                  <td><div class="combo-head"><span class="pill-dot" style="background:var(--wind-primary)"></span>순풍 가속 조합</div><span class="combo-chip">직진 + 센스조율</span></td>
-                  <td><div class="combo-head"><span class="pill-dot" style="background:var(--mist-primary)"></span>햇살과 새벽안개</div><span class="combo-chip">온도차 · 속도조절</span></td>
-                </tr>
-                <tr>
-                  <th style="color: var(--wind-badge);">윈파</th>
-                  <td><div class="combo-head"><span class="pill-dot" style="background:var(--sun-primary)"></span>티키타카 텐션업</div><span class="combo-chip">활기참 · 유쾌함</span></td>
-                  <td><div class="combo-head"><span class="pill-dot" style="background:var(--wind-primary)"></span>자유 기류 비행</div><span class="combo-chip">여유 · 자발성확인</span></td>
-                  <td><div class="combo-head"><span class="pill-dot" style="background:var(--mist-primary)"></span>산들바람과 호수</div><span class="combo-chip">편안함 · 힐링케미</span></td>
-                </tr>
-                <tr>
-                  <th style="color: var(--mist-badge);">미파</th>
-                  <td><div class="combo-head"><span class="pill-dot" style="background:var(--sun-primary)"></span>진국과 직진 만남</div><span class="combo-chip">깊은신뢰 · 호흡확인</span></td>
-                  <td><div class="combo-head"><span class="pill-dot" style="background:var(--wind-primary)"></span>잔잔한 힐링 케미</div><span class="combo-chip">부담제로 · 진심공유</span></td>
-                  <td><div class="combo-head"><span class="pill-dot" style="background:var(--mist-primary)"></span>깊은 신뢰 결속</div><span class="combo-chip">천천히 · 단단함</span></td>
-                </tr>
-              </tbody>
-            </table>`,
-          duoTitle: "12가지 날씨 커플 조합 (1위~12위)",
-          duoSub: "두 기류가 만났을 때 나타나는 케미와 현실 조언을 확인해 보세요.",
-          docs: {
-            about: ["서비스 소개", "감정·기상 연구소(날씨 3파 × 12유형)는 일상 속 소통 방식, 갈등 대처, 관계 거리를 썬파·윈파·미파 기류와 12가지 캐릭터로 풀어낸 자기이해 콘텐츠입니다. 문의: beaverjh@gamil.com"],
-            disclaimer: ["면책 조항", "본 테스트와 유형 해설은 자기 성찰과 즐거움을 위한 콘텐츠이며, 전문적인 심리 진단이나 의학적·상담학적 평가를 대체하지 않습니다."],
-            privacy: ["개인정보처리방침", "별도의 회원가입이나 민감한 개인정보를 요구하지 않습니다. 테스트 응답과 로컬 후기 미리보기는 브라우저 localStorage에만 저장되며, 구글 폼 제출 후기는 후기 표시 목적으로만 활용됩니다."]
-          },
-          fAbout: "서비스 소개",
-          fDisc: "면책 조항",
-          fPriv: "개인정보처리방침",
-          footerCopy: "© 2026 감정·기상 연구소 · 날씨 3파 × 12유형 · 문의: beaverjh@gamil.com",
-          alertEmpty: "태그를 선택하거나 짧은 소감을 입력해 주세요.",
-          alertDone: "소감이 등록되었습니다! 홈 화면의 참여자 결과 소감에서도 바로 볼 수 있습니다.",
-          alertCopied: "테스트 링크가 복사되었습니다!"
+          compatTitle: "감정·기상 연구소 · 궁합 설명 (12×12)",
+          compatSub: "내 유형과 상대 유형을 선택해 12×12 전체 조합 중 원하는 궁합을 바로 확인해 보세요.",
+          pickerLabel: "내 유형과 상대 유형 선택",
+          myTypeLabel: "내 유형",
+          partnerTypeLabel: "상대 유형",
+          compatAllTitle: (myCode) => `${myCode} 기준 12가지 상대 조합 전체 보기`,
+          footerCopy: "© 2026 감정·기상 연구소 · 날씨 3파 × 12유형 · 자기이해 콘텐츠"
         },
         en: {
           brand: "Emotion & Weather Lab",
-          tabTest: "Test",
-          tabDex: "12-Type Dex",
-          tabMeme: "Match Matrix",
+          tabs: { home: "Home", dex: "Weather Dex", compat: "Compatibility" },
           pillSun: "SUN · Direct & Bold",
           pillWind: "WIND · Flexible & Free",
           pillMist: "MIST · Thoughtful & Deep",
           heroTitle: "Discover Your Hidden Relationship Weather Map",
           heroKicker: "Emotion & Weather Lab · 3 Weather Waves × 12 Types",
-          heroDesc: "Explore your SUN, WIND, and MIST balance, 12 weather personas, rarity distribution, deep relationship notes, 3×3 matrix, and 12 duo pairings across 20 everyday scenarios.",
+          heroDesc: "Explore your SUN, WIND, and MIST balance, 12 weather types, your tailored compatibility & solutions, and all 12×12 pairings across 25 scenarios.",
           startBtn: "Start Weather Type Test →",
-          insightTitle: "Can You Clearly Understand Your Relationship Pattern?",
-          insightSub: "4 core insights for love, texting, and group dynamics",
-          insights: [
-            ["1", "Self-Awareness", "Spot how your pace and expression shift when feelings spark or cool down."],
-            ["2", "Better Romance", "Reduce misunderstandings from different emotional tempos and find healthy ways to connect."],
-            ["3", "Group Role", "See the role you naturally take in groups and where social fatigue builds up."],
-            ["4", "3×3 Match Matrix", "Compare how SUN, WIND, and MIST interact across all 12 weather personas."]
-          ],
           compareTitle: "What Makes Emotion & Weather Lab Different?",
-          compareSub: "Practical relationship insights beyond quick one-line labels",
+          compareSub: "Tailored compatibility guides and practical solutions from your type",
           basicTitle: "Typical Quick Quizzes",
           basicItems: [
             "× Broad labels with little nuance",
-            "× Easily swayed by just one or two clicks",
-            "× Misses wave ratios and pairing dynamics"
+            "× Broad 3×3 charts that hide your specific persona",
+            "× Limited guidance on how to handle friction"
           ],
           labTitle: "Emotion & Weather Lab",
           labItems: [
-            "✓ 3-wave energy (%) + 12 detailed personas",
-            "✓ 20 multi-angle scenarios for consistent insight",
-            "✓ Romance, communication tips, 3×3 matrix & 12 duos"
+            "✓ 3-wave ratios (%) + 12 detailed weather personas",
+            "✓ Best match, caution + solution & 12-type breakdown from your view",
+            "✓ Explore all 12×12 pairings in the Compatibility tab"
           ],
-          reviewsTitle: "Participant Reviews",
-          reviewsSub: "Reflections left by test-takers with their weather icons.",
-          badgeDefault: "Type-Icon Reviews",
-          badgeSheet: "Live Google Sheets Reviews",
           qLabel: (c, t) => `Question ${c} / ${t}`,
           prevBtn: "Back",
           nextBtn: "Next",
           finishBtn: "View Result",
-          ratioTitle: "My Weather 3-Wave Energy Ratio",
           ratioSun: "SUN (Direct & Bold)",
           ratioWind: "WIND (Flexible & Free)",
           ratioMist: "MIST (Thoughtful & Deep)",
           analysisHeaders: ["Love & Attraction", "Texting & Conflict", "Relationship Tip"],
-          formTitle: "Leave My Emotional Weather Review",
-          formSub: "Tap quick tags or write a short note to display with your weather icon.",
-          starOpts: [
-            "★★★★★ (5/5 · Scary accurate!)",
-            "★★★★☆ (4/5 · Pretty spot on)",
-            "★★★☆☆ (3/5 · Fun & insightful)"
-          ],
-          inputPlaceholder: "Tap a tag or write a short review...",
-          submitBtn: "Submit Review",
-          googleFormLink: "Submit via Google Form in a new tab",
-          copyBtn: "Copy Result Link",
-          goDexBtn: "Open 12-Type Dex",
-          goMemeBtn: "Open Match Matrix",
+          chemTitle: "Best Match & Caution Solution From My Type",
+          goodLabel: "Best Match",
+          cautionLabel: "Caution & How to Work Through It",
+          twelveRelTitle: "12-Type Compatibility Guide From My Perspective",
+          twelveRelSub: "How your type flows with all 12 weather personas and what to keep in mind.",
+          goDexBtn: "Open Weather Dex",
+          goCompatBtn: "Open Compatibility",
           retryBtn: "Retake Test",
-          dexTitle: "Emotion & Weather Lab · 12 Weather Types",
-          dexSub: "Filter by wave to explore all 12 personas and distribution rates.",
+          dexTitle: "Emotion & Weather Lab · Weather Dex",
+          dexSub: "Browse all 12 weather personas, traits, and distribution rates.",
           filters: [["ALL", "All (12)"], ["SUN", "SUN (4)"], ["WIND", "WIND (4)"], ["MIST", "MIST (4)"]],
-          memeTitle: "Emotion & Weather Lab · 3×3 Matrix & 12 Duos",
-          memeSub: "Clean color-dot and tag-chip matrix plus 12 pairing stories without cluttered emojis.",
-          matrixHTML: `
-            <table class="matrix-table">
-              <thead>
-                <tr>
-                  <th class="matrix-corner">Partner ▶<br />▼ Me</th>
-                  <th style="color: var(--sun-badge);">SUN (Direct)</th>
-                  <th style="color: var(--wind-badge);">WIND (Flexible)</th>
-                  <th style="color: var(--mist-badge);">MIST (Thoughtful)</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <th style="color: var(--sun-badge);">SUN</th>
-                  <td><div class="combo-head"><span class="pill-dot" style="background:var(--sun-primary)"></span>High-Heat Duo</div><span class="combo-chip">Fast Pace · Zero Games</span></td>
-                  <td><div class="combo-head"><span class="pill-dot" style="background:var(--wind-primary)"></span>Bold & Smooth</div><span class="combo-chip">Drive + Adaptability</span></td>
-                  <td><div class="combo-head"><span class="pill-dot" style="background:var(--mist-primary)"></span>Sun & Dawn Fog</div><span class="combo-chip">Pace Gap · Warmth</span></td>
-                </tr>
-                <tr>
-                  <th style="color: var(--wind-badge);">WIND</th>
-                  <td><div class="combo-head"><span class="pill-dot" style="background:var(--sun-primary)"></span>Lively Banter</div><span class="combo-chip">Upbeat · Playful</span></td>
-                  <td><div class="combo-head"><span class="pill-dot" style="background:var(--wind-primary)"></span>Free Flight</div><span class="combo-chip">Easygoing · Clear Intent</span></td>
-                  <td><div class="combo-head"><span class="pill-dot" style="background:var(--mist-primary)"></span>Breeze & Still Lake</div><span class="combo-chip">Calm · Healing</span></td>
-                </tr>
-                <tr>
-                  <th style="color: var(--mist-badge);">MIST</th>
-                  <td><div class="combo-head"><span class="pill-dot" style="background:var(--sun-primary)"></span>Deep Roots & Spark</div><span class="combo-chip">Trust First · Steady</span></td>
-                  <td><div class="combo-head"><span class="pill-dot" style="background:var(--wind-primary)"></span>Quiet Harmony</div><span class="combo-chip">Low Pressure · Sincere</span></td>
-                  <td><div class="combo-head"><span class="pill-dot" style="background:var(--mist-primary)"></span>Steady Bond</div><span class="combo-chip">Slow Burn · Deep Trust</span></td>
-                </tr>
-              </tbody>
-            </table>`,
-          duoTitle: "12 Weather Couple Pairings (#1–#12)",
-          duoSub: "See how each pairing flows and what keeps it balanced.",
-          docs: {
-            about: ["About", "Emotion & Weather Lab explores communication, conflict styles, and pacing through SUN, WIND, and MIST waves and 12 personas. Contact: beaverjh@gamil.com"],
-            disclaimer: ["Disclaimer", "This quiz and its guides are for self-reflection and entertainment, not professional psychological or medical diagnosis."],
-            privacy: ["Privacy Policy", "No sign-up or sensitive data is required. Quiz progress and local review previews stay in your browser's localStorage, and voluntary Google Form entries are used only to display reviews."]
-          },
-          fAbout: "About",
-          fDisc: "Disclaimer",
-          fPriv: "Privacy Policy",
-          footerCopy: "© 2026 Emotion & Weather Lab · 3 Waves × 12 Types · Contact: beaverjh@gamil.com",
-          alertEmpty: "Please select a tag or write a short review.",
-          alertDone: "Your review has been saved and added to the home review list.",
-          alertCopied: "Test link copied to clipboard!"
+          compatTitle: "Emotion & Weather Lab · Compatibility (12×12)",
+          compatSub: "Pick your type and a partner type to inspect any pairing across the full 12×12 matrix.",
+          pickerLabel: "Select Your Type & Partner Type",
+          myTypeLabel: "My Type",
+          partnerTypeLabel: "Partner Type",
+          compatAllTitle: (myCode) => `All 12 Pairings From ${myCode}`,
+          footerCopy: "© 2026 Emotion & Weather Lab · 3 Waves × 12 Types"
         }
       };
 
@@ -1951,6 +1583,41 @@
           copy[j] = tmp;
         }
         return copy;
+      }
+
+      function getPairingExplanation(myCode, partnerCode) {
+        const me = TYPES[myCode] || TYPES["썬샤"];
+        const pt = TYPES[partnerCode] || TYPES["미듀"];
+        if (myCode === partnerCode) {
+          return {
+            tag: currentLang === "ko" ? "동일 기류 공명" : "Same-Type Mirror",
+            cls: "rel-normal",
+            text: currentLang === "ko"
+              ? `${me.code}끼리 만나 서로의 마음을 누구보다 빠르게 이해하지만, 같은 습관이 겹칠 때는 한 발 물러서 조율하는 호흡이 필요합니다.`
+              : `Two ${me.code} types understand each other quickly; when shared habits overlap, stepping back to align helps.`
+          };
+        }
+        if (me.goodMatch === partnerCode) {
+          return {
+            tag: currentLang === "ko" ? "찰떡궁합" : "Best Match",
+            cls: "rel-good",
+            text: me.goodReason[currentLang]
+          };
+        }
+        if (me.cautionMatch === partnerCode) {
+          return {
+            tag: currentLang === "ko" ? "주의궁합 · 해법" : "Caution & Tip",
+            cls: "rel-caution",
+            text: me.cautionFix[currentLang]
+          };
+        }
+        return {
+          tag: currentLang === "ko" ? "조율 케미" : "Balanced Flow",
+          cls: "rel-normal",
+          text: currentLang === "ko"
+            ? `${me.code}(${me.sub.ko})와 ${pt.code}(${pt.sub.ko})가 만나면 ${pt.shortDesc.ko.toLowerCase()} 성향이 더해져 서로 다른 매력을 채워 줄 수 있습니다.`
+            : `${me.code} and ${pt.code} bring distinct strengths—${pt.shortDesc.en.toLowerCase()}—that add fresh balance when communicated clearly.`
+        };
       }
 
       function renderFeaturedFive() {
@@ -1981,12 +1648,12 @@
         });
       }
 
-      function renderHomeContent() {
+      function renderUI() {
         const t = I18N[currentLang];
         setText("ui-brand-name", t.brand);
-        setText("tab-test", t.tabTest);
-        setText("tab-dex", t.tabDex);
-        setText("tab-meme", t.tabMeme);
+        setText("tab-home", t.tabs.home);
+        setText("tab-dex", t.tabs.dex);
+        setText("tab-compat", t.tabs.compat);
 
         setText("ui-pill-sun", t.pillSun);
         setText("ui-pill-wind", t.pillWind);
@@ -1997,22 +1664,6 @@
         setText("start-quiz-btn", t.startBtn);
 
         renderFeaturedFive();
-
-        setText("ui-insight-title", t.insightTitle);
-        setText("ui-insight-sub", t.insightSub);
-        setHTML(
-          "insights-grid",
-          t.insights
-            .map(
-              ([num, title, desc]) => `
-                <div class="insight-card">
-                  <div class="insight-icon-circle">${num}</div>
-                  <div class="insight-title">${title}</div>
-                  <p class="insight-desc">${desc}</p>
-                </div>`
-            )
-            .join("")
-        );
 
         setText("ui-compare-title", t.compareTitle);
         setText("ui-compare-sub", t.compareSub);
@@ -2029,24 +1680,14 @@
             </div>`
         );
 
-        setText("ui-reviews-title", t.reviewsTitle);
-        setText("ui-reviews-sub", t.reviewsSub);
-
-        setText("ui-ratio-title", t.ratioTitle);
         setText("ui-ratio-sun", t.ratioSun);
         setText("ui-ratio-wind", t.ratioWind);
         setText("ui-ratio-mist", t.ratioMist);
-
-        setText("ui-form-title", t.formTitle);
-        setText("ui-form-sub", t.formSub);
-        setHTML("review-stars-select", t.starOpts.map((label, idx) => `<option value="${5 - idx}">${label}</option>`).join(""));
-        const inputEl = document.getElementById("review-text-input");
-        if (inputEl) inputEl.placeholder = t.inputPlaceholder;
-        setText("submit-review-btn", t.submitBtn);
-        setText("google-form-link", t.googleFormLink);
-        setText("copy-link-btn", t.copyBtn);
+        setText("ui-chem-highlight-title", t.chemTitle);
+        setText("ui-twelve-rel-title", t.twelveRelTitle);
+        setText("ui-twelve-rel-sub", t.twelveRelSub);
         setText("go-dex-btn", t.goDexBtn);
-        setText("go-meme-btn", t.goMemeBtn);
+        setText("go-compat-btn", t.goCompatBtn);
         setText("retry-quiz-btn", t.retryBtn);
 
         setText("ui-dex-title", t.dexTitle);
@@ -2065,43 +1706,17 @@
           });
         }
 
-        setText("ui-meme-title", t.memeTitle);
-        setText("ui-meme-sub", t.memeSub);
-        setHTML("matrix-table-wrap", t.matrixHTML);
-        setText("ui-duo-title", t.duoTitle);
-        setText("ui-duo-sub", t.duoSub);
-        renderDuoCards();
-
-        setText("footer-about-btn", t.fAbout);
-        setText("footer-disc-btn", t.fDisc);
-        setText("footer-priv-btn", t.fPriv);
+        setText("ui-compat-title", t.compatTitle);
+        setText("ui-compat-sub", t.compatSub);
+        setText("ui-picker-label", t.pickerLabel);
+        setText("ui-my-type-label", t.myTypeLabel);
+        setText("ui-partner-type-label", t.partnerTypeLabel);
         setText("ui-footer-copy", t.footerCopy);
-      }
 
-      function renderDuoCards() {
-        const grid = document.getElementById("duo-cards-grid");
-        if (!grid) return;
-        const rankPrefix = currentLang === "ko" ? "위" : "";
-        const rankLabel = r => (currentLang === "ko" ? `${r}${rankPrefix}` : `#${r}`);
-
-        grid.innerHTML = DUO_LIST.map(d => {
-          const aInfo = TYPES[d.a] || TYPES["썬샤"];
-          const bInfo = TYPES[d.b] || TYPES["미듀"];
-          return `
-            <div class="duo-card">
-              <div class="duo-top">
-                <span>${rankLabel(d.rank)}</span>
-                <span>${aInfo.code} × ${bInfo.code}</span>
-              </div>
-              <div class="duo-stage">
-                <div class="duo-mini-circle" style="background-color: ${aInfo.bg};">${getAvatarSVG(aInfo.code, 34)}</div>
-                <span class="duo-bridge">${d.tag}</span>
-                <div class="duo-mini-circle" style="background-color: ${bInfo.bg};">${getAvatarSVG(bInfo.code, 34)}</div>
-              </div>
-              <div class="duo-title">${d.title}</div>
-              <p class="duo-desc">${d.desc}</p>
-            </div>`;
-        }).join("");
+        renderDex(currentDexFilter);
+        renderCompatSelectors();
+        renderCompatDetail();
+        renderCompatAllForMyType();
       }
 
       function renderDex(filter = "ALL") {
@@ -2109,56 +1724,21 @@
         const grid = document.getElementById("dex-cards-grid");
         if (!grid) return;
 
-        const items = Object.values(TYPES).filter(item => filter === "ALL" || item.wave === filter);
+        const items = TYPE_ORDER.map(k => TYPES[k]).filter(item => filter === "ALL" || item.wave === filter);
         grid.innerHTML = items
           .map(item => {
-            const nameText = currentLang === "ko" ? item.code : `${item.code} · ${item.en}`;
+            const titleTxt = currentLang === "ko" ? item.code : `${item.code} · ${item.en}`;
             return `
               <div class="dex-card">
                 <div class="dex-avatar" style="background-color: ${item.bg};">${getAvatarSVG(item.code, 50)}</div>
                 <span class="dex-wave-pill" style="background-color: ${item.bg}; color: ${item.color};">${item.waveName[currentLang]}</span>
-                <div class="dex-title" style="color: ${item.color};">${nameText}</div>
+                <div class="dex-title" style="color: ${item.color};">${titleTxt}</div>
                 <div class="dex-sub">${item.sub[currentLang]}</div>
                 <div class="dex-rarity">${item.rarity[currentLang]}</div>
                 <p class="dex-desc">${item.shortDesc[currentLang]}</p>
               </div>`;
           })
           .join("");
-      }
-
-      function renderQuickTags() {
-        const row = document.getElementById("quick-tags-row");
-        const input = document.getElementById("review-text-input");
-        if (!row || !input) return;
-
-        row.innerHTML = "";
-        QUICK_TAGS[currentLang].forEach(tag => {
-          const btn = document.createElement("button");
-          btn.type = "button";
-          btn.className = "quick-tag-btn";
-          btn.textContent = tag;
-          btn.addEventListener("click", () => {
-            const parts = input.value.trim() ? input.value.trim().split(/\s+/) : [];
-            if (parts.includes(tag)) return;
-            input.value = parts.length ? `${parts.join(" ")} ${tag}` : tag;
-            btn.classList.add("active");
-            input.focus();
-          });
-          row.appendChild(btn);
-        });
-      }
-
-      function switchTab(tabName) {
-        currentTab = ["test", "dex", "meme"].includes(tabName) ? tabName : "test";
-        document.querySelectorAll(".nav-tab-btn").forEach(btn => {
-          btn.classList.toggle("active", btn.getAttribute("data-tab") === currentTab);
-        });
-        ["test", "dex", "meme"].forEach(name => {
-          const panel = document.getElementById("panel-" + name);
-          if (panel) panel.classList.toggle("active", name === currentTab);
-        });
-        if (currentTab === "test") showStage("intro");
-        window.scrollTo({ top: 0, behavior: "smooth" });
       }
 
       function showStage(stage) {
@@ -2170,6 +1750,24 @@
         if (result) result.style.display = stage === "result" ? "block" : "none";
       }
 
+      function switchTab(tabName) {
+        currentTab = ["home", "dex", "compat"].includes(tabName) ? tabName : "home";
+        document.querySelectorAll(".nav-tab-btn").forEach(btn => {
+          btn.classList.toggle("active", btn.getAttribute("data-tab") === currentTab);
+        });
+        ["home", "dex", "compat"].forEach(name => {
+          const panel = document.getElementById("panel-" + name);
+          if (panel) panel.classList.toggle("active", name === currentTab);
+        });
+        if (currentTab === "home") showStage("intro");
+        if (currentTab === "compat") {
+          renderCompatSelectors();
+          renderCompatDetail();
+          renderCompatAllForMyType();
+        }
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
       function startQuiz() {
         shuffledQuestions = shuffle(QUESTIONS).map(qItem => ({
           q: qItem.q,
@@ -2177,7 +1775,7 @@
         }));
         currentQIdx = 0;
         answers = new Array(shuffledQuestions.length).fill(null);
-        switchTab("test");
+        switchTab("home");
         showStage("quiz");
         renderQuestion();
         window.scrollTo({ top: 0, behavior: "smooth" });
@@ -2230,7 +1828,7 @@
       function showResult() {
         const waveScores = { SUN: 0, WIND: 0, MIST: 0 };
         const subScores = {};
-        Object.keys(TYPES).forEach(k => (subScores[k] = 0));
+        TYPE_ORDER.forEach(k => (subScores[k] = 0));
 
         shuffledQuestions.forEach((qItem, idx) => {
           const picked = qItem.opts[answers[idx]];
@@ -2248,13 +1846,14 @@
         if (waveScores.WIND > waveScores[topWave]) topWave = "WIND";
         if (waveScores.MIST > waveScores[topWave]) topWave = "MIST";
 
-        const pool = Object.values(TYPES).filter(item => item.wave === topWave);
+        const pool = TYPE_ORDER.map(k => TYPES[k]).filter(item => item.wave === topWave);
         let winner = pool[0];
         pool.forEach(item => {
           if (subScores[item.code] > subScores[winner.code]) winner = item;
         });
 
         latestCode = winner.code;
+        selectedMyCompat = winner.code;
 
         setText("ratio-sun-val", `${sunPct}%`);
         setText("ratio-wind-val", `${windPct}%`);
@@ -2267,20 +1866,21 @@
         if (wBar) wBar.style.width = `${windPct}%`;
         if (mBar) mBar.style.width = `${mistPct}%`;
 
-        renderResultBanner(winner.code);
+        renderResultDetails(winner.code);
         showStage("result");
         window.scrollTo({ top: 0, behavior: "smooth" });
       }
 
-      function renderResultBanner(code) {
-        const item = TYPES[code];
+      function renderResultDetails(code) {
+        const item = TYPES[code] || TYPES["썬샤"];
         const t = I18N[currentLang];
-        if (!item) return;
+        const goodPartner = TYPES[item.goodMatch];
+        const cautionPartner = TYPES[item.cautionMatch];
 
         const banner = document.getElementById("result-banner-box");
         if (banner) banner.style.backgroundColor = item.bg;
 
-        setHTML("result-avatar-box", getAvatarSVG(item.code, 58));
+        setHTML("result-avatar-box", getAvatarSVG(item.code, 56));
         setText("result-wave-badge", item.waveName[currentLang]);
         setText("result-type-title", currentLang === "ko" ? item.code : `${item.code} (${item.en})`);
         setText("result-type-sub", item.sub[currentLang]);
@@ -2303,185 +1903,107 @@
               <p class="analysis-card-body">${item.tip[currentLang]}</p>
             </div>`
         );
+
+        setHTML(
+          "result-chem-pair-grid",
+          `
+            <div class="chem-box good">
+              <div class="chem-box-title" style="color: #087F5B;">${t.goodLabel} · ${item.code} × ${goodPartner.code} (${goodPartner.sub[currentLang]})</div>
+              <p style="font-size:0.88rem; color:var(--text-sub);">${item.goodReason[currentLang]}</p>
+            </div>
+            <div class="chem-box caution">
+              <div class="chem-box-title" style="color: #C92A2A;">${t.cautionLabel} · ${item.code} × ${cautionPartner.code} (${cautionPartner.sub[currentLang]})</div>
+              <p style="font-size:0.88rem; color:var(--text-sub);">${item.cautionFix[currentLang]}</p>
+            </div>`
+        );
+
+        setHTML(
+          "result-twelve-rel-list",
+          TYPE_ORDER.map(otherCode => {
+            const other = TYPES[otherCode];
+            const info = getPairingExplanation(item.code, otherCode);
+            return `
+              <div class="twelve-rel-item">
+                <div style="flex-shrink:0; margin-top:2px;">${getAvatarSVG(other.code, 34)}</div>
+                <div>
+                  <span class="rel-badge ${info.cls}">${info.tag}</span>
+                  <div style="font-size:0.9rem; font-weight:800; margin-bottom:2px;">${item.code} × ${other.code} (${other.sub[currentLang]})</div>
+                  <p style="font-size:0.82rem; color:var(--text-sub);">${info.text}</p>
+                </div>
+              </div>`;
+          }).join("")
+        );
       }
 
-      function parseCSV(text) {
-        const rows = [];
-        let row = [];
-        let val = "";
-        let quoted = false;
-        for (let i = 0; i < text.length; i++) {
-          const ch = text[i];
-          const next = text[i + 1];
-          if (ch === '"' && quoted && next === '"') {
-            val += '"';
-            i++;
-          } else if (ch === '"') {
-            quoted = !quoted;
-          } else if (ch === "," && !quoted) {
-            row.push(val.trim());
-            val = "";
-          } else if ((ch === "\n" || ch === "\r") && !quoted) {
-            if (val !== "" || row.length > 0) {
-              row.push(val.trim());
-              rows.push(row);
-              row = [];
-              val = "";
-            }
-          } else {
-            val += ch;
-          }
-        }
-        if (val !== "" || row.length > 0) {
-          row.push(val.trim());
-          rows.push(row);
-        }
-        return rows;
+      function renderCompatSelectors() {
+        const mySel = document.getElementById("compat-my-select");
+        const ptSel = document.getElementById("compat-partner-select");
+        if (!mySel || !ptSel) return;
+
+        const makeOpts = selected =>
+          TYPE_ORDER.map(code => {
+            const item = TYPES[code];
+            const label = `${item.code} · ${item.sub[currentLang]}`;
+            return `<option value="${code}" ${code === selected ? "selected" : ""}>${label}</option>`;
+          }).join("");
+
+        mySel.innerHTML = makeOpts(selectedMyCompat);
+        ptSel.innerHTML = makeOpts(selectedPartnerCompat);
       }
 
-      function getLocalReviews() {
-        try {
-          return JSON.parse(localStorage.getItem("weather_love_reviews") || "[]");
-        } catch (e) {
-          return [];
-        }
+      function renderCompatDetail() {
+        const card = document.getElementById("compat-detail-card");
+        if (!card) return;
+        const me = TYPES[selectedMyCompat] || TYPES["썬샤"];
+        const pt = TYPES[selectedPartnerCompat] || TYPES["미듀"];
+        const info = getPairingExplanation(me.code, pt.code);
+
+        card.innerHTML = `
+          <div class="compat-duo-head">
+            <div style="display:flex; align-items:center; gap:8px;">
+              ${getAvatarSVG(me.code, 46)}
+              <div>
+                <div style="font-weight:900; color:${me.color};">${me.code}</div>
+                <div style="font-size:0.78rem; color:var(--text-sub);">${me.sub[currentLang]}</div>
+              </div>
+            </div>
+            <span class="rel-badge ${info.cls}" style="font-size:0.8rem; padding:4px 12px;">${info.tag}</span>
+            <div style="display:flex; align-items:center; gap:8px;">
+              ${getAvatarSVG(pt.code, 46)}
+              <div>
+                <div style="font-weight:900; color:${pt.color};">${pt.code}</div>
+                <div style="font-size:0.78rem; color:var(--text-sub);">${pt.sub[currentLang]}</div>
+              </div>
+            </div>
+          </div>
+          <p style="font-size:0.92rem; color:var(--text-sub); text-align:center;">${info.text}</p>`;
       }
 
-      function mergeReviews(sheetList) {
-        const local = getLocalReviews();
-        const base = sheetList.length > 0 ? sheetList.slice().reverse() : DEFAULT_REVIEWS;
-        return [...local, ...base].slice(0, 6);
-      }
-
-      function renderReviews(list) {
-        const grid = document.getElementById("reviews-grid");
+      function renderCompatAllForMyType() {
+        const t = I18N[currentLang];
+        setText("ui-compat-all-title", t.compatAllTitle(selectedMyCompat));
+        const grid = document.getElementById("compat-all-grid");
         if (!grid) return;
 
-        grid.innerHTML = list
-          .map(item => {
-            const info = TYPES[item.code] || TYPES["썬샤"];
-            const count = Math.min(5, Math.max(1, parseInt(item.stars, 10) || 5));
-            const starsStr = "★".repeat(count) + "☆".repeat(5 - count);
-            const label = currentLang === "ko" ? `${info.code} · ${info.sub.ko}` : `${info.code} (${info.en})`;
-            return `
-              <div class="review-card">
-                <div class="review-card-top">
-                  <div class="review-mini-avatar" style="background-color: ${info.bg};">${getAvatarSVG(info.code, 28)}</div>
-                  <div>
-                    <span class="review-type-label" style="color: ${info.color};">${label}</span>
-                    <span class="review-stars">${starsStr}</span>
-                  </div>
-                </div>
-                <p class="review-text">${escapeHTML(item.text)}</p>
-              </div>`;
-          })
-          .join("");
-      }
+        grid.innerHTML = TYPE_ORDER.map(otherCode => {
+          const other = TYPES[otherCode];
+          const info = getPairingExplanation(selectedMyCompat, otherCode);
+          return `
+            <div class="compat-mini-card" data-partner="${otherCode}">
+              <span class="rel-badge ${info.cls}">${info.tag}</span>
+              <div style="font-size:0.9rem; font-weight:800; margin-bottom:3px;">${selectedMyCompat} × ${otherCode} (${other.sub[currentLang]})</div>
+              <p style="font-size:0.8rem; color:var(--text-sub);">${info.text}</p>
+            </div>`;
+        }).join("");
 
-      async function loadReviews() {
-        const t = I18N[currentLang];
-        let parsed = [];
-
-        if (SHEET_CSV_URL) {
-          try {
-            const resp = await fetch(SHEET_CSV_URL);
-            if (resp.ok) {
-              const csv = await resp.text();
-              const rows = parseCSV(csv);
-              const hIdx = rows.findIndex(r => r.some(c => c.includes("날씨유형")));
-              if (hIdx !== -1) {
-                const headers = rows[hIdx];
-                const typeCol = headers.findIndex(h => h.includes("날씨유형"));
-                const starCol = headers.findIndex(h => h.includes("만족도"));
-                const textCol = headers.findIndex(h => h.includes("한줄후기"));
-                const showCol = headers.findIndex(h => h.includes("노출여부"));
-
-                rows.slice(hIdx + 1).forEach(r => {
-                  const code = (r[typeCol] || "").trim();
-                  const show = (r[showCol] || "").trim().toUpperCase();
-                  const text = (r[textCol] || "").trim();
-                  const stars = parseInt((r[starCol] || "5").replace(/[^0-9]/g, ""), 10) || 5;
-                  if (TYPES[code] && text && (show === "" || show === "Y")) {
-                    parsed.push({ code, stars: Math.min(5, Math.max(1, stars)), text });
-                  }
-                });
-              }
-            }
-          } catch (e) {
-            parsed = [];
-          }
-        }
-
-        setText("reviews-source-badge", parsed.length > 0 ? t.badgeSheet : t.badgeDefault);
-        renderReviews(mergeReviews(parsed));
-      }
-
-      function handleReviewSubmit() {
-        const t = I18N[currentLang];
-        const textInput = document.getElementById("review-text-input");
-        const starSelect = document.getElementById("review-stars-select");
-        if (!textInput) return;
-
-        const text = textInput.value.trim();
-        if (!text) {
-          alert(t.alertEmpty);
-          return;
-        }
-
-        const code = latestCode || "썬샤";
-        const stars = starSelect ? parseInt(starSelect.value, 10) || 5 : 5;
-
-        const local = getLocalReviews();
-        local.unshift({ code, stars, text });
-        try {
-          localStorage.setItem("weather_love_reviews", JSON.stringify(local.slice(0, 12)));
-        } catch (e) {}
-
-        if (FORM_ENTRY_IDS.type && FORM_ENTRY_IDS.stars && FORM_ENTRY_IDS.text) {
-          const params = new URLSearchParams();
-          params.append(FORM_ENTRY_IDS.type, code);
-          params.append(FORM_ENTRY_IDS.stars, String(stars));
-          params.append(FORM_ENTRY_IDS.text, text);
-          fetch(GOOGLE_FORM_ACTION_URL, { method: "POST", mode: "no-cors", body: params }).catch(() => {});
-        }
-
-        textInput.value = "";
-        document.querySelectorAll(".quick-tag-btn").forEach(b => b.classList.remove("active"));
-        renderReviews(mergeReviews([]));
-        loadReviews();
-        alert(t.alertDone);
-      }
-
-      function copyLink() {
-        const t = I18N[currentLang];
-        const url = window.location.href;
-        if (navigator.clipboard) {
-          navigator.clipboard.writeText(url).then(() => alert(t.alertCopied));
-        } else {
-          alert(url);
-        }
-      }
-
-      function escapeHTML(str) {
-        return String(str)
-          .replace(/&/g, "&")
-          .replace(/</g, "<")
-          .replace(/>/g, ">")
-          .replace(/"/g, """);
-      }
-
-      function openDocModal(key) {
-        const doc = I18N[currentLang].docs[key];
-        const modal = document.getElementById("info-modal");
-        if (!doc || !modal) return;
-        setText("info-modal-title", doc[0]);
-        setText("info-modal-body", doc[1]);
-        modal.classList.add("open");
-      }
-
-      function closeDocModal() {
-        const modal = document.getElementById("info-modal");
-        if (modal) modal.classList.remove("open");
+        grid.querySelectorAll(".compat-mini-card").forEach(el => {
+          el.addEventListener("click", () => {
+            selectedPartnerCompat = el.getAttribute("data-partner");
+            const ptSel = document.getElementById("compat-partner-select");
+            if (ptSel) ptSel.value = selectedPartnerCompat;
+            renderCompatDetail();
+          });
+        });
       }
 
       function setLanguage(lang) {
@@ -2493,24 +2015,18 @@
         if (koBtn) koBtn.classList.toggle("active", currentLang === "ko");
         if (enBtn) enBtn.classList.toggle("active", currentLang === "en");
 
-        renderHomeContent();
-        renderDex(currentDexFilter);
-        renderQuickTags();
-        renderReviews(mergeReviews([]));
-        loadReviews();
+        renderUI();
 
         const quizStage = document.getElementById("quiz-stage");
         if (quizStage && quizStage.style.display === "block") renderQuestion();
 
         const resultStage = document.getElementById("result-stage");
-        if (resultStage && resultStage.style.display === "block" && latestCode) {
-          renderResultBanner(latestCode);
-        }
+        if (resultStage && resultStage.style.display === "block") renderResultDetails(latestCode);
       }
 
-      function bindAllEvents() {
+      function bindEvents() {
         const brandBtn = document.getElementById("brand-home-btn");
-        if (brandBtn) brandBtn.addEventListener("click", () => switchTab("test"));
+        if (brandBtn) brandBtn.addEventListener("click", () => switchTab("home"));
 
         document.querySelectorAll(".nav-tab-btn").forEach(btn => {
           btn.addEventListener("click", () => switchTab(btn.getAttribute("data-tab")));
@@ -2549,37 +2065,40 @@
           });
         }
 
-        const submitReviewBtn = document.getElementById("submit-review-btn");
-        if (submitReviewBtn) submitReviewBtn.addEventListener("click", handleReviewSubmit);
-
-        const copyBtn = document.getElementById("copy-link-btn");
-        if (copyBtn) copyBtn.addEventListener("click", copyLink);
-
         const goDexBtn = document.getElementById("go-dex-btn");
         if (goDexBtn) goDexBtn.addEventListener("click", () => switchTab("dex"));
 
-        const goMemeBtn = document.getElementById("go-meme-btn");
-        if (goMemeBtn) goMemeBtn.addEventListener("click", () => switchTab("meme"));
+        const goCompatBtn = document.getElementById("go-compat-btn");
+        if (goCompatBtn) {
+          goCompatBtn.addEventListener("click", () => {
+            selectedMyCompat = latestCode;
+            switchTab("compat");
+          });
+        }
 
         const retryBtn = document.getElementById("retry-quiz-btn");
         if (retryBtn) retryBtn.addEventListener("click", startQuiz);
 
-        document.querySelectorAll(".footer-link-btn").forEach(btn => {
-          btn.addEventListener("click", () => openDocModal(btn.getAttribute("data-doc")));
-        });
+        const mySel = document.getElementById("compat-my-select");
+        if (mySel) {
+          mySel.addEventListener("change", () => {
+            selectedMyCompat = mySel.value;
+            renderCompatDetail();
+            renderCompatAllForMyType();
+          });
+        }
 
-        const modalClose = document.getElementById("info-modal-close");
-        if (modalClose) modalClose.addEventListener("click", closeDocModal);
-
-        const modalBg = document.getElementById("info-modal");
-        if (modalBg) {
-          modalBg.addEventListener("click", e => {
-            if (e.target === modalBg) closeDocModal();
+        const ptSel = document.getElementById("compat-partner-select");
+        if (ptSel) {
+          ptSel.addEventListener("change", () => {
+            selectedPartnerCompat = ptSel.value;
+            renderCompatDetail();
           });
         }
       }
 
-      bindAllEvents();
+      bindEvents();
+      switchTab("home");
       setLanguage("ko");
     })();
   </script>
