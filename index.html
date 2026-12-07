@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>날씨 3파 × 12유형 연애·인간관계 테스트</title>
-  <meta name="description" content="썬파·윈파·미파 3가지 날씨 기류와 12가지 세부 유형으로 알아보는 나의 연애·인간관계 스타일 테스트 (25문항 교차 검증)" />
+  <title>날씨 3파 × 12유형 연애·인간관계 테스트 | Weather 3-Wave Test</title>
+  <meta name="description" content="썬파·윈파·미파 3가지 날씨 기류와 12가지 세부 유형으로 알아보는 나의 연애·인간관계 스타일 테스트 (한국어/영어 지원)" />
 
   <!-- Open Graph (카카오톡·SNS 공유 미리보기) -->
   <meta property="og:type" content="website" />
   <meta property="og:title" content="날씨 3파 × 12유형 연애·인간관계 테스트" />
-  <meta property="og:description" content="나는 썬파(직진), 윈파(유연), 미파(신중) 중 어떤 날씨일까? 25문항 교차 검증으로 내 관계 온도와 12유형을 확인해 보세요." />
+  <meta property="og:description" content="나는 썬파(직진), 윈파(유연), 미파(신중) 중 어떤 날씨일까? 25문항으로 내 관계 온도와 12유형을 확인해 보세요." />
   <meta property="og:image" content="https://beaverjh-glitch.github.io/weather-love-test/og-thumbnail.png" />
   <meta property="og:url" content="https://beaverjh-glitch.github.io/weather-love-test/" />
 
@@ -62,7 +62,7 @@
       text-decoration: none;
     }
 
-    /* 상단 내비게이션 */
+    /* 상단 내비게이션 & 국기 언어 선택기 */
     header {
       position: sticky;
       top: 0;
@@ -79,17 +79,24 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
     }
 
     .brand {
       font-weight: 800;
-      font-size: 1.05rem;
+      font-size: 1.02rem;
       color: var(--text);
       display: flex;
       align-items: center;
       gap: 6px;
       cursor: pointer;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
     }
 
     .nav-tabs {
@@ -101,9 +108,9 @@
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--text-sub);
-      padding: 8px 14px;
+      padding: 7px 13px;
       border-radius: 999px;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 700;
       cursor: pointer;
     }
@@ -112,6 +119,34 @@
       background: var(--text);
       color: #FFFFFF;
       border-color: var(--text);
+    }
+
+    .lang-switcher {
+      display: inline-flex;
+      background: #EFECE6;
+      padding: 3px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--text-sub);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .lang-btn.active {
+      background: #FFFFFF;
+      color: var(--text);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
     }
 
     /* 메인 컨테이너 */
@@ -156,7 +191,7 @@
     }
 
     .hero h1 {
-      font-size: clamp(1.6rem, 4vw, 2.25rem);
+      font-size: clamp(1.55rem, 4vw, 2.2rem);
       font-weight: 900;
       line-height: 1.3;
       margin-bottom: 12px;
@@ -215,12 +250,12 @@
       background: var(--primary);
       color: #FFFFFF;
       font-weight: 800;
-      font-size: 1.05rem;
+      font-size: 1.02rem;
       border: none;
       border-radius: 16px;
-      padding: 16px 32px;
+      padding: 16px 28px;
       cursor: pointer;
-      min-width: 220px;
+      min-width: 210px;
     }
 
     .btn-primary:hover {
@@ -239,10 +274,10 @@
       background: #F1EFEA;
       color: var(--text);
       font-weight: 700;
-      font-size: 0.95rem;
+      font-size: 0.94rem;
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 14px 20px;
+      padding: 14px 18px;
       cursor: pointer;
     }
 
@@ -278,12 +313,12 @@
 
     .feature-box strong {
       display: block;
-      font-size: 0.98rem;
+      font-size: 0.96rem;
       margin-bottom: 4px;
     }
 
     .feature-box span {
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       color: var(--text-sub);
     }
 
@@ -477,7 +512,7 @@
     }
 
     .q-title {
-      font-size: 1.3rem;
+      font-size: 1.28rem;
       font-weight: 800;
       margin-bottom: 20px;
     }
@@ -531,7 +566,7 @@
       width: 92px;
       height: 92px;
       border-radius: 50%;
-      background: rgba(255, 255, 255, 0.85);
+      background: rgba(255, 255, 255, 0.88);
       margin: 0 auto 14px;
       display: flex;
       align-items: center;
@@ -550,14 +585,14 @@
     }
 
     .result-code-title {
-      font-size: 2.1rem;
+      font-size: 2.05rem;
       font-weight: 900;
       line-height: 1.2;
       margin-bottom: 6px;
     }
 
     .result-sub-title {
-      font-size: 1.05rem;
+      font-size: 1.04rem;
       font-weight: 800;
       color: var(--text);
       margin-bottom: 12px;
@@ -569,7 +604,7 @@
       border: 1px solid rgba(0, 0, 0, 0.08);
       padding: 7px 16px;
       border-radius: 999px;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       font-weight: 700;
       margin-bottom: 14px;
     }
@@ -641,20 +676,43 @@
       color: var(--text-sub);
     }
 
-    /* 결과 화면 후기 작성 */
+    /* 결과 화면 소감 작성 & 인스타 태그 칩 */
     .review-form-box {
       background: #FAF9F6;
       border: 1px solid var(--border);
       border-radius: 18px;
       padding: 18px;
-      margin-top: 16px;
+      margin-top: 12px;
+    }
+
+    .tag-chips-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .tag-chip {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      color: var(--text);
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .tag-chip.used {
+      background: #FFF0E8;
+      border-color: var(--primary);
+      color: var(--primary-hover);
     }
 
     .review-form-row {
       display: flex;
       flex-direction: column;
       gap: 10px;
-      margin-top: 10px;
     }
 
     .review-select,
@@ -742,7 +800,7 @@
     }
 
     .dex-name {
-      font-size: 1.2rem;
+      font-size: 1.18rem;
       font-weight: 900;
       margin-bottom: 2px;
     }
@@ -889,8 +947,8 @@
         flex-direction: column;
         align-items: stretch;
       }
-      .nav-tabs {
-        justify-content: center;
+      .nav-right {
+        justify-content: space-between;
       }
     }
   </style>
@@ -898,138 +956,82 @@
 <body>
   <header>
     <div class="nav-wrap">
-      <div class="brand" onclick="switchTab('test')">☀️ 날씨 3파 × 12유형</div>
-      <div class="nav-tabs">
-        <button class="nav-tab active" id="tab-test" onclick="switchTab('test')">테스트</button>
-        <button class="nav-tab" id="tab-dex" onclick="switchTab('dex')">12유형 도감</button>
-        <button class="nav-tab" id="tab-meme" onclick="switchTab('meme')">밈 조합표</button>
+      <div class="brand" id="ui-brand" onclick="switchTab('test')">☀️ 날씨 3파 × 12유형</div>
+      <div class="nav-right">
+        <div class="nav-tabs">
+          <button class="nav-tab active" id="tab-test" onclick="switchTab('test')">테스트</button>
+          <button class="nav-tab" id="tab-dex" onclick="switchTab('dex')">12유형 도감</button>
+          <button class="nav-tab" id="tab-meme" onclick="switchTab('meme')">밈 조합표</button>
+        </div>
+        <div class="lang-switcher" role="group" aria-label="Language Switcher">
+          <button type="button" class="lang-btn active" id="lang-ko" onclick="setLanguage('ko')">🇰🇷 KR</button>
+          <button type="button" class="lang-btn" id="lang-en" onclick="setLanguage('en')">🇺🇸 EN</button>
+        </div>
       </div>
     </div>
   </header>
 
   <main>
-    <!-- 1. 테스트 섹션 (인트로 / 퀴즈 / 결과) -->
+    <!-- 1. 테스트 섹션 -->
     <section id="view-test" class="view-section active">
       <!-- 인트로 화면 -->
       <div id="intro-view">
         <div class="card hero">
-          <span class="hero-pill">25문항 교차 검증 · 3파 기류 × 12세부 유형</span>
-          <h1>내 연애와 인간관계,<br />어떤 날씨 기류로 흐르고 있을까?</h1>
-          <p>
+          <span class="hero-pill" id="ui-hero-pill">25문항 정밀 분석 · 3파 기류 × 12세부 유형</span>
+          <h1 id="ui-hero-title">내 연애와 인간관계,<br />어떤 날씨 기류로 흐르고 있을까?</h1>
+          <p id="ui-hero-desc">
             단순 한 줄 요약이 아닙니다. <strong>썬파(직진) · 윈파(유연) · 미파(신중)</strong> 에너지 비율과
-            12가지 세부 날씨 캐릭터를 25문항 교차 검증으로 정밀하게 확인해 보세요.
+            12가지 세부 날씨 캐릭터를 25문항으로 정밀하게 확인해 보세요.
           </p>
 
           <div class="wave-icons-row">
             <div class="wave-mini-card sun">
               <div id="hero-icon-sun"></div>
-              <div class="wave-mini-title" style="color: var(--sun-badge);">썬파 (SUN)</div>
-              <div class="wave-mini-sub">직진 · 열정 · 빠른 몰입</div>
+              <div class="wave-mini-title" style="color: var(--sun-badge);" id="ui-mini-sun-t">썬파 (SUN)</div>
+              <div class="wave-mini-sub" id="ui-mini-sun-s">직진 · 열정 · 빠른 몰입</div>
             </div>
             <div class="wave-mini-card wind">
               <div id="hero-icon-wind"></div>
-              <div class="wave-mini-title" style="color: var(--wind-badge);">윈파 (WIND)</div>
-              <div class="wave-mini-sub">유연 · 센스 · 편안한 호흡</div>
+              <div class="wave-mini-title" style="color: var(--wind-badge);" id="ui-mini-wind-t">윈파 (WIND)</div>
+              <div class="wave-mini-sub" id="ui-mini-wind-s">유연 · 센스 · 편안한 호흡</div>
             </div>
             <div class="wave-mini-card mist">
               <div id="hero-icon-mist"></div>
-              <div class="wave-mini-title" style="color: var(--mist-badge);">미파 (MIST)</div>
-              <div class="wave-mini-sub">신중 · 배려 · 깊은 진정성</div>
+              <div class="wave-mini-title" style="color: var(--mist-badge);" id="ui-mini-mist-t">미파 (MIST)</div>
+              <div class="wave-mini-sub" id="ui-mini-mist-s">신중 · 배려 · 깊은 진정성</div>
             </div>
           </div>
 
-          <button class="btn-primary" onclick="startQuiz()">테스트 시작하기 (25문항)</button>
+          <button class="btn-primary" id="ui-start-btn" onclick="startQuiz()">테스트 시작하기 (25문항)</button>
         </div>
 
         <!-- 핵심 가치 4카드 -->
         <div class="card">
-          <h2 class="section-title">날씨 3파 테스트가 특별한 이유</h2>
-          <p class="section-desc">일상 속 20가지 핵심 상황과 5가지 교차 검증 질문으로 성향 일관성을 점검합니다.</p>
-          <div class="feature-grid">
-            <div class="feature-box">
-              <strong>1. 25문항 교차 검증</strong>
-              <span>연락·갈등·거리감 상황을 다른 각도로 한 번 더 확인합니다.</span>
-            </div>
-            <div class="feature-box">
-              <strong>2. 3파 에너지 비율(%)</strong>
-              <span>내 안의 썬파·윈파·미파 비율을 한눈에 그래프로 보여줍니다.</span>
-            </div>
-            <div class="feature-box">
-              <strong>3. 12가지 세부 유형</strong>
-              <span>같은 기류 안에서도 4가지 결로 나뉜 내 캐릭터를 찾습니다.</span>
-            </div>
-            <div class="feature-box">
-              <strong>4. 3×3 관계 밈 조합표</strong>
-              <span>상대방 기류와 만났을 때 생기는 현실 케미를 바로 확인합니다.</span>
-            </div>
-          </div>
+          <h2 class="section-title" id="ui-feat-title">날씨 3파 테스트가 특별한 이유</h2>
+          <p class="section-desc" id="ui-feat-desc">일상 속 25가지 다양한 상황 질문으로 내 관계 성향의 일관성을 점검합니다.</p>
+          <div class="feature-grid" id="ui-feature-grid"></div>
         </div>
 
         <!-- 일반 테스트 vs 우리 테스트 비교 -->
         <div class="card">
-          <h2 class="section-title">기존 테스트와 무엇이 다를까요?</h2>
-          <p class="section-desc">감으로 찍고 끝나는 테스트가 아니라 관계 패턴을 입체적으로 정리해 드립니다.</p>
-          <div class="compare-grid">
-            <div class="compare-col old">
-              <h3>기존 단편 성격 테스트</h3>
-              <ul>
-                <li>문항 수가 적어 한두 개 선택에 따라 결과가 크게 흔들림</li>
-                <li>유형 이름만 나오고 실제 연애·대화 습관 설명이 짧음</li>
-                <li>내 안의 보조 성향 비율을 알기 어려움</li>
-              </ul>
-            </div>
-            <div class="compare-col new">
-              <h3>날씨 3파 × 12유형 테스트</h3>
-              <ul>
-                <li><strong>핵심 20문항 + 교차 검증 5문항</strong>으로 성향 일관성 재확인</li>
-                <li>썬파·윈파·미파 <strong>3파 에너지 비율(%)</strong>을 함께 계산</li>
-                <li>썸·갈등·선 긋는 순간까지 실전 관계 가이드를 제공</li>
-              </ul>
-            </div>
-          </div>
+          <h2 class="section-title" id="ui-comp-title">기존 테스트와 무엇이 다를까요?</h2>
+          <p class="section-desc" id="ui-comp-desc">감으로 찍고 끝나는 테스트가 아니라 관계 패턴을 입체적으로 정리해 드립니다.</p>
+          <div class="compare-grid" id="ui-compare-grid"></div>
         </div>
 
         <!-- 3파 기류 기준 안내 -->
         <div class="card">
-          <h2 class="section-title">날씨 3파 기류 기준 안내</h2>
-          <p class="section-desc">사람마다 세 가지 기류를 모두 가지고 있으며, 가장 두드러진 축이 주 기류가 됩니다.</p>
-          <div class="wave-guide-list">
-            <div class="wave-guide-item">
-              <div class="wave-num" style="background: var(--sun-main);">1</div>
-              <div>
-                <strong>썬파 (SUN · 직진과 몰입의 기류)</strong>
-                <p style="font-size: 0.9rem; color: var(--text-sub); margin-top: 2px;">
-                  호감이나 서운함이 생기면 망설임 없이 표현하고 행동으로 옮깁니다. 솔직하고 추진력이 강해 관계의 온도를 빠르게 끌어올립니다.
-                </p>
-              </div>
-            </div>
-            <div class="wave-guide-item">
-              <div class="wave-num" style="background: var(--wind-main);">2</div>
-              <div>
-                <strong>윈파 (WIND · 유연과 센스의 기류)</strong>
-                <p style="font-size: 0.9rem; color: var(--text-sub); margin-top: 2px;">
-                  상황과 분위기에 맞춰 자연스럽게 호흡을 조율합니다. 구속이나 무거운 감정 소모보다 편안한 티키타카와 여유를 중시합니다.
-                </p>
-              </div>
-            </div>
-            <div class="wave-guide-item">
-              <div class="wave-num" style="background: var(--mist-main);">3</div>
-              <div>
-                <strong>미파 (MIST · 신중과 깊이의 기류)</strong>
-                <p style="font-size: 0.9rem; color: var(--text-sub); margin-top: 2px;">
-                  상대를 차분히 관찰하고 신뢰가 쌓인 뒤에 깊은 마음을 내어줍니다. 한 번 마음을 열면 세심한 배려와 진정성으로 오래 곁을 지킵니다.
-                </p>
-              </div>
-            </div>
-          </div>
+          <h2 class="section-title" id="ui-guide-title">날씨 3파 기류 기준 안내</h2>
+          <p class="section-desc" id="ui-guide-desc">사람마다 세 가지 기류를 모두 가지고 있으며, 가장 두드러진 축이 주 기류가 됩니다.</p>
+          <div class="wave-guide-list" id="ui-wave-guide-list"></div>
         </div>
 
-        <!-- 실제 참여자 후기 섹션 -->
+        <!-- 참여자 소감 섹션 -->
         <div class="card">
           <div class="review-header-bar">
             <div>
-              <h2 class="section-title" style="text-align: left; margin-bottom: 2px;">참여자 결과 소감</h2>
-              <p style="font-size: 0.86rem; color: var(--text-sub);">테스트를 마친 참여자들이 남긴 실제 유형별 소감입니다.</p>
+              <h2 class="section-title" style="text-align: left; margin-bottom: 2px;" id="ui-rev-title">참여자 결과 소감</h2>
+              <p style="font-size: 0.86rem; color: var(--text-sub);" id="ui-rev-desc">테스트를 마친 참여자들이 남긴 실제 유형별 소감입니다.</p>
             </div>
             <span class="review-badge-info" id="review-source-badge">결과 아이콘 · 유형 기반 후기</span>
           </div>
@@ -1038,11 +1040,11 @@
 
         <!-- 하단 시작 CTA -->
         <div class="card" style="text-align: center;">
-          <h3 style="font-size: 1.15rem; margin-bottom: 8px;">지금 바로 내 날씨 유형 확인하기</h3>
-          <p style="font-size: 0.9rem; color: var(--text-sub); margin-bottom: 18px;">
+          <h3 style="font-size: 1.15rem; margin-bottom: 8px;" id="ui-cta-title">지금 바로 내 날씨 유형 확인하기</h3>
+          <p style="font-size: 0.9rem; color: var(--text-sub); margin-bottom: 18px;" id="ui-cta-desc">
             문항과 선택지는 매번 무작위로 섞여 선입견 없이 솔직하게 응답할 수 있습니다.
           </p>
-          <button class="btn-primary" onclick="startQuiz()">테스트 시작하기</button>
+          <button class="btn-primary" id="ui-cta-btn" onclick="startQuiz()">테스트 시작하기</button>
         </div>
       </div>
 
@@ -1050,7 +1052,7 @@
       <div id="quiz-view" style="display: none;">
         <div class="card">
           <div class="quiz-top">
-            <button class="quiz-close" onclick="resetToIntro()" title="처음으로">✕</button>
+            <button class="quiz-close" onclick="resetToIntro()" title="Home">✕</button>
             <div class="progress-wrap">
               <div class="progress-meta">
                 <span id="progress-text">질문 1 / 25</span>
@@ -1084,10 +1086,10 @@
           <div class="result-catchphrase" id="result-catchphrase"></div>
 
           <div class="ratio-box">
-            <h4>나의 날씨 3파 에너지 비율</h4>
+            <h4 id="ui-ratio-title">나의 날씨 3파 에너지 비율</h4>
             <div class="ratio-row">
               <div class="ratio-label">
-                <span style="color: var(--sun-badge);">썬파 (직진)</span>
+                <span style="color: var(--sun-badge);" id="ui-ratio-sun-l">썬파 (직진)</span>
                 <span id="ratio-sun-text">0%</span>
               </div>
               <div class="ratio-bar">
@@ -1096,7 +1098,7 @@
             </div>
             <div class="ratio-row">
               <div class="ratio-label">
-                <span style="color: var(--wind-badge);">윈파 (유연)</span>
+                <span style="color: var(--wind-badge);" id="ui-ratio-wind-l">윈파 (유연)</span>
                 <span id="ratio-wind-text">0%</span>
               </div>
               <div class="ratio-bar">
@@ -1105,7 +1107,7 @@
             </div>
             <div class="ratio-row" style="margin-bottom: 0;">
               <div class="ratio-label">
-                <span style="color: var(--mist-badge);">미파 (신중)</span>
+                <span style="color: var(--mist-badge);" id="ui-ratio-mist-l">미파 (신중)</span>
                 <span id="ratio-mist-text">0%</span>
               </div>
               <div class="ratio-bar">
@@ -1117,46 +1119,45 @@
 
         <div class="detail-grid" id="result-details"></div>
 
-        <!-- 후기 작성 영역 -->
+        <!-- 나의 감정 날씨 테스트 소감 남기기 -->
         <div class="card">
-          <h3 style="font-size: 1.05rem; margin-bottom: 4px;">내 결과 소감 남기기</h3>
-          <p style="font-size: 0.88rem; color: var(--text-sub);">
-            나의 결과 아이콘과 유형 이름으로 한줄 소감을 남길 수 있습니다.
+          <h3 style="font-size: 1.08rem; margin-bottom: 4px;" id="ui-form-title">나의 감정 날씨 테스트 소감 남기기</h3>
+          <p style="font-size: 0.88rem; color: var(--text-sub);" id="ui-form-desc">
+            태그 버튼을 클릭하거나 짧은 소감을 직접 적어 내 날씨 아이콘과 함께 남겨보세요.
           </p>
 
           <div class="review-form-box">
+            <div class="tag-chips-row" id="tag-chips-row"></div>
             <div class="review-form-row">
-              <select id="review-stars-input" class="review-select">
-                <option value="5">★★★★★ (5점 · 딱 내 얘기예요)</option>
-                <option value="4">★★★★☆ (4점 · 꽤 정확해요)</option>
-                <option value="3">★★★☆☆ (3점 · 흥미로워요)</option>
-              </select>
+              <select id="review-stars-input" class="review-select"></select>
               <input
                 type="text"
                 id="review-text-input"
                 class="review-input"
                 maxlength="120"
-                placeholder="예: 25문항 교차 검증까지 있어서 갈등 해결 방식이 소름 돋게 맞네요!"
+                placeholder="태그를 누르거나 짧은 소감을 직접 적어주세요"
               />
-              <button class="btn-primary" style="width: 100%;" onclick="submitLocalReview()">내 결과 아이콘으로 후기 등록하기</button>
+              <button class="btn-primary" style="width: 100%;" id="ui-submit-review-btn" onclick="submitReview()">
+                나의 감정 날씨 테스트 소감 남기기
+              </button>
             </div>
             <div style="margin-top: 12px; text-align: center;">
               <a
                 id="google-form-link"
-                href="#"
+                href="https://docs.google.com/forms/d/e/1FAIpQLSeg8sora4oNi3HzwVVxgW2IEldD2j0QLOcExRH07gn-eOdOdw/viewform"
                 target="_blank"
                 rel="noopener"
                 style="font-size: 0.84rem; color: var(--primary); font-weight: 700; text-decoration: underline;"
               >
-                구글 폼으로 전체 공개 후기 보내기 →
+                구글 폼 창에서 직접 소감 제출하기 →
               </a>
             </div>
           </div>
 
           <div class="share-row">
-            <button class="btn-secondary" onclick="copyShareLink()">결과 링크 복사하기</button>
-            <button class="btn-secondary" onclick="switchTab('dex')">12유형 도감 보기</button>
-            <button class="btn-primary" onclick="startQuiz()">테스트 다시 하기</button>
+            <button class="btn-secondary" id="ui-share-btn" onclick="copyShareLink()">결과 링크 복사하기</button>
+            <button class="btn-secondary" id="ui-goto-dex-btn" onclick="switchTab('dex')">12유형 도감 보기</button>
+            <button class="btn-primary" id="ui-retry-btn" onclick="startQuiz()">테스트 다시 하기</button>
           </div>
         </div>
       </div>
@@ -1165,14 +1166,9 @@
     <!-- 2. 12유형 도감 섹션 -->
     <section id="view-dex" class="view-section">
       <div class="card">
-        <h2 class="section-title">날씨 3파 × 12유형 전체 도감</h2>
-        <p class="section-desc">기류별 버튼을 눌러 12가지 세부 날씨 캐릭터의 특징과 분포 비율을 살펴보세요.</p>
-        <div class="filter-row">
-          <button class="filter-btn active" onclick="filterDex('ALL', this)">전체 (12종)</button>
-          <button class="filter-btn" onclick="filterDex('SUN', this)">썬파 (4종)</button>
-          <button class="filter-btn" onclick="filterDex('WIND', this)">윈파 (4종)</button>
-          <button class="filter-btn" onclick="filterDex('MIST', this)">미파 (4종)</button>
-        </div>
+        <h2 class="section-title" id="ui-dex-title">날씨 3파 × 12유형 전체 도감</h2>
+        <p class="section-desc" id="ui-dex-desc">기류별 버튼을 눌러 12가지 세부 날씨 캐릭터의 특징과 분포 비율을 살펴보세요.</p>
+        <div class="filter-row" id="ui-dex-filters"></div>
         <div class="dex-grid" id="dex-grid"></div>
       </div>
     </section>
@@ -1180,78 +1176,23 @@
     <!-- 3. 밈 조합표 섹션 -->
     <section id="view-meme" class="view-section">
       <div class="card">
-        <h2 class="section-title">날씨 3파 × 3파 관계 밈 조합표</h2>
-        <p class="section-desc">나와 상대방의 주 기류가 만났을 때 나타나는 현실 대화·연애 케미입니다.</p>
-        <div class="meme-table-wrap">
-          <table class="meme-table">
-            <thead>
-              <tr>
-                <th>나 ＼ 상대</th>
-                <th style="color: var(--sun-badge);">썬파 (직진·열정)</th>
-                <th style="color: var(--wind-badge);">윈파 (유연·센스)</th>
-                <th style="color: var(--mist-badge);">미파 (신중·깊이)</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <th style="color: var(--sun-badge);">썬파</th>
-                <td><strong>불꽃 직진 듀오</strong><br />속도전 최고, 서로 솔직해서 답답함이 없음</td>
-                <td><strong>액셀과 핸들 조합</strong><br />썬파가 이끌고 윈파가 유연하게 분위기 조율</td>
-                <td><strong>햇살과 새벽안개</strong><br />썬파가 먼저 다가가고 미파가 깊이로 화답</td>
-              </tr>
-              <tr>
-                <th style="color: var(--wind-badge);">윈파</th>
-                <td><strong>티키타카 텐션업</strong><br />썬파의 추진력에 윈파의 센스가 더해져 활기참</td>
-                <td><strong>무해한 자유 비행</strong><br />구속 없이 편안하고 웃음 코드가 잘 맞음</td>
-                <td><strong>산들바람과 호수</strong><br />윈파가 부담 없이 다가와 미파의 긴장을 풀어줌</td>
-              </tr>
-              <tr>
-                <th style="color: var(--mist-badge);">미파</th>
-                <td><strong>진국과 직진의 만남</strong><br />속도 차이는 있지만 믿음이 생기면 가장 단단함</td>
-                <td><strong>잔잔한 힐링 케미</strong><br />윈파의 여유 덕분에 미파가 편하게 속마음 공유</td>
-                <td><strong>깊이 있는 소울메이트</strong><br />말하지 않아도 배려가 통하는 안정감 최상 조합</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
+        <h2 class="section-title" id="ui-meme-title">날씨 3파 × 3파 관계 밈 조합표</h2>
+        <p class="section-desc" id="ui-meme-desc">나와 상대방의 주 기류가 만났을 때 나타나는 현실 대화·연애 케미입니다.</p>
+        <div class="meme-table-wrap" id="ui-meme-table-wrap"></div>
       </div>
     </section>
 
     <!-- 크롤러·방문자용 독립 안내 섹션 -->
-    <section class="info-docs" aria-label="서비스 안내 및 정책">
-      <div class="info-doc-card" id="doc-about">
-        <h3>서비스 소개</h3>
-        <p>
-          날씨 3파 × 12유형 연애·인간관계 테스트는 일상 속 소통 방식, 갈등 해결 태도, 관계 거리감을
-          썬파(직진)·윈파(유연)·미파(신중) 세 가지 기류와 12가지 세부 날씨 캐릭터로 풀어낸 자기이해 콘텐츠입니다.
-          운영 및 제휴 문의: <strong>beaverjh@gamil.com</strong>
-        </p>
-      </div>
-      <div class="info-doc-card" id="doc-disclaimer">
-        <h3>면책 조항</h3>
-        <p>
-          본 테스트와 12유형 해설은 재미와 자기 성찰을 돕기 위해 제작된 콘텐츠이며,
-          전문적인 심리 진단이나 의학적·상담학적 평가를 대체하지 않습니다.
-        </p>
-      </div>
-      <div class="info-doc-card" id="doc-privacy">
-        <h3>개인정보처리방침</h3>
-        <p>
-          본 웹 앱은 별도의 회원가입이나 주민등록번호·이메일 등 민감한 개인정보를 요구하지 않습니다.
-          테스트 응답 및 로컬 후기 미리보기는 사용자 브라우저 저장소(localStorage)에만 보관되며,
-          구글 폼을 통해 자발적으로 제출한 후기 내용은 서비스 후기 표시 목적으로만 활용됩니다.
-        </p>
-      </div>
-    </section>
+    <section class="info-docs" id="ui-info-docs" aria-label="Service Information"></section>
   </main>
 
   <footer>
     <div class="footer-links">
-      <button class="footer-link-btn" onclick="openModal('about')">서비스 소개</button>
-      <button class="footer-link-btn" onclick="openModal('disclaimer')">면책 조항</button>
-      <button class="footer-link-btn" onclick="openModal('privacy')">개인정보처리방침</button>
+      <button class="footer-link-btn" id="ui-f-about" onclick="openModal('about')">서비스 소개</button>
+      <button class="footer-link-btn" id="ui-f-disc" onclick="openModal('disclaimer')">면책 조항</button>
+      <button class="footer-link-btn" id="ui-f-priv" onclick="openModal('privacy')">개인정보처리방침</button>
     </div>
-    <div>© 2026 날씨 3파 × 12유형 테스트 · 문의: beaverjh@gamil.com</div>
+    <div id="ui-footer-copy">© 2026 날씨 3파 × 12유형 테스트 · 문의: beaverjh@gamil.com</div>
   </footer>
 
   <!-- 안내 모달 -->
@@ -1267,187 +1208,310 @@
 
   <script>
     // =========================================================================
-    // [구글 스프레드시트 & 구글 폼 연동 설정]
-    // 1. 구글 시트에서 [파일 -> 공유 -> 웹에 게시 -> '후기목록' 탭 -> CSV] 게시 후 주소를 아래에 붙여넣으세요.
-    const SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/19Rx-szn_Z6mG548wLd-D_Zded19WSvj7_q4YSIybFRI/gviz/tq?tqx=out:csv&sheet=%ED%9B%84%EA%B8%B0%EB%AA%A9%EB%A1%9D";
-    // 2. 구글 폼 생성 후 응답 링크를 아래에 넣으면 결과 화면의 '구글 폼으로 전체 공개 후기 보내기'와 연결됩니다.
-    const GOOGLE_FORM_URL = "https://docs.google.com/forms";
+    // [연동 URL 설정 - 사용자 제공 주소 반영 완료]
+    // 1. 웹에 게시된 Google Sheets CSV 주소 ('후기목록' 탭)
+    const SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQIxGVCPhJG_rWLgr_oDj2ab32XWPwjaOP0OLgURLbTB2OBtAeisYh0Qjcdo4plgfnYREj5TCCtX0fq/pub?gid=0&single=true&output=csv";
+    // 2. Google Forms 전송 및 열기 주소
+    const GOOGLE_FORM_ACTION_URL = "https://docs.google.com/forms/u/0/d/e/1FAIpQLSeg8sora4oNi3HzwVVxgW2IEldD2j0QLOcExRH07gn-eOdOdw/formResponse";
+    const GOOGLE_FORM_VIEW_URL = "https://docs.google.com/forms/d/e/1FAIpQLSeg8sora4oNi3HzwVVxgW2IEldD2j0QLOcExRH07gn-eOdOdw/viewform";
+    // (선택) 구글 폼 미리보기 소스에서 찾은 entry.숫자 3개를 입력하면 외부 이동 없이 시트로 자동 전송됩니다.
+    const FORM_ENTRY_IDS = {
+      type: "",   // 예: "entry.123456789" (날씨유형)
+      stars: "",  // 예: "entry.987654321" (만족도)
+      text: ""    // 예: "entry.555666777" (한 줄 후기)
+    };
     // =========================================================================
 
-    document.getElementById("google-form-link").href = GOOGLE_FORM_URL;
+    document.getElementById("google-form-link").href = GOOGLE_FORM_VIEW_URL;
 
-    // 12유형 마스터 데이터 (성향 분포 기준 합계 = 100%)
+    let currentLang = "ko";
+    let currentDexFilter = "ALL";
+    let shuffledQuestions = [];
+    let currentIndex = 0;
+    let userAnswers = [];
+    let latestResultCode = null;
+
+    // 12유형 마스터 데이터 (한글/영문 지원, 성향 분포 기준 합계 = 100%)
     const TYPES = {
       "썬번": {
         code: "썬번",
+        enCode: "SUN-BOLT",
         wave: "SUN",
-        waveLabel: "썬파 · 직진·열정",
-        sub: "한낮의 번개 · 거침없는 직진 행동파",
-        rarity: "성향 분포 기준 약 8.5% · 시원시원한 불도저 직진형",
-        catchphrase: "\"마음이 움직이면 고민보다 행동이 먼저 나가는 타입\"",
-        loveStyle: "호감이 생기면 눈치 보지 않고 표현하며, 애매한 썸보다 확실한 관계를 선호합니다.",
-        talkHabit: "핵심을 빠르게 말하고, 서운한 점도 뒤끝 없이 그 자리에서 푸는 편입니다.",
-        tip: "내 속도가 빠를 수 있으니 상대가 마음을 정리할 호흡을 잠깐 기다려 주면 더욱 단단해집니다.",
+        waveLabel: { ko: "썬파 · 직진·열정", en: "SUN · Direct & Passionate" },
+        sub: { ko: "한낮의 번개 · 거침없는 직진 행동파", en: "Midday Bolt · Fearless Action Taker" },
+        rarity: { ko: "성향 분포 기준 약 8.5% · 시원시원한 불도저 직진형", en: "Approx. 8.5% distribution · Bold Straight-Shooter" },
+        catchphrase: { ko: "\"마음이 움직이면 고민보다 행동이 먼저 나가는 타입\"", en: "\"When the heart moves, action always comes before hesitation.\"" },
+        loveStyle: {
+          ko: "호감이 생기면 눈치 보지 않고 표현하며, 애매한 썸보다 확실한 관계를 선호합니다.",
+          en: "Expresses attraction openly without playing games and prefers clear commitment over ambiguity."
+        },
+        talkHabit: {
+          ko: "핵심을 빠르게 말하고, 서운한 점도 뒤끝 없이 그 자리에서 푸는 편입니다.",
+          en: "Gets straight to the point and resolves hurt feelings on the spot with zero grudges."
+        },
+        tip: {
+          ko: "내 속도가 빠를 수 있으니 상대가 마음을 정리할 호흡을 잠깐 기다려 주면 더욱 단단해집니다.",
+          en: "Give your partner a brief beat to catch up with your pace for an even stronger bond."
+        },
         bg: "#FFF4E6",
-        color: "#E8590C",
-        accent: "#FF8A00"
+        color: "#E8590C"
       },
       "썬샤": {
         code: "썬샤",
+        enCode: "SUN-SHINE",
         wave: "SUN",
-        waveLabel: "썬파 · 직진·열정",
-        sub: "아침 햇살 · 따뜻하게 녹이는 다정 에너지",
-        rarity: "성향 분포 기준 약 10.5% · 밝은 온기를 나누는 다정파",
-        catchphrase: "\"곁에 있는 것만으로도 주변 온도를 훈훈하게 만드는 타입\"",
-        loveStyle: "칭찬과 애정 표현을 아끼지 않으며 상대의 기분을 밝게 끌어올려 줍니다.",
-        talkHabit: "리액션이 풍부하고 긍정적인 에너지를 담아 대화를 따뜻하게 이끕니다.",
-        tip: "상대를 챙기느라 내 피로를 뒤로 미루기 쉬우니 내 컨디션도 먼저 돌봐 주세요.",
+        waveLabel: { ko: "썬파 · 직진·열정", en: "SUN · Direct & Passionate" },
+        sub: { ko: "아침 햇살 · 따뜻하게 녹이는 다정 에너지", en: "Morning Shine · Warm & Uplifting Energy" },
+        rarity: { ko: "성향 분포 기준 약 10.5% · 밝은 온기를 나누는 다정파", en: "Approx. 10.5% distribution · Radiant Warm-Hearted Type" },
+        catchphrase: { ko: "\"곁에 있는 것만으로도 주변 온도를 훈훈하게 만드는 타입\"", en: "\"Warms up every room and relationship simply by being there.\"" },
+        loveStyle: {
+          ko: "칭찬과 애정 표현을 아끼지 않으며 상대의 기분을 밝게 끌어올려 줍니다.",
+          en: "Generous with affection and compliments, naturally lifting a partner's mood."
+        },
+        talkHabit: {
+          ko: "리액션이 풍부하고 긍정적인 에너지를 담아 대화를 따뜻하게 이끕니다.",
+          en: "Engages with lively reactions and positive warmth that keeps conversations flowing."
+        },
+        tip: {
+          ko: "상대를 챙기느라 내 피로를 뒤로 미루기 쉬우니 내 컨디션도 먼저 돌봐 주세요.",
+          en: "Remember to recharge your own energy instead of always putting others' moods first."
+        },
         bg: "#FFF4E6",
-        color: "#E8590C",
-        accent: "#FFB800"
+        color: "#E8590C"
       },
       "썬스": {
         code: "썬스",
+        enCode: "SUN-STORM",
         wave: "SUN",
-        waveLabel: "썬파 · 직진·열정",
-        sub: "열대 폭풍 · 화끈한 몰입 승부사",
-        rarity: "성향 분포 기준 약 7.0% · 강렬한 진심의 올인형",
-        catchphrase: "\"한 번 빠지면 에너지와 진심을 아낌없이 쏟는 타입\"",
-        loveStyle: "사랑도 우정도 뜨겁게 몰입하며, 결정적 순간에 망설임 없이 승부수를 던집니다.",
-        talkHabit: "감정 전달이 분명하고 솔직해서 함께 있으면 관계의 방향이 명확합니다.",
-        tip: "감정이 격해질 때 한 박자만 숨을 고르면 진심이 훨씬 부드럽게 전달됩니다.",
+        waveLabel: { ko: "썬파 · 직진·열정", en: "SUN · Direct & Passionate" },
+        sub: { ko: "열대 폭풍 · 화끈한 몰입 승부사", en: "Tropical Storm · All-In Passionate Romantic" },
+        rarity: { ko: "성향 분포 기준 약 7.0% · 강렬한 진심의 올인형", en: "Approx. 7.0% distribution · High-Intensity Devoted Type" },
+        catchphrase: { ko: "\"한 번 빠지면 에너지와 진심을 아낌없이 쏟는 타입\"", en: "\"Once invested, pours heart and energy in without holding back.\"" },
+        loveStyle: {
+          ko: "사랑도 우정도 뜨겁게 몰입하며, 결정적 순간에 망설임 없이 승부수를 던집니다.",
+          en: "Dives deeply into love and friendship, making bold moves when it matters most."
+        },
+        talkHabit: {
+          ko: "감정 전달이 분명하고 솔직해서 함께 있으면 관계의 방향이 명확합니다.",
+          en: "Communicates feelings vividly and honestly so you never have to guess where you stand."
+        },
+        tip: {
+          ko: "감정이 격해질 때 한 박자만 숨을 고르면 진심이 훨씬 부드럽게 전달됩니다.",
+          en: "Taking one calm breath during intense moments helps your sincerity land softly."
+        },
         bg: "#FFF4E6",
-        color: "#E8590C",
-        accent: "#FF6B35"
+        color: "#E8590C"
       },
       "썬플": {
         code: "썬플",
+        enCode: "SUN-FLARE",
         wave: "SUN",
-        waveLabel: "썬파 · 직진·열정",
-        sub: "노을 불꽃 · 평소엔 쿨하다 결정적일 때 불타는 반전형",
-        rarity: "성향 분포 기준 약 8.0% · 확신 서면 직진하는 반전 승부형",
-        catchphrase: "\"평소엔 담백하지만 확신이 서면 누구보다 뜨거워지는 타입\"",
-        loveStyle: "쉽게 흔들리지 않다가도 진짜 내 사람이라고 느끼면 확실하게 마음을 표현합니다.",
-        talkHabit: "평소엔 간결하고 쿨하지만 중요한 순간엔 진심을 담아 분명히 말합니다.",
-        tip: "겉으로 너무 쿨해 보여 오해받지 않도록 가끔은 따뜻한 속마음을 살짝 보여주세요.",
+        waveLabel: { ko: "썬파 · 직진·열정", en: "SUN · Direct & Passionate" },
+        sub: { ko: "노을 불꽃 · 평소엔 쿨하다 결정적일 때 불타는 반전형", en: "Sunset Flare · Cool Outside, Fierce When Certain" },
+        rarity: { ko: "성향 분포 기준 약 8.0% · 확신 서면 직진하는 반전 승부형", en: "Approx. 8.0% distribution · Decisive Plot-Twist Romantic" },
+        catchphrase: { ko: "\"평소엔 담백하지만 확신이 서면 누구보다 뜨거워지는 타입\"", en: "\"Composed on the surface, unstoppable once certainty clicks.\"" },
+        loveStyle: {
+          ko: "쉽게 흔들리지 않다가도 진짜 내 사람이라고 느끼면 확실하게 마음을 표현합니다.",
+          en: "Rarely swayed easily, yet goes all-out once sure someone is truly their person."
+        },
+        talkHabit: {
+          ko: "평소엔 간결하고 쿨하지만 중요한 순간엔 진심을 담아 분명히 말합니다.",
+          en: "Keeps everyday chat crisp and cool, speaking with deep conviction at key moments."
+        },
+        tip: {
+          ko: "겉으로 너무 쿨해 보여 오해받지 않도록 가끔은 따뜻한 속마음을 살짝 보여주세요.",
+          en: "Share small glimpses of warmth now and then so coolness isn't mistaken for distance."
+        },
         bg: "#FFF4E6",
-        color: "#E8590C",
-        accent: "#F76707"
+        color: "#E8590C"
       },
       "윈브": {
         code: "윈브",
+        enCode: "WIND-BREEZE",
         wave: "WIND",
-        waveLabel: "윈파 · 유연·센스",
-        sub: "산들바람 · 부담 없이 스며드는 편안한 매력",
-        rarity: "성향 분포 기준 약 11.0% · 자연스럽게 마음을 여는 힐링형",
-        catchphrase: "\"억지로 애쓰지 않아도 어느새 곁에 스며들어 있는 타입\"",
-        loveStyle: "상대에게 부담을 주지 않으면서 자연스러운 일상 공유로 가까워집니다.",
-        talkHabit: "부드럽고 유연한 말투로 상대가 편하게 속마음을 꺼내도록 돕습니다.",
-        tip: "배려하다가 내 진짜 바람을 지나칠 수 있으니 가끔은 원하는 걸 분명히 말해 보세요.",
+        waveLabel: { ko: "윈파 · 유연·센스", en: "WIND · Flexible & Witty" },
+        sub: { ko: "산들바람 · 부담 없이 스며드는 편안한 매력", en: "Gentle Breeze · Effortless & Comforting Charm" },
+        rarity: { ko: "성향 분포 기준 약 11.0% · 자연스럽게 마음을 여는 힐링형", en: "Approx. 11.0% distribution · Natural Healing Connector" },
+        catchphrase: { ko: "\"억지로 애쓰지 않아도 어느새 곁에 스며들어 있는 타입\"", en: "\"Never forces the vibe, yet effortlessly becomes everyone's comfort zone.\"" },
+        loveStyle: {
+          ko: "상대에게 부담을 주지 않으면서 자연스러운 일상 공유로 가까워집니다.",
+          en: "Builds closeness naturally through relaxed daily sharing without pressure."
+        },
+        talkHabit: {
+          ko: "부드럽고 유연한 말투로 상대가 편하게 속마음을 꺼내도록 돕습니다.",
+          en: "Uses an easygoing tone that helps others open up comfortably."
+        },
+        tip: {
+          ko: "배려하다가 내 진짜 바람을 지나칠 수 있으니 가끔은 원하는 걸 분명히 말해 보세요.",
+          en: "Voice your own wishes clearly instead of always adapting to keep things smooth."
+        },
         bg: "#E3FAFC",
-        color: "#0C8599",
-        accent: "#15AABF"
+        color: "#0C8599"
       },
       "윈클": {
         code: "윈클",
+        enCode: "WIND-CLOUD",
         wave: "WIND",
-        waveLabel: "윈파 · 유연·센스",
-        sub: "뭉게구름 · 자유로운 호흡을 즐기는 여유파",
-        rarity: "성향 분포 기준 약 8.5% · 구속 없이 편안한 자유 영혼형",
-        catchphrase: "\"서로의 공간을 존중할 때 가장 오래 빛나는 타입\"",
-        loveStyle: "집착이나 과한 간섭 없이 각자의 일상을 존중하며 건강하게 만납니다.",
-        talkHabit: "무거운 분위기도 가볍게 환기하며 여유 있는 태도로 갈등을 줄입니다.",
-        tip: "여유로운 태도가 무관심으로 비치지 않게 가끔은 애정 표현을 더해 주면 좋습니다.",
+        waveLabel: { ko: "윈파 · 유연·센스", en: "WIND · Flexible & Witty" },
+        sub: { ko: "뭉게구름 · 자유로운 호흡을 즐기는 여유파", en: "Drifting Cloud · Free-Spirited & Unhurried" },
+        rarity: { ko: "성향 분포 기준 약 8.5% · 구속 없이 편안한 자유 영혼형", en: "Approx. 8.5% distribution · Easygoing Free Spirit" },
+        catchphrase: { ko: "\"서로의 공간을 존중할 때 가장 오래 빛나는 타입\"", en: "\"Shines brightest when both people have room to breathe.\"" },
+        loveStyle: {
+          ko: "집착이나 과한 간섭 없이 각자의 일상을 존중하며 건강하게 만납니다.",
+          en: "Values healthy independence and mutual respect over clinginess."
+        },
+        talkHabit: {
+          ko: "무거운 분위기도 가볍게 환기하며 여유 있는 태도로 갈등을 줄입니다.",
+          en: "Lightens heavy moods naturally and eases tension with calm perspective."
+        },
+        tip: {
+          ko: "여유로운 태도가 무관심으로 비치지 않게 가끔은 애정 표현을 더해 주면 좋습니다.",
+          en: "Add occasional words of affection so your relaxed style isn't misread as indifference."
+        },
         bg: "#E3FAFC",
-        color: "#0C8599",
-        accent: "#38D9A9"
+        color: "#0C8599"
       },
       "윈레": {
         code: "윈레",
+        enCode: "WIND-RAINBOW",
         wave: "WIND",
-        waveLabel: "윈파 · 유연·센스",
-        sub: "무지개 · 센스 있게 분위기를 살리는 티키타카 장인",
-        rarity: "성향 분포 기준 약 9.5% · 유쾌한 센스와 위트의 매력형",
-        catchphrase: "\"센스 있는 한마디와 티키타카로 설렘을 만드는 타입\"",
-        loveStyle: "재치 있는 대화와 적당한 거리 감각으로 만날 때마다 즐거운 에너지를 줍니다.",
-        talkHabit: "상대의 말맛을 잘 살려 받고, 어색한 공기마저 유쾌하게 바꾸는 재주가 있습니다.",
-        tip: "가벼운 농담 뒤에 숨은 진지한 진심도 가끔은 담백하게 전해 보세요.",
+        waveLabel: { ko: "윈파 · 유연·센스", en: "WIND · Flexible & Witty" },
+        sub: { ko: "무지개 · 센스 있게 분위기를 살리는 티키타카 장인", en: "Prism Rainbow · Witty Banter & Vibe Master" },
+        rarity: { ko: "성향 분포 기준 약 9.5% · 유쾌한 센스와 위트의 매력형", en: "Approx. 9.5% distribution · Playful Wit & Chemistry Maker" },
+        catchphrase: { ko: "\"센스 있는 한마디와 티키타카로 설렘을 만드는 타입\"", en: "\"Sparks instant chemistry through sharp wit and effortless banter.\"" },
+        loveStyle: {
+          ko: "재치 있는 대화와 적당한 거리 감각으로 만날 때마다 즐거운 에너지를 줍니다.",
+          en: "Keeps relationships lively and fun with clever humor and balanced pacing."
+        },
+        talkHabit: {
+          ko: "상대의 말맛을 잘 살려 받고, 어색한 공기마저 유쾌하게 바꾸는 재주가 있습니다.",
+          en: "Catches every conversational cue and turns awkward silences into laughs."
+        },
+        tip: {
+          ko: "가벼운 농담 뒤에 숨은 진지한 진심도 가끔은 담백하게 전해 보세요.",
+          en: "Let your sincere side show plainly without always wrapping it in humor."
+        },
         bg: "#E3FAFC",
-        color: "#0C8599",
-        accent: "#22B8CF"
+        color: "#0C8599"
       },
       "윈스": {
         code: "윈스",
+        enCode: "WIND-SKY",
         wave: "WIND",
-        waveLabel: "윈파 · 유연·센스",
-        sub: "맑은 하늘 · 뒤끝 없이 쿨하고 솔직하게 어울리는 관계형",
-        rarity: "성향 분포 기준 약 7.5% · 담백하고 뒤끝 없는 쿨내 진동형",
-        loveStyle: "감정 소모나 밀당보다 솔직하고 개운한 소통을 가장 중요하게 생각합니다.",
-        talkHabit: "할 말은 쿨하게 하고 넘기며, 불필요한 오해를 오래 쌓아두지 않습니다.",
-        tip: "상대가 감성적인 공감을 원할 땐 해결보다 짧은 공감 한마디를 먼저 건네 보세요.",
+        waveLabel: { ko: "윈파 · 유연·센스", en: "WIND · Flexible & Witty" },
+        sub: { ko: "맑은 하늘 · 뒤끝 없이 쿨하고 솔직하게 어울리는 관계형", en: "Clear Sky · Refreshingly Candid & Zero-Drama" },
+        rarity: { ko: "성향 분포 기준 약 7.5% · 담백하고 뒤끝 없는 쿨내 진동형", en: "Approx. 7.5% distribution · Clean & Straightforward Connector" },
+        catchphrase: { ko: "\"감정 소모나 밀당보다 솔직하고 개운한 소통을 중시하는 타입\"", en: "\"Chooses honest, refreshing communication over mind games every time.\"" },
+        loveStyle: {
+          ko: "감정 소모나 밀당보다 솔직하고 개운한 소통을 가장 중요하게 생각합니다.",
+          en: "Values transparent, drama-free connection above all else."
+        },
+        talkHabit: {
+          ko: "할 말은 쿨하게 하고 넘기며, 불필요한 오해를 오래 쌓아두지 않습니다.",
+          en: "Says what needs to be said cleanly and moves forward without lingering drama."
+        },
+        tip: {
+          ko: "상대가 감성적인 공감을 원할 땐 해결보다 짧은 공감 한마디를 먼저 건네 보세요.",
+          en: "Offer a quick word of emotional validation before jumping to practical fixes."
+        },
         bg: "#E3FAFC",
-        color: "#0C8599",
-        accent: "#1098AD"
+        color: "#0C8599"
       },
       "미듀": {
         code: "미듀",
+        enCode: "MIST-DEW",
         wave: "MIST",
-        waveLabel: "미파 · 신중·깊이",
-        sub: "새벽 이슬 · 조용히 기억했다가 세심하게 챙기는 배려파",
-        rarity: "성향 분포 기준 약 8.5% · 디테일을 기억하는 섬세 배려형",
-        catchphrase: "\"상대가 스치듯 한 말까지 기억했다가 조용히 챙겨주는 타입\"",
-        loveStyle: "요란한 이벤트보다 일상의 작은 필요를 채워주는 진심 어린 배려로 마음을 전합니다.",
-        talkHabit: "상대의 표정과 말투 변화를 세심하게 살피며 차분히 귀 기울입니다.",
-        tip: "말하지 않아도 알아주길 기다리기보다 내 서운함도 조금씩 표현해 보세요.",
+        waveLabel: { ko: "미파 · 신중·깊이", en: "MIST · Thoughtful & Deep" },
+        sub: { ko: "새벽 이슬 · 조용히 기억했다가 세심하게 챙기는 배려파", en: "Morning Dew · Quietly Attentive & Caring" },
+        rarity: { ko: "성향 분포 기준 약 8.5% · 디테일을 기억하는 섬세 배려형", en: "Approx. 8.5% distribution · Detail-Oriented Quiet Caregiver" },
+        catchphrase: { ko: "\"상대가 스치듯 한 말까지 기억했다가 조용히 챙겨주는 타입\"", en: "\"Remembers the smallest passing words and shows care quietly.\"" },
+        loveStyle: {
+          ko: "요란한 이벤트보다 일상의 작은 필요를 채워주는 진심 어린 배려로 마음을 전합니다.",
+          en: "Shows love through thoughtful everyday gestures rather than loud displays."
+        },
+        talkHabit: {
+          ko: "상대의 표정과 말투 변화를 세심하게 살피며 차분히 귀 기울입니다.",
+          en: "Listens attentively and notices subtle shifts in tone and mood."
+        },
+        tip: {
+          ko: "말하지 않아도 알아주길 기다리기보다 내 서운함도 조금씩 표현해 보세요.",
+          en: "Share your own needs openly instead of hoping others will quietly guess them."
+        },
         bg: "#EDF2FF",
-        color: "#4263EB",
-        accent: "#748FFC"
+        color: "#4263EB"
       },
       "미문": {
         code: "미문",
+        enCode: "MIST-MOON",
         wave: "MIST",
-        waveLabel: "미파 · 신중·깊이",
-        sub: "은은한 달빛 · 묵묵히 곁을 지키며 깊은 신뢰를 주는 타입",
-        rarity: "성향 분포 기준 약 8.0% · 한결같이 곁을 지키는 신뢰형",
-        catchphrase: "\"화려하지 않아도 늘 같은 자리에서 은은하게 비춰주는 타입\"",
-        loveStyle: "시간이 흐를수록 믿음이 두터워지며, 변덕 없이 한결같은 태도로 상대를 대합니다.",
-        talkHabit: "가벼운 빈말을 하지 않고, 한마디를 건네더라도 진심을 담아 신중히 말합니다.",
-        tip: "속으로만 삭이다 혼자 지치지 않도록 믿는 사람에게는 고민을 먼저 나누어 보세요.",
+        waveLabel: { ko: "미파 · 신중·깊이", en: "MIST · Thoughtful & Deep" },
+        sub: { ko: "은은한 달빛 · 묵묵히 곁을 지키며 깊은 신뢰를 주는 타입", en: "Soft Moonlight · Steadfast & Deeply Trustworthy" },
+        rarity: { ko: "성향 분포 기준 약 8.0% · 한결같이 곁을 지키는 신뢰형", en: "Approx. 8.0% distribution · Loyal & Constant Anchor" },
+        catchphrase: { ko: "\"화려하지 않아도 늘 같은 자리에서 은은하게 비춰주는 타입\"", en: "\"Never flashy, yet shines steadily from the exact same place.\"" },
+        loveStyle: {
+          ko: "시간이 흐를수록 믿음이 두터워지며, 변덕 없이 한결같은 태도로 상대를 대합니다.",
+          en: "Builds deep, enduring trust over time through unwavering consistency."
+        },
+        talkHabit: {
+          ko: "가벼운 빈말을 하지 않고, 한마디를 건네더라도 진심을 담아 신중히 말합니다.",
+          en: "Avoids empty promises and speaks thoughtfully with genuine weight."
+        },
+        tip: {
+          ko: "속으로만 삭이다 혼자 지치지 않도록 믿는 사람에게는 고민을 먼저 나누어 보세요.",
+          en: "Let trusted people share your worries instead of carrying everything alone."
+        },
         bg: "#EDF2FF",
-        color: "#4263EB",
-        accent: "#9775FA"
+        color: "#4263EB"
       },
       "미레": {
         code: "미레",
+        enCode: "MIST-LAKE",
         wave: "MIST",
-        waveLabel: "미파 · 신중·깊이",
-        sub: "잔잔한 호수 · 감정 기복이 적고 안정감을 주는 버팀목형",
-        rarity: "성향 분포 기준 약 7.5% · 흔들림 없는 차분한 안정형",
-        catchphrase: "\"어떤 상황에서도 평온한 온도로 상대의 마음을 쉬게 하는 타입\"",
-        loveStyle: "감정 기복이 적고 일관되어 상대가 언제든 기대고 쉴 수 있는 안전한 울타리가 됩니다.",
-        talkHabit: "흥분하기보다 차분히 상황을 정리하며 핵심을 안정감 있게 전달합니다.",
-        tip: "차분함이 무덤덤함으로 보이지 않도록 기쁠 땐 조금 더 크게 웃고 표현해 보세요.",
+        waveLabel: { ko: "미파 · 신중·깊이", en: "MIST · Thoughtful & Deep" },
+        sub: { ko: "잔잔한 호수 · 감정 기복이 적고 안정감을 주는 버팀목형", en: "Still Lake · Calm, Grounded & Emotionally Steady" },
+        rarity: { ko: "성향 분포 기준 약 7.5% · 흔들림 없는 차분한 안정형", en: "Approx. 7.5% distribution · Unshakable Calm Harbor" },
+        catchphrase: { ko: "\"어떤 상황에서도 평온한 온도로 상대의 마음을 쉬게 하는 타입\"", en: "\"Offers a peaceful emotional harbor where others can truly rest.\"" },
+        loveStyle: {
+          ko: "감정 기복이 적고 일관되어 상대가 언제든 기대고 쉴 수 있는 안전한 울타리가 됩니다.",
+          en: "Provides steady emotional safety with low drama and calm consistency."
+        },
+        talkHabit: {
+          ko: "흥분하기보다 차분히 상황을 정리하며 핵심을 안정감 있게 전달합니다.",
+          en: "Organizes thoughts calmly and communicates clearly without reactivity."
+        },
+        tip: {
+          ko: "차분함이 무덤덤함으로 보이지 않도록 기쁠 땐 조금 더 크게 웃고 표현해 보세요.",
+          en: "Express joy a little more visibly so calmness isn't mistaken for detachment."
+        },
         bg: "#EDF2FF",
-        color: "#4263EB",
-        accent: "#5C7CFA"
+        color: "#4263EB"
       },
       "미포": {
         code: "미포",
+        enCode: "MIST-FOG",
         wave: "MIST",
-        waveLabel: "미파 · 신중·깊이",
-        sub: "새벽 안개 · 천천히 마음을 열지만 한 번 열면 깊은 진국",
-        rarity: "성향 분포 기준 약 5.5% · 12유형 중 가장 희소한 신중 진국형",
-        catchphrase: "\"천천히 마음을 열지만 한 번 열면 누구보다 깊은 진국\"",
-        loveStyle: "신뢰가 쌓이기까지 시간이 걸리지만, 한 번 내 사람으로 받아들이면 끝까지 깊게 아낍니다.",
-        talkHabit: "겉치레 대화보다 속 깊은 이야기를 선호하며, 진정성 없는 말에는 쉽게 선을 긋습니다.",
-        tip: "마음의 문을 여는 속도가 느린 건 장점이니, 내 속도를 존중해 주는 사람과 천천히 깊어지세요.",
+        waveLabel: { ko: "미파 · 신중·깊이", en: "MIST · Thoughtful & Deep" },
+        sub: { ko: "새벽 안개 · 천천히 마음을 열지만 한 번 열면 깊은 진국", en: "Dawn Fog · Slow to Open, Deeply Devoted Inside" },
+        rarity: { ko: "성향 분포 기준 약 5.5% · 12유형 중 가장 희소한 신중 진국형", en: "Approx. 5.5% distribution · Rarest Deep-Soul Type" },
+        catchphrase: { ko: "\"천천히 마음을 열지만 한 번 열면 누구보다 깊은 진국\"", en: "\"Opens the door slowly, yet offers the deepest loyalty once inside.\"" },
+        loveStyle: {
+          ko: "신뢰가 쌓이기까지 시간이 걸리지만, 한 번 내 사람으로 받아들이면 끝까지 깊게 아낍니다.",
+          en: "Takes time to build trust, but cherishes their chosen people wholeheartedly."
+        },
+        talkHabit: {
+          ko: "겉치레 대화보다 속 깊은 이야기를 선호하며, 진정성 없는 말에는 쉽게 선을 그습니다.",
+          en: "Prefers meaningful conversations over small talk and sets firm boundaries against insincerity."
+        },
+        tip: {
+          ko: "마음의 문을 여는 속도가 느린 건 장점이니, 내 속도를 존중해 주는 사람과 천천히 깊어지세요.",
+          en: "Your careful pace is a strength—grow close with those who respect your rhythm."
+        },
         bg: "#EDF2FF",
-        color: "#4263EB",
-        accent: "#7048E8"
+        color: "#4263EB"
       }
     };
 
-    // 선명도를 높인 12종 고유 SVG 아이콘 (진한 포인트 컬러 + 또렷한 눈/홍조)
+    // 선명도 강화된 12종 고유 SVG 아이콘
     function getTypeSVG(code, size = 54) {
       const svgs = {
         "썬번": `<svg width="${size}" height="${size}" viewBox="0 0 64 64" fill="none">
@@ -1550,210 +1614,214 @@
       return svgs[code] || svgs["썬샤"];
     }
 
-    // 25문항 (핵심 20문항 + 교차 검증 5문항, 겹받침 제거 완료)
+    // 25문항 (핵심 20문항 + 보조 5문항, 겹받침 제거 및 영문 번역 포함)
     const QUESTIONS = [
       {
-        q: "모임에서 내 포지션은?",
+        q: { ko: "모임에서 내 포지션은?", en: "What is your usual role in a group gathering?" },
         options: [
-          { text: "분위기를 이끌며 먼저 나서는 행동파", wave: "SUN", sub: "썬번" },
-          { text: "흐름에 맞춰 웃음과 센스를 살리는 분위기 메이커", wave: "WIND", sub: "윈레" },
-          { text: "소수와 차분하게 깊이를 나누는 관찰·진국파", wave: "MIST", sub: "미포" }
+          { text: { ko: "분위기를 이끌며 먼저 나서는 행동파", en: "Lead the vibe and take initiative first" }, wave: "SUN", sub: "썬번" },
+          { text: { ko: "흐름에 맞춰 웃음과 센스를 살리는 분위기 메이커", en: "Keep laughs and witty energy flowing naturally" }, wave: "WIND", sub: "윈레" },
+          { text: { ko: "소수와 차분하게 깊이를 나누는 관찰·진국파", en: "Have quiet, deep talks with a close few" }, wave: "MIST", sub: "미포" }
         ]
       },
       {
-        q: "상대 답장이 반나절 이상 늦을 때?",
+        q: { ko: "상대 답장이 반나절 이상 늦을 때?", en: "When someone takes half a day to reply to your message?" },
         options: [
-          { text: "무슨 일 있나 마음이 앞서며 바로 확인하고 싶어짐", wave: "SUN", sub: "썬스" },
-          { text: "바쁘겠지 하고 내 할 일 하며 여유롭게 기다림", wave: "WIND", sub: "윈클" },
-          { text: "내가 실수했나 혼자 짚어보며 조용히 마음을 살핌", wave: "MIST", sub: "미듀" }
+          { text: { ko: "무슨 일 있나 마음이 앞서며 바로 확인하고 싶어짐", en: "Feel impatient and want to check in right away" }, wave: "SUN", sub: "썬스" },
+          { text: { ko: "바쁘겠지 하고 내 할 일 하며 여유롭게 기다림", en: "Assume they're busy and enjoy my own day calmly" }, wave: "WIND", sub: "윈클" },
+          { text: { ko: "내가 실수했나 혼자 짚어보며 조용히 마음을 살핌", en: "Quietly reflect on whether I said something wrong" }, wave: "MIST", sub: "미듀" }
         ]
       },
       {
-        q: "마음이 식을 때 나타나는 반응은?",
+        q: { ko: "마음이 식을 때 나타나는 반응은?", en: "How do you react when your feelings start to cool down?" },
         options: [
-          { text: "표현과 온도가 확 식으며 태도가 단번에 달라짐", wave: "SUN", sub: "썬플" },
-          { text: "연락 간격이 길어지며 자연스럽고 가볍게 멀어짐", wave: "WIND", sub: "윈스" },
-          { text: "겉으로 티 안 내도 속으로 마음을 정리하며 선을 그음", wave: "MIST", sub: "미문" }
+          { text: { ko: "표현과 온도가 확 식으며 태도가 단번에 달라짐", en: "My warmth drops noticeably and my attitude shifts fast" }, wave: "SUN", sub: "썬플" },
+          { text: { ko: "연락 간격이 길어지며 자연스럽고 가볍게 멀어짐", en: "Replies space out and I drift away lightly" }, wave: "WIND", sub: "윈스" },
+          { text: { ko: "겉으로 티 안 내도 속으로 마음을 정리하며 선을 그음", en: "Stay polite outside while quietly closing the door inside" }, wave: "MIST", sub: "미문" }
         ]
       },
       {
-        q: "호감 가는 사람이 생겼을 때?",
+        q: { ko: "호감 가는 사람이 생겼을 때?", en: "When you start developing a crush on someone?" },
         options: [
-          { text: "망설임 없이 먼저 다가가고 호감을 숨기지 않음", wave: "SUN", sub: "썬번" },
-          { text: "가벼운 농담과 센스 있는 대화로 자연스럽게 친해짐", wave: "WIND", sub: "윈브" },
-          { text: "멀리서 오래 지켜보며 신호를 확인한 뒤 천천히 다가감", wave: "MIST", sub: "미포" }
+          { text: { ko: "망설임 없이 먼저 다가가고 호감을 숨기지 않음", en: "Approach first without hesitation and show clear interest" }, wave: "SUN", sub: "썬번" },
+          { text: { ko: "가벼운 농담과 센스 있는 대화로 자연스럽게 친해짐", en: "Get close effortlessly through playful banter" }, wave: "WIND", sub: "윈브" },
+          { text: { ko: "멀리서 오래 지켜보며 신호를 확인한 뒤 천천히 다가감", en: "Observe quietly for a while before taking slow steps" }, wave: "MIST", sub: "미포" }
         ]
       },
       {
-        q: "지인이 고민을 털어놓을 때?",
+        q: { ko: "지인이 고민을 털어놓을 때?", en: "When a friend opens up about a personal problem?" },
         options: [
-          { text: "해결책을 바로 꺼내며 같이 움직여 주려 함", wave: "SUN", sub: "썬샤" },
-          { text: "유쾌하게 기분을 돌리며 부담을 덜어줌", wave: "WIND", sub: "윈레" },
-          { text: "끝까지 조용히 들어주며 세심하게 마음을 헤아림", wave: "MIST", sub: "미듀" }
+          { text: { ko: "해결책을 바로 꺼내며 같이 움직여 주려 함", en: "Offer practical solutions and jump in to help" }, wave: "SUN", sub: "썬샤" },
+          { text: { ko: "유쾌하게 기분을 돌리며 부담을 덜어줌", en: "Lighten their mood and lift the emotional weight" }, wave: "WIND", sub: "윈레" },
+          { text: { ko: "끝까지 조용히 들어주며 세심하게 마음을 헤아림", en: "Listen patiently to the end and empathize deeply" }, wave: "MIST", sub: "미듀" }
         ]
       },
       {
-        q: "관계에서 서운한 점이 생겼을 때?",
+        q: { ko: "관계에서 서운한 점이 생겼을 때?", en: "When you feel hurt or disappointed in a relationship?" },
         options: [
-          { text: "그 자리에서 바로 솔직하게 말해야 속이 풀림", wave: "SUN", sub: "썬번" },
-          { text: "모나지 않게 넘기려 하며 부담 없이 둥글게 풀고 넘어감", wave: "WIND", sub: "윈브" },
-          { text: "마음이 정리된 뒤 조심스럽고 신중하게 꺼냄", wave: "MIST", sub: "미레" }
+          { text: { ko: "그 자리에서 바로 솔직하게 말해야 속이 풀림", en: "Speak honestly right away so nothing festers" }, wave: "SUN", sub: "썬번" },
+          { text: { ko: "모나지 않게 넘기려 하며 부담 없이 둥글게 풀고 넘어감", en: "Smooth things over gently without heavy tension" }, wave: "WIND", sub: "윈브" },
+          { text: { ko: "마음이 정리된 뒤 조심스럽고 신중하게 꺼냄", en: "Bring it up carefully after organizing my thoughts" }, wave: "MIST", sub: "미레" }
         ]
       },
       {
-        q: "낯선 사람들이 많은 자리에선?",
+        q: { ko: "낯선 사람들이 많은 자리에선?", en: "At an event surrounded by unfamiliar people?" },
         options: [
-          { text: "먼저 말 걸고 에너지를 띄우며 금방 어울림", wave: "SUN", sub: "썬샤" },
-          { text: "편한 사람들과 자연스럽게 호흡을 맞추며 스밈", wave: "WIND", sub: "윈브" },
-          { text: "조용히 관찰하다가 신뢰가 생기면 천천히 다가감", wave: "MIST", sub: "미포" }
+          { text: { ko: "먼저 말 걸고 에너지를 띄우며 금방 어울림", en: "Strike up conversations first and mingle fast" }, wave: "SUN", sub: "썬샤" },
+          { text: { ko: "편한 사람들과 자연스럽게 호흡을 맞추며 스밈", en: "Blend in comfortably with easygoing people" }, wave: "WIND", sub: "윈브" },
+          { text: { ko: "조용히 관찰하다가 신뢰가 생기면 천천히 다가감", en: "Observe calmly and open up once trust builds" }, wave: "MIST", sub: "미포" }
         ]
       },
       {
-        q: "썸 분위기에서 결정적 한 방은?",
+        q: { ko: "썸 분위기에서 결정적 한 방은?", en: "What is your signature move during the 'talking' stage?" },
         options: [
-          { text: "확실한 고백과 거침없는 행동으로 직진함", wave: "SUN", sub: "썬스" },
-          { text: "여운 남기는 센스 멘트와 티키타카로 설렘을 띄움", wave: "WIND", sub: "윈레" },
-          { text: "상대 확신을 확인한 뒤 한결같은 진심으로 다가감", wave: "MIST", sub: "미문" }
+          { text: { ko: "확실한 고백과 거침없는 행동으로 직진함", en: "Make a bold confession and clear romantic move" }, wave: "SUN", sub: "썬스" },
+          { text: { ko: "여운 남기는 센스 멘트와 티키타카로 설렘을 띄움", en: "Spark butterflies with witty lines and banter" }, wave: "WIND", sub: "윈레" },
+          { text: { ko: "상대 확신을 확인한 뒤 한결같은 진심으로 다가감", en: "Show steady devotion once mutual trust is clear" }, wave: "MIST", sub: "미문" }
         ]
       },
       {
-        q: "주변에서 나를 부르는 별명에 가까운 건?",
+        q: { ko: "주변에서 나를 부르는 별명에 가까운 건?", en: "Which nickname from friends fits you best?" },
         options: [
-          { text: "추진력 넘치고 거침없이 나가는 행동파", wave: "SUN", sub: "썬번" },
-          { text: "어디서든 잘 어울리고 센스 있는 인싸·유연파", wave: "WIND", sub: "윈레" },
-          { text: "속 깊고 한결같이 믿음직한 진국", wave: "MIST", sub: "미문" }
+          { text: { ko: "추진력 넘치고 거침없이 나가는 행동파", en: "The fearless go-getter with unstoppable drive" }, wave: "SUN", sub: "썬번" },
+          { text: { ko: "어디서든 잘 어울리고 센스 있는 인싸·유연파", en: "The adaptable social connector with great wit" }, wave: "WIND", sub: "윈레" },
+          { text: { ko: "속 깊고 한결같이 믿음직한 진국", en: "The deep, loyal, and rock-solid confidant" }, wave: "MIST", sub: "미문" }
         ]
       },
       {
-        q: "상대가 갑자기 거리를 둘 것 같을 때?",
+        q: { ko: "상대가 갑자기 거리를 둘 것 같을 때?", en: "When you sense someone suddenly pulling away?" },
         options: [
-          { text: "이유를 묻거나 정면으로 부딪혀 확인하려 함", wave: "SUN", sub: "썬스" },
-          { text: "한 발 물러서서 흐름을 지켜보며 여유를 둠", wave: "WIND", sub: "윈클" },
-          { text: "혼자만의 시간을 가지며 마음을 추스르고 정리함", wave: "MIST", sub: "미레" }
+          { text: { ko: "이유를 묻거나 정면으로 부딪혀 확인하려 함", en: "Ask directly and clarify what's going on" }, wave: "SUN", sub: "썬스" },
+          { text: { ko: "한 발 물러서서 흐름을 지켜보며 여유를 둠", en: "Step back calmly and give the situation space" }, wave: "WIND", sub: "윈클" },
+          { text: { ko: "혼자만의 시간을 가지며 마음을 추스르고 정리함", en: "Take quiet time alone to process my feelings" }, wave: "MIST", sub: "미레" }
         ]
       },
       {
-        q: "이벤트나 선물 스타일은?",
+        q: { ko: "이벤트나 선물 스타일은?", en: "What is your gift-giving or surprise style?" },
         options: [
-          { text: "확실하고 크게 준비해 기쁨을 직관적으로 줌", wave: "SUN", sub: "썬샤" },
-          { text: "센스 있는 한마디나 취향 저격 간식으로 툭 챙김", wave: "WIND", sub: "윈레" },
-          { text: "흘린 말까지 기억했다가 꼭 필요한 걸로 세심하게 준비함", wave: "MIST", sub: "미듀" }
+          { text: { ko: "확실하고 크게 준비해 기쁨을 직관적으로 줌", en: "Go big and bold for an unforgettable reaction" }, wave: "SUN", sub: "썬샤" },
+          { text: { ko: "센스 있는 한마디나 취향 저격 간식으로 툭 챙김", en: "Drop a clever note or casual favorite treat" }, wave: "WIND", sub: "윈레" },
+          { text: { ko: "흘린 말까지 기억했다가 꼭 필요한 걸로 세심하게 준비함", en: "Remember a passing wish and prepare something thoughtful" }, wave: "MIST", sub: "미듀" }
         ]
       },
       {
-        q: "연애에서 가장 중요한 온도는?",
+        q: { ko: "연애에서 가장 중요한 온도는?", en: "What relationship temperature matters most to you?" },
         options: [
-          { text: "뜨겁고 확실하게 부딪히는 애정 몰입", wave: "SUN", sub: "썬스" },
-          { text: "구속 없이 자유롭고 편안한 호흡", wave: "WIND", sub: "윈클" },
-          { text: "시간이 지나도 차분하게 깊어지는 신뢰와 안정", wave: "MIST", sub: "미레" }
+          { text: { ko: "뜨겁고 확실하게 부딪히는 애정 몰입", en: "Passionate, unmistakable devotion and spark" }, wave: "SUN", sub: "썬스" },
+          { text: { ko: "구속 없이 자유롭고 편안한 호흡", en: "Easygoing freedom with zero suffocation" }, wave: "WIND", sub: "윈클" },
+          { text: { ko: "시간이 지나도 차분하게 깊어지는 신뢰와 안정", en: "Steady trust and calm depth that grows over time" }, wave: "MIST", sub: "미레" }
         ]
       },
       {
-        q: "갈등이 생겼을 때 해결 방식은?",
+        q: { ko: "갈등이 생겼을 때 해결 방식은?", en: "How do you usually resolve a conflict?" },
         options: [
-          { text: "빨리 풀고 끝내야 속이 풀림", wave: "SUN", sub: "썬번" },
-          { text: "부담 없이 넘기며 자연스럽게 풀고 넘어감", wave: "WIND", sub: "윈스" },
-          { text: "감정 가라앉을 시간이 꼭 필요함", wave: "MIST", sub: "미레" }
+          { text: { ko: "빨리 풀고 끝내야 속이 풀림", en: "Talk it out fast and settle it right away" }, wave: "SUN", sub: "썬번" },
+          { text: { ko: "부담 없이 넘기며 자연스럽게 풀고 넘어감", en: "Defuse the tension lightly and move past it" }, wave: "WIND", sub: "윈스" },
+          { text: { ko: "감정 가라앉을 시간이 꼭 필요함", en: "Need quiet time to cool down before talking" }, wave: "MIST", sub: "미레" }
         ]
       },
       {
-        q: "호감 상대와 단둘이 대화할 때?",
+        q: { ko: "호감 상대와 단둘이 대화할 때?", en: "During a one-on-one conversation with someone you like?" },
         options: [
-          { text: "화제를 던지며 대화를 주도하고 이끌어 감", wave: "SUN", sub: "썬샤" },
-          { text: "맞장구를 치며 유쾌한 티키타카를 이어감", wave: "WIND", sub: "윈레" },
-          { text: "듣는 비중이 높고 핵심만 차분히 이야기함", wave: "MIST", sub: "미문" }
+          { text: { ko: "화제를 던지며 대화를 주도하고 이끌어 감", en: "Bring up topics and lead the conversation forward" }, wave: "SUN", sub: "썬샤" },
+          { text: { ko: "맞장구를 치며 유쾌한 티키타카를 이어감", en: "Keep playful back-and-forth banter alive" }, wave: "WIND", sub: "윈레" },
+          { text: { ko: "듣는 비중이 높고 핵심만 차분히 이야기함", en: "Listen mostly and share thoughtful points calmly" }, wave: "MIST", sub: "미문" }
         ]
       },
       {
-        q: "관계에서 가장 피곤함을 느끼는 순간은?",
+        q: { ko: "관계에서 가장 피곤함을 느끼는 순간은?", en: "What drains you most in a relationship?" },
         options: [
-          { text: "답답하게 질질 끌고 속마음을 숨길 때", wave: "SUN", sub: "썬플" },
-          { text: "과한 간섭과 무거운 감정 소모가 이어질 때", wave: "WIND", sub: "윈클" },
-          { text: "가볍게 겉돌고 진정성 없이 말만 앞설 때", wave: "MIST", sub: "미포" }
+          { text: { ko: "답답하게 질질 끌고 속마음을 숨길 때", en: "Dragging things out and hiding true intentions" }, wave: "SUN", sub: "썬플" },
+          { text: { ko: "과한 간섭과 무거운 감정 소모가 이어질 때", en: "Heavy clinginess and constant emotional pressure" }, wave: "WIND", sub: "윈클" },
+          { text: { ko: "가볍게 겉돌고 진정성 없이 말만 앞설 때", en: "Surface-level chatter without genuine sincerity" }, wave: "MIST", sub: "미포" }
         ]
       },
       {
-        q: "상대의 호감 표현 중 가장 끌리는 건?",
+        q: { ko: "상대의 호감 표현 중 가장 끌리는 건?", en: "Which sign of affection attracts you the most?" },
         options: [
-          { text: "망설임 없는 직진과 확실한 행동", wave: "SUN", sub: "썬플" },
-          { text: "센스 있는 칭찬과 유쾌한 호흡", wave: "WIND", sub: "윈브" },
-          { text: "말없이 챙겨주는 세심하고 일관된 배려", wave: "MIST", sub: "미듀" }
+          { text: { ko: "망설임 없는 직진과 확실한 행동", en: "Fearless directness and unmistakable action" }, wave: "SUN", sub: "썬플" },
+          { text: { ko: "센스 있는 칭찬과 유쾌한 호흡", en: "Witty compliments and effortless chemistry" }, wave: "WIND", sub: "윈브" },
+          { text: { ko: "말없이 챙겨주는 세심하고 일관된 배려", en: "Quiet, consistent thoughtfulness in small details" }, wave: "MIST", sub: "미듀" }
         ]
       },
       {
-        q: "약속 잡을 때 내 스타일은?",
+        q: { ko: "약속 잡을 때 내 스타일은?", en: "How do you usually make plans to hang out?" },
         options: [
-          { text: "날짜와 장소를 바로 정하며 시원하게 리드함", wave: "SUN", sub: "썬번" },
-          { text: "그때 기분과 흐름에 맞춰 유연하게 조율함", wave: "WIND", sub: "윈클" },
-          { text: "상대 일정과 컨디션을 먼저 살피며 배려함", wave: "MIST", sub: "미듀" }
+          { text: { ko: "날짜와 장소를 바로 정하며 시원하게 리드함", en: "Pick the time and spot decisively" }, wave: "SUN", sub: "썬번" },
+          { text: { ko: "그때 기분과 흐름에 맞춰 유연하게 조율함", en: "Go with the flow and adjust flexibly" }, wave: "WIND", sub: "윈클" },
+          { text: { ko: "상대 일정과 컨디션을 먼저 살피며 배려함", en: "Check the other person's schedule and energy first" }, wave: "MIST", sub: "미듀" }
         ]
       },
       {
-        q: "관계에서 선을 긋게 되는 순간은?",
+        q: { ko: "관계에서 선을 긋게 되는 순간은?", en: "When do you draw a firm line in a relationship?" },
         options: [
-          { text: "태도나 행동이 선을 넘을 때 바로", wave: "SUN", sub: "썬플" },
-          { text: "대화 결이 안 맞고 피곤할 때", wave: "WIND", sub: "윈스" },
-          { text: "신뢰가 깨지거나 속내 감출 때", wave: "MIST", sub: "미포" }
+          { text: { ko: "태도나 행동이 선을 넘을 때 바로", en: "The moment their attitude or behavior crosses the line" }, wave: "SUN", sub: "썬플" },
+          { text: { ko: "대화 결이 안 맞고 피곤할 때", en: "When the conversation vibe feels draining and off" }, wave: "WIND", sub: "윈스" },
+          { text: { ko: "신뢰가 깨지거나 속내 감출 때", en: "When trust is broken or sincerity feels missing" }, wave: "MIST", sub: "미포" }
         ]
       },
       {
-        q: "친구가 나에게 자주 할 법한 말은?",
+        q: { ko: "친구가 나에게 자주 할 법한 말은?", en: "What do your close friends say about you most often?" },
         options: [
-          { text: "좋아하는 티가 얼굴에 다 나고 행동이 빠름", wave: "SUN", sub: "썬샤" },
-          { text: "유연하고 쿨한데 은근 센스 있게 다 챙김", wave: "WIND", sub: "윈스" },
-          { text: "처음엔 조용한데 깊어지면 진짜 진국임", wave: "MIST", sub: "미포" }
+          { text: { ko: "좋아하는 티가 얼굴에 다 나고 행동이 빠름", en: "\"Your feelings show on your face and you act fast!\"" }, wave: "SUN", sub: "썬샤" },
+          { text: { ko: "유연하고 쿨한데 은근 센스 있게 다 챙김", en: "\"You're super chill yet subtly thoughtful!\"" }, wave: "WIND", sub: "윈스" },
+          { text: { ko: "처음엔 조용한데 깊어지면 진짜 진국임", en: "\"Quiet at first, but deeply loyal once close!\"" }, wave: "MIST", sub: "미포" }
         ]
       },
       {
-        q: "결과를 본 친구가 '딱 너네' 할 포인트는?",
+        q: { ko: "결과를 본 친구가 '딱 너네' 할 포인트는?", en: "What will your friends say is '100% you' in the result?" },
         options: [
-          { text: "꽂히면 앞뒤 안 재고 직진하는 몰입·추진력", wave: "SUN", sub: "썬스" },
-          { text: "눈치 빠르고 상황 따라 유연하게 맞추는 센스", wave: "WIND", sub: "윈브" },
-          { text: "한 번 마음 주면 깊고 오래가는 신중·진정성", wave: "MIST", sub: "미문" }
-        ]
-      },
-      // 21~25번 교차 검증 문항
-      {
-        q: "바쁜 일상이 이어질 때 내 연락 스타일은?",
-        options: [
-          { text: "바빠도 보고 싶거나 할 말 있으면 바로 톡·전화부터 함", wave: "SUN", sub: "썬샤" },
-          { text: "틈날 때 가볍게 안부 나누며 서로 부담 없게 이어감", wave: "WIND", sub: "윈브" },
-          { text: "생각이 정리되거나 여유가 생겼을 때 진심을 담아 연락함", wave: "MIST", sub: "미문" }
+          { text: { ko: "꽂히면 앞뒤 안 재고 직진하는 몰입·추진력", en: "Going all-in without second-guessing once hooked" }, wave: "SUN", sub: "썬스" },
+          { text: { ko: "눈치 빠르고 상황 따라 유연하게 맞추는 센스", en: "Reading the room fast and adapting effortlessly" }, wave: "WIND", sub: "윈브" },
+          { text: { ko: "한 번 마음 주면 깊고 오래가는 신중·진정성", en: "Careful devotion that lasts deeply once given" }, wave: "MIST", sub: "미문" }
         ]
       },
       {
-        q: "기분이 확 좋아졌을 때 내 모습은?",
+        q: { ko: "바쁜 일상이 이어질 때 내 연락 스타일은?", en: "How do you text when life gets super busy?" },
         options: [
-          { text: "숨기지 못하고 표정·말·행동으로 바로 티가 남", wave: "SUN", sub: "썬샤" },
-          { text: "주변 사람들과 웃고 떠들며 가볍게 기분을 나눔", wave: "WIND", sub: "윈레" },
-          { text: "조용히 미소 지으며 내면에서 차분히 여운을 즐김", wave: "MIST", sub: "미레" }
+          { text: { ko: "바빠도 보고 싶거나 할 말 있으면 바로 톡·전화부터 함", en: "Call or text right away whenever I miss them" }, wave: "SUN", sub: "썬샤" },
+          { text: { ko: "틈날 때 가볍게 안부 나누며 서로 부담 없게 이어감", en: "Send light check-ins with zero pressure" }, wave: "WIND", sub: "윈브" },
+          { text: { ko: "생각이 정리되거나 여유가 생겼을 때 진심을 담아 연락함", en: "Reach out thoughtfully once I have calm headspace" }, wave: "MIST", sub: "미문" }
         ]
       },
       {
-        q: "친해지는 속도를 돌아보면 나는?",
+        q: { ko: "기분이 확 좋아졌을 때 내 모습은?", en: "How do you act when you are in a great mood?" },
         options: [
-          { text: "마음이 통하면 순식간에 가까워지고 진도를 뺌", wave: "SUN", sub: "썬번" },
-          { text: "가볍게 웃으며 빠르게 친해지되 선은 편안하게 둠", wave: "WIND", sub: "윈스" },
-          { text: "천천히 시간을 들이며 믿음이 쌓여야 가까워짐", wave: "MIST", sub: "미포" }
+          { text: { ko: "숨기지 못하고 표정·말·행동으로 바로 티가 남", en: "Can't hide it—it shows instantly in my face and energy" }, wave: "SUN", sub: "썬샤" },
+          { text: { ko: "주변 사람들과 웃고 떠들며 가볍게 기분을 나눔", en: "Laugh and share the upbeat vibe with everyone around" }, wave: "WIND", sub: "윈레" },
+          { text: { ko: "조용히 미소 지으며 내면에서 차분히 여운을 즐김", en: "Smile quietly and savor the warm feeling inside" }, wave: "MIST", sub: "미레" }
         ]
       },
       {
-        q: "중요한 선택 앞에서 내 방식은?",
+        q: { ko: "친해지는 속도를 돌아보면 나는?", en: "Looking back, how fast do you warm up to people?" },
         options: [
-          { text: "직감과 확신이 서면 빠르게 결단하고 밀어붙임", wave: "SUN", sub: "썬플" },
-          { text: "여러 가능성을 열어 두고 상황에 맞춰 유연하게 택함", wave: "WIND", sub: "윈클" },
-          { text: "장단점을 꼼꼼히 따져 보고 신중하게 결정함", wave: "MIST", sub: "미레" }
+          { text: { ko: "마음이 통하면 순식간에 가까워지고 진도를 뺌", en: "Click instantly and become close in no time" }, wave: "SUN", sub: "썬번" },
+          { text: { ko: "가볍게 웃으며 빠르게 친해지되 선은 편안하게 둠", en: "Become friendly quickly while keeping easy boundaries" }, wave: "WIND", sub: "윈스" },
+          { text: { ko: "천천히 시간을 들이며 믿음이 쌓여야 가까워짐", en: "Take time to build trust before letting people in" }, wave: "MIST", sub: "미포" }
         ]
       },
       {
-        q: "관계가 오래가기 위해 가장 필요하다고 느끼는 건?",
+        q: { ko: "중요한 선택 앞에서 내 방식은?", en: "How do you approach a big decision?" },
         options: [
-          { text: "솔직한 표현과 멈추지 않는 애정·추진력", wave: "SUN", sub: "썬스" },
-          { text: "서로 숨 막히지 않는 여유와 즐거운 소통", wave: "WIND", sub: "윈브" },
-          { text: "변함없는 믿음과 서로를 아끼는 깊은 마음", wave: "MIST", sub: "미듀" }
+          { text: { ko: "직감과 확신이 서면 빠르게 결단하고 밀어붙임", en: "Decide fast on gut conviction and commit fully" }, wave: "SUN", sub: "썬플" },
+          { text: { ko: "여러 가능성을 열어 두고 상황에 맞춰 유연하게 택함", en: "Keep options open and adapt to how things unfold" }, wave: "WIND", sub: "윈클" },
+          { text: { ko: "장단점을 꼼꼼히 따져 보고 신중하게 결정함", en: "Weigh pros and cons carefully before choosing" }, wave: "MIST", sub: "미레" }
+        ]
+      },
+      {
+        q: { ko: "관계가 오래가기 위해 가장 필요하다고 느끼는 건?", en: "What matters most for a relationship to last?" },
+        options: [
+          { text: { ko: "솔직한 표현과 멈추지 않는 애정·추진력", en: "Honest expression and active, ongoing affection" }, wave: "SUN", sub: "썬스" },
+          { text: { ko: "서로 숨 막히지 않는 여유와 즐거운 소통", en: "Breathing room and joyful, stress-free communication" }, wave: "WIND", sub: "윈브" },
+          { text: { ko: "변함없는 믿음과 서로를 아끼는 깊은 마음", en: "Unchanging trust and deep mutual care" }, wave: "MIST", sub: "미듀" }
         ]
       }
     ];
+
+    const QUICK_TAGS = {
+      ko: ["#소름돋게정확함", "#연애스타일딱맞음", "#공유각", "#내맘을읽힌기분"],
+      en: ["#ScaryAccurate", "#SpotOnDatingStyle", "#MustShare", "#ReadMyMind"]
+    };
 
     const DEFAULT_REVIEWS = [
       {
@@ -1764,7 +1832,7 @@
       {
         code: "윈레",
         stars: 5,
-        text: "25문항 교차 검증까지 있어서 그런지 평소 연락 스타일이랑 갈등 대처법이 소름 돋게 맞네요."
+        text: "25문항이나 있어서 그런지 평소 연락 스타일이랑 갈등 대처법이 소름 돋게 맞네요."
       },
       {
         code: "미듀",
@@ -1773,10 +1841,393 @@
       }
     ];
 
-    let shuffledQuestions = [];
-    let currentIndex = 0;
-    let userAnswers = [];
-    let latestResultCode = null;
+    const I18N = {
+      ko: {
+        brand: "☀️ 날씨 3파 × 12유형",
+        tabTest: "테스트",
+        tabDex: "12유형 도감",
+        tabMeme: "밈 조합표",
+        heroPill: "25문항 정밀 분석 · 3파 기류 × 12세부 유형",
+        heroTitle: "내 연애와 인간관계,<br />어떤 날씨 기류로 흐르고 있을까?",
+        heroDesc: "단순 한 줄 요약이 아닙니다. <strong>썬파(직진) · 윈파(유연) · 미파(신중)</strong> 에너지 비율과 12가지 세부 날씨 캐릭터를 25문항으로 정밀하게 확인해 보세요.",
+        miniSunT: "썬파 (SUN)",
+        miniSunS: "직진 · 열정 · 빠른 몰입",
+        miniWindT: "윈파 (WIND)",
+        miniWindS: "유연 · 센스 · 편안한 호흡",
+        miniMistT: "미파 (MIST)",
+        miniMistS: "신중 · 배려 · 깊은 진정성",
+        startBtn: "테스트 시작하기 (25문항)",
+        featTitle: "날씨 3파 테스트가 특별한 이유",
+        featDesc: "일상 속 25가지 다양한 상황 질문으로 내 관계 성향의 일관성을 점검합니다.",
+        features: [
+          ["1. 25문항 정밀 점검", "연락·갈등·거리감 상황을 여러 각도로 확인합니다."],
+          ["2. 3파 에너지 비율(%)", "내 안의 썬파·윈파·미파 비율을 그래프로 보여줍니다."],
+          ["3. 12가지 세부 유형", "같은 기류 안에서도 4가지 결로 나뉜 내 캐릭터를 찾습니다."],
+          ["4. 3×3 관계 밈 조합표", "상대방 기류와 만났을 때 생기는 현실 케미를 확인합니다."]
+        ],
+        compTitle: "기존 테스트와 무엇이 다를까요?",
+        compDesc: "감으로 찍고 끝나는 테스트가 아니라 관계 패턴을 입체적으로 정리해 드립니다.",
+        compOldTitle: "기존 단편 성격 테스트",
+        compOldList: [
+          "문항 수가 적어 한두 개 선택에 따라 결과가 크게 흔들림",
+          "유형 이름만 나오고 실제 연애·대화 습관 설명이 짧음",
+          "내 안의 보조 성향 비율을 알기 어려움"
+        ],
+        compNewTitle: "날씨 3파 × 12유형 테스트",
+        compNewList: [
+          "<strong>25문항 다각도 질문</strong>으로 관계 성향의 일관성 확인",
+          "썬파·윈파·미파 <strong>3파 에너지 비율(%)</strong>을 함께 계산",
+          "썸·갈등·선 긋는 순간까지 실전 관계 가이드를 제공"
+        ],
+        guideTitle: "날씨 3파 기류 기준 안내",
+        guideDesc: "사람마다 세 가지 기류를 모두 가지고 있으며, 가장 두드러진 축이 주 기류가 됩니다.",
+        guides: [
+          ["#FF8A00", "썬파 (SUN · 직진과 몰입의 기류)", "호감이나 서운함이 생기면 망설임 없이 표현하고 행동으로 옮깁니다. 솔직하고 추진력이 강해 관계의 온도를 빠르게 끌어올립니다."],
+          ["#15AABF", "윈파 (WIND · 유연과 센스의 기류)", "상황과 분위기에 맞춰 자연스럽게 호흡을 조율합니다. 구속이나 무거운 감정 소모보다 편안한 티키타카와 여유를 중시합니다."],
+          ["#748FFC", "미파 (MIST · 신중과 깊이의 기류)", "상대를 차분히 관찰하고 신뢰가 쌓인 뒤에 깊은 마음을 내어줍니다. 한 번 마음을 열면 세심한 배려와 진정성으로 오래 곁을 지킵니다."]
+        ],
+        revTitle: "참여자 결과 소감",
+        revDesc: "테스트를 마친 참여자들이 남긴 실제 유형별 소감입니다.",
+        revBadgeDefault: "결과 아이콘 · 유형 기반 후기",
+        revBadgeSheet: "실제 참여자 구글 시트 연동 후기",
+        ctaTitle: "지금 바로 내 날씨 유형 확인하기",
+        ctaDesc: "문항과 선택지는 매번 무작위로 섞여 선입견 없이 솔직하게 응답할 수 있습니다.",
+        ctaBtn: "테스트 시작하기",
+        qProgress: (cur, tot) => `질문 ${cur} / ${tot}`,
+        prevBtn: "이전",
+        nextBtn: "계속하기",
+        finishBtn: "결과 확인하기",
+        ratioTitle: "나의 날씨 3파 에너지 비율",
+        ratioSun: "썬파 (직진)",
+        ratioWind: "윈파 (유연)",
+        ratioMist: "미파 (신중)",
+        detailHeaders: ["💘 연애 · 호감 시그널", "💬 평소 대화 · 갈등 습관", "🌿 관계가 더 편안해지는 팁"],
+        formTitle: "나의 감정 날씨 테스트 소감 남기기",
+        formDesc: "태그 버튼을 클릭하거나 짧은 소감을 직접 적어 내 날씨 아이콘과 함께 남겨보세요.",
+        starOptions: [
+          "★★★★★ (5점 · 딱 내 얘기예요)",
+          "★★★★☆ (4점 · 꽤 정확해요)",
+          "★★★☆☆ (3점 · 흥미로워요)"
+        ],
+        inputPlaceholder: "태그를 누르거나 짧은 소감을 직접 적어주세요",
+        submitBtn: "나의 감정 날씨 테스트 소감 남기기",
+        googleFormLink: "구글 폼 창에서 직접 소감 제출하기 →",
+        shareBtn: "결과 링크 복사하기",
+        gotoDexBtn: "12유형 도감 보기",
+        retryBtn: "테스트 다시 하기",
+        dexTitle: "날씨 3파 × 12유형 전체 도감",
+        dexDesc: "기류별 버튼을 눌러 12가지 세부 날씨 캐릭터의 특징과 분포 비율을 살펴보세요.",
+        dexFilters: [
+          ["ALL", "전체 (12종)"],
+          ["SUN", "썬파 (4종)"],
+          ["WIND", "윈파 (4종)"],
+          ["MIST", "미파 (4종)"]
+        ],
+        memeTitle: "날씨 3파 × 3파 관계 밈 조합표",
+        memeDesc: "나와 상대방의 주 기류가 만났을 때 나타나는 현실 대화·연애 케미입니다.",
+        memeTableHTML: `
+          <table class="meme-table">
+            <thead>
+              <tr>
+                <th>나 ＼ 상대</th>
+                <th style="color: var(--sun-badge);">썬파 (직진·열정)</th>
+                <th style="color: var(--wind-badge);">윈파 (유연·센스)</th>
+                <th style="color: var(--mist-badge);">미파 (신중·깊이)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th style="color: var(--sun-badge);">썬파</th>
+                <td><strong>불꽃 직진 듀오</strong><br />속도전 최고, 서로 솔직해서 답답함이 없음</td>
+                <td><strong>액셀과 핸들 조합</strong><br />썬파가 이끌고 윈파가 유연하게 분위기 조율</td>
+                <td><strong>햇살과 새벽안개</strong><br />썬파가 먼저 다가가고 미파가 깊이로 화답</td>
+              </tr>
+              <tr>
+                <th style="color: var(--wind-badge);">윈파</th>
+                <td><strong>티키타카 텐션업</strong><br />썬파의 추진력에 윈파의 센스가 더해져 활기참</td>
+                <td><strong>무해한 자유 비행</strong><br />구속 없이 편안하고 웃음 코드가 잘 맞음</td>
+                <td><strong>산들바람과 호수</strong><br />윈파가 부담 없이 다가와 미파의 긴장을 풀어줌</td>
+              </tr>
+              <tr>
+                <th style="color: var(--mist-badge);">미파</th>
+                <td><strong>진국과 직진의 만남</strong><br />속도 차이는 있지만 믿음이 생기면 가장 단단함</td>
+                <td><strong>잔잔한 힐링 케미</strong><br />윈파의 여유 덕분에 미파가 편하게 속마음 공유</td>
+                <td><strong>깊이 있는 소울메이트</strong><br />말하지 않아도 배려가 통하는 안정감 최상 조합</td>
+              </tr>
+            </tbody>
+          </table>`,
+        docs: [
+          ["서비스 소개", "날씨 3파 × 12유형 연애·인간관계 테스트는 일상 속 소통 방식, 갈등 해결 태도, 관계 거리감을 썬파(직진)·윈파(유연)·미파(신중) 세 가지 기류와 12가지 세부 날씨 캐릭터로 풀어낸 자기이해 콘텐츠입니다. 운영 및 제휴 문의: <strong>beaverjh@gamil.com</strong>"],
+          ["면책 조항", "본 테스트와 12유형 해설은 재미와 자기 성찰을 돕기 위해 제작된 콘텐츠이며, 전문적인 심리 진단이나 의학적·상담학적 평가를 대체하지 않습니다."],
+          ["개인정보처리방침", "본 웹 앱은 별도의 회원가입이나 주민등록번호·이메일 등 민감한 개인정보를 요구하지 않습니다. 테스트 응답 및 로컬 후기 미리보기는 사용자 브라우저 저장소(localStorage)에만 보관되며, 구글 폼을 통해 자발적으로 제출한 후기 내용은 서비스 후기 표시 목적으로만 활용됩니다."]
+        ],
+        fAbout: "서비스 소개",
+        fDisc: "면책 조항",
+        fPriv: "개인정보처리방침",
+        footerCopy: "© 2026 날씨 3파 × 12유형 테스트 · 문의: beaverjh@gamil.com",
+        alertEmpty: "태그를 선택하거나 한줄 소감을 입력해 주세요.",
+        alertSubmitted: "나의 감정 날씨 테스트 소감이 등록되었습니다! 첫 화면에서도 바로 확인할 수 있습니다.",
+        alertCopied: "테스트 링크가 복사되었습니다! 친구에게 공유해 보세요."
+      },
+      en: {
+        brand: "☀️ Weather 3-Wave × 12 Types",
+        tabTest: "Test",
+        tabDex: "12 Types",
+        tabMeme: "Chemistry",
+        heroPill: "25 Questions · 3 Weather Waves × 12 Sub-Types",
+        heroTitle: "What Weather Wave Shapes<br />Your Love & Relationships?",
+        heroDesc: "More than a simple label. Discover your <strong>SUN (Direct) · WIND (Flexible) · MIST (Thoughtful)</strong> energy ratio and your exact weather persona across 25 scenarios.",
+        miniSunT: "SUN Wave",
+        miniSunS: "Direct · Passionate · Bold",
+        miniWindT: "WIND Wave",
+        miniWindS: "Flexible · Witty · Easygoing",
+        miniMistT: "MIST Wave",
+        miniMistS: "Thoughtful · Caring · Deep",
+        startBtn: "Start Test (25 Questions)",
+        featTitle: "Why Weather 3-Wave Stands Out",
+        featDesc: "25 everyday relationship scenarios check the consistency of your communication and emotional style.",
+        features: [
+          ["1. 25-Question Check", "Tests texting, conflict, and boundaries from multiple angles."],
+          ["2. 3-Wave Energy Ratio", "Visualizes your exact SUN, WIND, and MIST balance (%)."],
+          ["3. 12 Detailed Personas", "Pinpoints 1 of 4 distinct sub-types inside your main wave."],
+          ["4. 3×3 Chemistry Chart", "See how your weather wave interacts with other types."]
+        ],
+        compTitle: "How Is This Different?",
+        compDesc: "Instead of a one-dimensional tag, you get a complete map of your relationship habits.",
+        compOldTitle: "Typical Quick Quizzes",
+        compOldList: [
+          "Too few questions—one click swings the entire result",
+          "Gives only a label without real texting or conflict advice",
+          "Hides your secondary personality traits"
+        ],
+        compNewTitle: "Weather 3-Wave × 12 Types",
+        compNewList: [
+          "<strong>25 multi-angle scenarios</strong> verify your true pattern",
+          "Calculates your <strong>SUN · WIND · MIST % breakdown</strong>",
+          "Includes practical flirting, conflict, and boundary insights"
+        ],
+        guideTitle: "The 3 Weather Waves Guide",
+        guideDesc: "Everyone carries all three energies—your dominant wave defines your core relationship rhythm.",
+        guides: [
+          ["#FF8A00", "SUN Wave (Direct & Passionate)", "Acts without hesitation when attraction or frustration sparks. Honest, bold, and fast to warm up the relationship."],
+          ["#15AABF", "WIND Wave (Flexible & Witty)", "Adapts naturally to the room and rhythm. Values playful banter and breathing room over heavy pressure."],
+          ["#748FFC", "MIST Wave (Thoughtful & Deep)", "Observes calmly and opens up once genuine trust builds. Shows lasting devotion through quiet, attentive care."]
+        ],
+        revTitle: "Participant Reviews",
+        revDesc: "Real reflections shared by test-takers alongside their weather type icons.",
+        revBadgeDefault: "Verified Type-Badge Reviews",
+        revBadgeSheet: "Live Google Sheets Synced Reviews",
+        ctaTitle: "Discover Your Weather Persona Now",
+        ctaDesc: "Questions and choices shuffle every run for an unbiased, authentic result.",
+        ctaBtn: "Start Test",
+        qProgress: (cur, tot) => `Question ${cur} / ${tot}`,
+        prevBtn: "Back",
+        nextBtn: "Continue",
+        finishBtn: "See My Result",
+        ratioTitle: "My Weather 3-Wave Energy Ratio",
+        ratioSun: "SUN (Direct)",
+        ratioWind: "WIND (Flexible)",
+        ratioMist: "MIST (Thoughtful)",
+        detailHeaders: ["💘 Love & Flirting Signal", "💬 Texting & Conflict Habit", "🌿 Tip for Healthier Connection"],
+        formTitle: "Leave My Emotional Weather Review",
+        formDesc: "Tap quick tags or write a short note to share alongside your weather icon.",
+        starOptions: [
+          "★★★★★ (5/5 · Scary accurate!)",
+          "★★★★☆ (4/5 · Pretty spot on)",
+          "★★★☆☆ (3/5 · Fun & insightful)"
+        ],
+        inputPlaceholder: "Tap tags above or type a short review...",
+        submitBtn: "Submit My Emotional Weather Review",
+        googleFormLink: "Open Google Form in a new tab →",
+        shareBtn: "Copy Result Link",
+        gotoDexBtn: "Explore 12 Types",
+        retryBtn: "Retake Test",
+        dexTitle: "Weather 3-Wave × 12 Types Directory",
+        dexDesc: "Filter by wave to explore all 12 weather characters and their distribution.",
+        dexFilters: [
+          ["ALL", "All (12)"],
+          ["SUN", "SUN (4)"],
+          ["WIND", "WIND (4)"],
+          ["MIST", "MIST (4)"]
+        ],
+        memeTitle: "Weather 3-Wave × 3-Wave Chemistry Table",
+        memeDesc: "How each weather wave clicks when paired with another wave in real life.",
+        memeTableHTML: `
+          <table class="meme-table">
+            <thead>
+              <tr>
+                <th>Me ＼ Partner</th>
+                <th style="color: var(--sun-badge);">SUN (Direct)</th>
+                <th style="color: var(--wind-badge);">WIND (Flexible)</th>
+                <th style="color: var(--mist-badge);">MIST (Thoughtful)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th style="color: var(--sun-badge);">SUN</th>
+                <td><strong>Firework Duo</strong><br />Fast-paced, honest, zero guessing games</td>
+                <td><strong>Gas & Steering</strong><br />SUN leads boldly while WIND keeps the vibe smooth</td>
+                <td><strong>Sunlight & Dawn Fog</strong><br />SUN reaches out first; MIST answers with depth</td>
+              </tr>
+              <tr>
+                <th style="color: var(--wind-badge);">WIND</th>
+                <td><strong>High-Energy Banter</strong><br />SUN's drive meets WIND's wit for lively chemistry</td>
+                <td><strong>Effortless Free Flight</strong><br />Zero clinginess, endless laughs and freedom</td>
+                <td><strong>Breeze & Still Lake</strong><br />WIND brings gentle warmth that helps MIST relax</td>
+              </tr>
+              <tr>
+                <th style="color: var(--mist-badge);">MIST</th>
+                <td><strong>Deep Roots & Spark</strong><br />Different paces, yet rock-solid once trust clicks</td>
+                <td><strong>Calm Healing Duo</strong><br />WIND's ease helps MIST open up comfortably</td>
+                <td><strong>Quiet Soulmates</strong><br />Deep unspoken care and maximum emotional safety</td>
+              </tr>
+            </tbody>
+          </table>`,
+        docs: [
+          ["About", "Weather 3-Wave × 12 Types explores communication, conflict habits, and emotional pacing through three weather waves (SUN, WIND, MIST) and 12 detailed characters. Contact: <strong>beaverjh@gamil.com</strong>"],
+          ["Disclaimer", "This test and its 12 type guides are created for self-reflection and entertainment, and do not constitute professional psychological or medical advice."],
+          ["Privacy Policy", "No sign-up or sensitive personal data is required. Quiz responses and local review previews stay in your browser's localStorage, and voluntary Google Form submissions are used solely to display community reviews."]
+        ],
+        fAbout: "About",
+        fDisc: "Disclaimer",
+        fPriv: "Privacy Policy",
+        footerCopy: "© 2026 Weather 3-Wave × 12 Types · Contact: beaverjh@gamil.com",
+        alertEmpty: "Please tap a tag or write a short review first.",
+        alertSubmitted: "Your Emotional Weather review has been added! You can also see it on the home page.",
+        alertCopied: "Link copied to clipboard! Share it with your friends."
+      }
+    };
+
+    function setLanguage(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang;
+      document.getElementById("lang-ko").classList.toggle("active", lang === "ko");
+      document.getElementById("lang-en").classList.toggle("active", lang === "en");
+
+      const t = I18N[lang];
+      document.getElementById("ui-brand").textContent = t.brand;
+      document.getElementById("tab-test").textContent = t.tabTest;
+      document.getElementById("tab-dex").textContent = t.tabDex;
+      document.getElementById("tab-meme").textContent = t.tabMeme;
+
+      document.getElementById("ui-hero-pill").textContent = t.heroPill;
+      document.getElementById("ui-hero-title").innerHTML = t.heroTitle;
+      document.getElementById("ui-hero-desc").innerHTML = t.heroDesc;
+      document.getElementById("ui-mini-sun-t").textContent = t.miniSunT;
+      document.getElementById("ui-mini-sun-s").textContent = t.miniSunS;
+      document.getElementById("ui-mini-wind-t").textContent = t.miniWindT;
+      document.getElementById("ui-mini-wind-s").textContent = t.miniWindS;
+      document.getElementById("ui-mini-mist-t").textContent = t.miniMistT;
+      document.getElementById("ui-mini-mist-s").textContent = t.miniMistS;
+      document.getElementById("ui-start-btn").textContent = t.startBtn;
+
+      document.getElementById("ui-feat-title").textContent = t.featTitle;
+      document.getElementById("ui-feat-desc").textContent = t.featDesc;
+      document.getElementById("ui-feature-grid").innerHTML = t.features
+        .map(([title, desc]) => `<div class="feature-box"><strong>${title}</strong><span>${desc}</span></div>`)
+        .join("");
+
+      document.getElementById("ui-comp-title").textContent = t.compTitle;
+      document.getElementById("ui-comp-desc").textContent = t.compDesc;
+      document.getElementById("ui-compare-grid").innerHTML = `
+        <div class="compare-col old">
+          <h3>${t.compOldTitle}</h3>
+          <ul>${t.compOldList.map(li => `<li>${li}</li>`).join("")}</ul>
+        </div>
+        <div class="compare-col new">
+          <h3>${t.compNewTitle}</h3>
+          <ul>${t.compNewList.map(li => `<li>${li}</li>`).join("")}</ul>
+        </div>`;
+
+      document.getElementById("ui-guide-title").textContent = t.guideTitle;
+      document.getElementById("ui-guide-desc").textContent = t.guideDesc;
+      document.getElementById("ui-wave-guide-list").innerHTML = t.guides
+        .map(([color, title, body], idx) => `
+          <div class="wave-guide-item">
+            <div class="wave-num" style="background:${color};">${idx + 1}</div>
+            <div>
+              <strong>${title}</strong>
+              <p style="font-size:0.9rem;color:var(--text-sub);margin-top:2px;">${body}</p>
+            </div>
+          </div>`)
+        .join("");
+
+      document.getElementById("ui-rev-title").textContent = t.revTitle;
+      document.getElementById("ui-rev-desc").textContent = t.revDesc;
+      document.getElementById("ui-cta-title").textContent = t.ctaTitle;
+      document.getElementById("ui-cta-desc").textContent = t.ctaDesc;
+      document.getElementById("ui-cta-btn").textContent = t.ctaBtn;
+
+      document.getElementById("ui-ratio-title").textContent = t.ratioTitle;
+      document.getElementById("ui-ratio-sun-l").textContent = t.ratioSun;
+      document.getElementById("ui-ratio-wind-l").textContent = t.ratioWind;
+      document.getElementById("ui-ratio-mist-l").textContent = t.ratioMist;
+
+      document.getElementById("ui-form-title").textContent = t.formTitle;
+      document.getElementById("ui-form-desc").textContent = t.formDesc;
+      document.getElementById("review-stars-input").innerHTML = t.starOptions
+        .map((label, i) => `<option value="${5 - i}">${label}</option>`)
+        .join("");
+      document.getElementById("review-text-input").placeholder = t.inputPlaceholder;
+      document.getElementById("ui-submit-review-btn").textContent = t.submitBtn;
+      document.getElementById("google-form-link").textContent = t.googleFormLink;
+      document.getElementById("ui-share-btn").textContent = t.shareBtn;
+      document.getElementById("ui-goto-dex-btn").textContent = t.gotoDexBtn;
+      document.getElementById("ui-retry-btn").textContent = t.retryBtn;
+
+      document.getElementById("ui-dex-title").textContent = t.dexTitle;
+      document.getElementById("ui-dex-desc").textContent = t.dexDesc;
+      document.getElementById("ui-dex-filters").innerHTML = t.dexFilters
+        .map(([key, label]) => `<button class="filter-btn ${currentDexFilter === key ? "active" : ""}" onclick="filterDex('${key}', this)">${label}</button>`)
+        .join("");
+
+      document.getElementById("ui-meme-title").textContent = t.memeTitle;
+      document.getElementById("ui-meme-desc").textContent = t.memeDesc;
+      document.getElementById("ui-meme-table-wrap").innerHTML = t.memeTableHTML;
+
+      document.getElementById("ui-info-docs").innerHTML = t.docs
+        .map(([title, body]) => `<div class="info-doc-card"><h3>${title}</h3><p>${body}</p></div>`)
+        .join("");
+
+      document.getElementById("ui-f-about").textContent = t.fAbout;
+      document.getElementById("ui-f-disc").textContent = t.fDisc;
+      document.getElementById("ui-f-priv").textContent = t.fPriv;
+      document.getElementById("ui-footer-copy").textContent = t.footerCopy;
+
+      initQuickTags();
+      renderDex(currentDexFilter);
+      loadReviews();
+
+      if (document.getElementById("quiz-view").style.display === "block") {
+        renderQuestion();
+      }
+      if (document.getElementById("result-view").style.display === "block" && latestResultCode) {
+        renderResultDetails(latestResultCode);
+      }
+    }
+
+    function initQuickTags() {
+      const container = document.getElementById("tag-chips-row");
+      const input = document.getElementById("review-text-input");
+      if (!container || !input) return;
+
+      container.innerHTML = "";
+      QUICK_TAGS[currentLang].forEach(tag => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "tag-chip";
+        btn.textContent = tag;
+        btn.onclick = () => {
+          const current = input.value.trim();
+          const tokens = current ? current.split(/\s+/) : [];
+          if (tokens.includes(tag)) return;
+          input.value = current ? `${current} ${tag}` : tag;
+          btn.classList.add("used");
+          input.focus();
+        };
+        container.appendChild(btn);
+      });
+    }
 
     function shuffleArray(arr) {
       const copy = [...arr];
@@ -1790,7 +2241,6 @@
     function switchTab(tab) {
       document.querySelectorAll(".nav-tab").forEach(el => el.classList.remove("active"));
       document.querySelectorAll(".view-section").forEach(el => el.classList.remove("active"));
-
       document.getElementById("tab-" + tab).classList.add("active");
       document.getElementById("view-" + tab).classList.add("active");
       window.scrollTo({ top: 0, behavior: "smooth" });
@@ -1819,15 +2269,16 @@
     }
 
     function renderQuestion() {
+      const t = I18N[currentLang];
       const total = shuffledQuestions.length;
       const current = shuffledQuestions[currentIndex];
       const percent = Math.round(((currentIndex + 1) / total) * 100);
 
-      document.getElementById("progress-text").textContent = `질문 ${currentIndex + 1} / ${total}`;
+      document.getElementById("progress-text").textContent = t.qProgress(currentIndex + 1, total);
       document.getElementById("progress-percent").textContent = `${percent}%`;
       document.getElementById("progress-fill").style.width = `${percent}%`;
       document.getElementById("q-number").textContent = `Q${currentIndex + 1}.`;
-      document.getElementById("q-title").textContent = current.q;
+      document.getElementById("q-title").textContent = current.q[currentLang];
 
       const list = document.getElementById("options-list");
       list.innerHTML = "";
@@ -1835,20 +2286,21 @@
       current.options.forEach((opt, idx) => {
         const btn = document.createElement("button");
         btn.className = "option-btn" + (userAnswers[currentIndex] === idx ? " selected" : "");
-        btn.textContent = opt.text;
-        btn.onclick = () => selectOption(idx);
+        btn.textContent = opt.text[currentLang];
+        btn.onclick = () => {
+          userAnswers[currentIndex] = idx;
+          renderQuestion();
+        };
         list.appendChild(btn);
       });
 
-      document.getElementById("prev-btn").style.visibility = currentIndex === 0 ? "hidden" : "visible";
+      const prevBtn = document.getElementById("prev-btn");
+      prevBtn.textContent = t.prevBtn;
+      prevBtn.style.visibility = currentIndex === 0 ? "hidden" : "visible";
+
       const nextBtn = document.getElementById("next-btn");
       nextBtn.disabled = userAnswers[currentIndex] === null;
-      nextBtn.textContent = currentIndex === total - 1 ? "결과 확인하기" : "계속하기";
-    }
-
-    function selectOption(optIdx) {
-      userAnswers[currentIndex] = optIdx;
-      renderQuestion();
+      nextBtn.textContent = currentIndex === total - 1 ? t.finishBtn : t.nextBtn;
     }
 
     function prevQuestion() {
@@ -1877,9 +2329,7 @@
         const chosen = item.options[userAnswers[idx]];
         if (!chosen) return;
         waveCounts[chosen.wave] += 1;
-        if (subCounts[chosen.sub] !== undefined) {
-          subCounts[chosen.sub] += 1;
-        }
+        if (subCounts[chosen.sub] !== undefined) subCounts[chosen.sub] += 1;
       });
 
       const total = shuffledQuestions.length;
@@ -1887,40 +2337,17 @@
       const windPct = Math.round((waveCounts.WIND / total) * 100);
       const mistPct = Math.max(0, 100 - sunPct - windPct);
 
-      // 1순위 기류 결정
       let topWave = "SUN";
       if (waveCounts.WIND > waveCounts[topWave]) topWave = "WIND";
       if (waveCounts.MIST > waveCounts[topWave]) topWave = "MIST";
 
-      // 해당 기류 내 최다 세부 유형 결정
       const candidates = Object.values(TYPES).filter(t => t.wave === topWave);
       let bestType = candidates[0];
       candidates.forEach(c => {
-        if (subCounts[c.code] > subCounts[bestType.code]) {
-          bestType = c;
-        }
+        if (subCounts[c.code] > subCounts[bestType.code]) bestType = c;
       });
 
       latestResultCode = bestType.code;
-
-      const heroBox = document.getElementById("result-hero-box");
-      heroBox.style.background = bestType.bg;
-
-      document.getElementById("result-icon").innerHTML = getTypeSVG(bestType.code, 60);
-      const wavePill = document.getElementById("result-wave-pill");
-      wavePill.textContent = `● ${bestType.waveLabel}`;
-      wavePill.style.color = bestType.color;
-
-      const codeTitle = document.getElementById("result-code");
-      codeTitle.textContent = bestType.code;
-      codeTitle.style.color = bestType.color;
-
-      document.getElementById("result-sub").textContent = bestType.sub;
-      const rarityPill = document.getElementById("result-rarity");
-      rarityPill.textContent = bestType.rarity;
-      rarityPill.style.color = bestType.color;
-
-      document.getElementById("result-catchphrase").textContent = bestType.catchphrase;
 
       document.getElementById("ratio-sun-text").textContent = `${sunPct}%`;
       document.getElementById("ratio-sun-bar").style.width = `${sunPct}%`;
@@ -1929,28 +2356,55 @@
       document.getElementById("ratio-mist-text").textContent = `${mistPct}%`;
       document.getElementById("ratio-mist-bar").style.width = `${mistPct}%`;
 
-      document.getElementById("result-details").innerHTML = `
-        <div class="detail-card">
-          <h3>💘 연애 · 호감 시그널</h3>
-          <p>${bestType.loveStyle}</p>
-        </div>
-        <div class="detail-card">
-          <h3>💬 평소 대화 · 갈등 습관</h3>
-          <p>${bestType.talkHabit}</p>
-        </div>
-        <div class="detail-card">
-          <h3>🌿 관계가 더 편안해지는 팁</h3>
-          <p>${bestType.tip}</p>
-        </div>
-      `;
+      renderResultDetails(bestType.code);
 
       document.getElementById("quiz-view").style.display = "none";
       document.getElementById("result-view").style.display = "block";
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    // 12유형 도감 렌더링
+    function renderResultDetails(code) {
+      const bestType = TYPES[code];
+      const t = I18N[currentLang];
+      if (!bestType) return;
+
+      const heroBox = document.getElementById("result-hero-box");
+      heroBox.style.background = bestType.bg;
+
+      document.getElementById("result-icon").innerHTML = getTypeSVG(bestType.code, 60);
+      const wavePill = document.getElementById("result-wave-pill");
+      wavePill.textContent = `● ${bestType.waveLabel[currentLang]}`;
+      wavePill.style.color = bestType.color;
+
+      const codeTitle = document.getElementById("result-code");
+      codeTitle.textContent = currentLang === "ko" ? bestType.code : `${bestType.code} (${bestType.enCode})`;
+      codeTitle.style.color = bestType.color;
+
+      document.getElementById("result-sub").textContent = bestType.sub[currentLang];
+      const rarityPill = document.getElementById("result-rarity");
+      rarityPill.textContent = bestType.rarity[currentLang];
+      rarityPill.style.color = bestType.color;
+
+      document.getElementById("result-catchphrase").textContent = bestType.catchphrase[currentLang];
+
+      document.getElementById("result-details").innerHTML = `
+        <div class="detail-card">
+          <h3>${t.detailHeaders[0]}</h3>
+          <p>${bestType.loveStyle[currentLang]}</p>
+        </div>
+        <div class="detail-card">
+          <h3>${t.detailHeaders[1]}</h3>
+          <p>${bestType.talkHabit[currentLang]}</p>
+        </div>
+        <div class="detail-card">
+          <h3>${t.detailHeaders[2]}</h3>
+          <p>${bestType.tip[currentLang]}</p>
+        </div>
+      `;
+    }
+
     function renderDex(filter = "ALL") {
+      currentDexFilter = filter;
       const grid = document.getElementById("dex-grid");
       grid.innerHTML = "";
 
@@ -1959,15 +2413,16 @@
         .forEach(item => {
           const card = document.createElement("div");
           card.className = "dex-card";
+          const displayName = currentLang === "ko" ? item.code : `${item.code} · ${item.enCode}`;
           card.innerHTML = `
             <div class="dex-icon-wrap" style="background: ${item.bg};">
               ${getTypeSVG(item.code, 52)}
             </div>
-            <span class="dex-badge" style="background: ${item.bg}; color: ${item.color};">${item.waveLabel}</span>
-            <div class="dex-name" style="color: ${item.color};">${item.code}</div>
-            <div class="dex-sub">${item.sub}</div>
-            <div class="dex-rarity">${item.rarity.split(" · ")[0]}</div>
-            <p class="dex-desc">${item.loveStyle}</p>
+            <span class="dex-badge" style="background: ${item.bg}; color: ${item.color};">${item.waveLabel[currentLang]}</span>
+            <div class="dex-name" style="color: ${item.color};">${displayName}</div>
+            <div class="dex-sub">${item.sub[currentLang]}</div>
+            <div class="dex-rarity">${item.rarity[currentLang].split(" · ")[0]}</div>
+            <p class="dex-desc">${item.loveStyle[currentLang]}</p>
           `;
           grid.appendChild(card);
         });
@@ -1975,11 +2430,10 @@
 
     function filterDex(wave, btn) {
       document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
+      if (btn) btn.classList.add("active");
       renderDex(wave);
     }
 
-    // CSV 파싱 유틸 (구글 시트 연동용)
     function parseCSV(text) {
       const rows = [];
       let row = [];
@@ -2015,6 +2469,7 @@
     }
 
     async function loadReviews() {
+      const t = I18N[currentLang];
       const localSaved = JSON.parse(localStorage.getItem("weather_love_reviews") || "[]");
       let sheetReviews = [];
 
@@ -2024,7 +2479,6 @@
           if (res.ok) {
             const csvText = await res.text();
             const rows = parseCSV(csvText);
-            // 헤더 행 찾기 ('날씨유형' 포함 행)
             const headerIdx = rows.findIndex(r => r.some(cell => cell.includes("날씨유형")));
             if (headerIdx !== -1) {
               const headers = rows[headerIdx];
@@ -2037,7 +2491,7 @@
                 const code = (r[typeCol] || "").trim();
                 const show = (r[showCol] || "").trim().toUpperCase();
                 const text = (r[textCol] || "").trim();
-                const stars = parseInt(r[starCol], 10) || 5;
+                const stars = parseInt((r[starCol] || "5").replace(/[^0-9]/g, ""), 10) || 5;
                 if (TYPES[code] && text && (show === "" || show === "Y")) {
                   sheetReviews.push({ code, stars: Math.min(5, Math.max(1, stars)), text });
                 }
@@ -2045,7 +2499,7 @@
             }
           }
         } catch (e) {
-          // 시트가 아직 웹에 게시되지 않았거나 네트워크 오류 시 기본 후기로 자연스럽게 폴백
+          // 폴백 처리
         }
       }
 
@@ -2054,9 +2508,8 @@
         ...(sheetReviews.length > 0 ? sheetReviews.reverse() : DEFAULT_REVIEWS)
       ].slice(0, 6);
 
-      if (sheetReviews.length > 0) {
-        document.getElementById("review-source-badge").textContent = "실제 참여자 구글 시트 연동 후기";
-      }
+      document.getElementById("review-source-badge").textContent =
+        sheetReviews.length > 0 ? t.revBadgeSheet : t.revBadgeDefault;
 
       renderReviews(merged);
     }
@@ -2068,6 +2521,10 @@
       list.forEach(item => {
         const info = TYPES[item.code] || TYPES["썬샤"];
         const starsStr = "★".repeat(item.stars) + "☆".repeat(5 - item.stars);
+        const titleLabel =
+          currentLang === "ko"
+            ? `${info.code} · ${info.sub.ko.split(" · ")[0]}`
+            : `${info.code} (${info.enCode})`;
         const card = document.createElement("div");
         card.className = "review-card";
         card.innerHTML = `
@@ -2076,7 +2533,7 @@
               ${getTypeSVG(info.code, 30)}
             </div>
             <div class="review-meta">
-              <span class="review-type-name" style="color: ${info.color};">${info.code} · ${info.sub.split(" · ")[0]}</span>
+              <span class="review-type-name" style="color: ${info.color};">${titleLabel}</span>
               <span class="review-stars">${starsStr}</span>
             </div>
           </div>
@@ -2086,35 +2543,51 @@
       });
     }
 
-    function submitLocalReview() {
+    function submitReview() {
+      const t = I18N[currentLang];
       const textInput = document.getElementById("review-text-input");
       const starsInput = document.getElementById("review-stars-input");
       const text = textInput.value.trim();
 
       if (!text) {
-        alert("한줄 소감을 입력해 주세요.");
+        alert(t.alertEmpty);
         return;
       }
 
       const code = latestResultCode || "썬샤";
       const stars = parseInt(starsInput.value, 10) || 5;
+
+      // 1) 로컬 즉시 반영 (방문자 화면에서 바로 확인 가능)
       const localSaved = JSON.parse(localStorage.getItem("weather_love_reviews") || "[]");
       localSaved.unshift({ code, stars, text });
       localStorage.setItem("weather_love_reviews", JSON.stringify(localSaved.slice(0, 10)));
 
+      // 2) entry ID가 설정된 경우 Google Forms 백그라운드 자동 전송
+      if (FORM_ENTRY_IDS.type && FORM_ENTRY_IDS.stars && FORM_ENTRY_IDS.text) {
+        const formData = new URLSearchParams();
+        formData.append(FORM_ENTRY_IDS.type, code);
+        formData.append(FORM_ENTRY_IDS.stars, String(stars));
+        formData.append(FORM_ENTRY_IDS.text, text);
+        fetch(GOOGLE_FORM_ACTION_URL, {
+          method: "POST",
+          mode: "no-cors",
+          body: formData
+        }).catch(() => {});
+      }
+
       textInput.value = "";
+      document.querySelectorAll(".tag-chip").forEach(btn => btn.classList.remove("used"));
       loadReviews();
-      alert("내 결과 아이콘과 유형 이름으로 후기가 등록되었습니다! 첫 화면에서도 바로 확인할 수 있습니다.");
+      alert(t.alertSubmitted);
     }
 
     function copyShareLink() {
+      const t = I18N[currentLang];
       const url = window.location.href;
       if (navigator.clipboard) {
-        navigator.clipboard.writeText(url).then(() => {
-          alert("테스트 링크가 복사되었습니다! 친구에게 공유해 보세요.");
-        });
+        navigator.clipboard.writeText(url).then(() => alert(t.alertCopied));
       } else {
-        alert("주소창의 링크를 복사해 공유해 주세요.");
+        alert(url);
       }
     }
 
@@ -2126,27 +2599,13 @@
         .replace(/"/g, """);
     }
 
-    // 모달 안내
-    const MODAL_CONTENT = {
-      about: {
-        title: "서비스 소개",
-        body: "날씨 3파 × 12유형 연애·인간관계 테스트는 일상 속 소통 방식과 갈등 해결 스타일을 썬파(직진)·윈파(유연)·미파(신중) 3가지 기류와 12가지 세부 유형으로 분석해 주는 웹 테스트입니다.<br><br>운영 및 문의: <strong>beaverjh@gamil.com</strong>"
-      },
-      disclaimer: {
-        title: "면책 조항",
-        body: "본 테스트 결과와 유형 해설은 자기 이해와 즐거운 대화를 돕기 위한 참고용 콘텐츠이며, 의학적·심리학적 전문 진단을 대체하지 않습니다."
-      },
-      privacy: {
-        title: "개인정보처리방침",
-        body: "본 사이트는 회원가입을 요구하지 않으며 이름·연락처·이메일 등 민감한 개인정보를 수집하지 않습니다. 테스트 진행 데이터는 브라우저 내부에만 임시 처리되며, 구글 폼으로 자발적 제출된 후기만 검토 후 화면에 표시될 수 있습니다."
-      }
-    };
-
     function openModal(key) {
-      const item = MODAL_CONTENT[key];
+      const docs = I18N[currentLang].docs;
+      const map = { about: docs[0], disclaimer: docs[1], privacy: docs[2] };
+      const item = map[key];
       if (!item) return;
-      document.getElementById("modal-title").textContent = item.title;
-      document.getElementById("modal-body").innerHTML = item.body;
+      document.getElementById("modal-title").textContent = item[0];
+      document.getElementById("modal-body").innerHTML = item[1];
       document.getElementById("info-modal").classList.add("open");
     }
 
@@ -2158,12 +2617,11 @@
       if (e.target.id === "info-modal") closeModal();
     }
 
-    // 초기 렌더링
+    // 초기 실행
     document.getElementById("hero-icon-sun").innerHTML = getTypeSVG("썬샤", 48);
     document.getElementById("hero-icon-wind").innerHTML = getTypeSVG("윈레", 48);
     document.getElementById("hero-icon-mist").innerHTML = getTypeSVG("미듀", 48);
-    renderDex("ALL");
-    loadReviews();
+    setLanguage("ko");
   </script>
 </body>
 </html>
