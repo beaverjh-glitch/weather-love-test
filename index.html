@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>기류랩 — 날씨 3파 × 12유형 연애·인간관계 테스트</title>
-  <meta name="description" content="기류랩(썬파·윈파·미파 × 12유형)으로 알아보는 나의 연애·인간관계 스타일 테스트. 성향 분포 희귀도, 6단 심층 해설, 날씨 상황 3×3 밈 조합표를 확인하세요." />
+  <title>감정·기상 연구소 — 날씨 3파 × 12유형 관계 테스트</title>
+  <meta name="description" content="감정·기상 연구소(썬파·윈파·미파 × 12유형)에서 알아보는 나의 연애·인간관계 스타일 테스트. 성향 분포 희귀도, 6단 심층 해설, 3×3 관계 조합표와 BEST 12 궁합 카드를 확인하세요." />
   <style>
     :root {
       --bg-page: #FAF8F5;
@@ -27,14 +27,14 @@
       /* 윈파 (WIND) */
       --wind-primary: #15AABF;
       --wind-secondary: #20C997;
-      --wind-bg: #E6FCF5;
-      --wind-badge: #087F5B;
+      --wind-bg: #E3FAFC;
+      --wind-badge: #0B7285;
 
       /* 미파 (MIST) */
-      --mist-primary: #6366F1;
+      --mist-primary: #5C7CFA;
       --mist-secondary: #8B5CF6;
-      --mist-bg: #EEF2FF;
-      --mist-badge: #4338CA;
+      --mist-bg: #EDF2FF;
+      --mist-badge: #364FC7;
     }
 
     * {
@@ -65,7 +65,7 @@
     }
 
     .nav-container {
-      max-width: 840px;
+      max-width: 860px;
       margin: 0 auto;
       padding: 0 16px;
       display: flex;
@@ -75,7 +75,7 @@
     }
 
     .brand-title {
-      font-size: 1.12rem;
+      font-size: 1.1rem;
       font-weight: 900;
       color: var(--text-main);
       letter-spacing: -0.02em;
@@ -120,7 +120,7 @@
     main {
       flex: 1;
       width: 100%;
-      max-width: 840px;
+      max-width: 860px;
       margin: 0 auto;
       padding: 24px 16px 28px;
     }
@@ -150,7 +150,7 @@
       text-align: center;
     }
 
-    /* 배지 */
+    /* 배지 & 컬러 도트 */
     .hero-badges {
       display: flex;
       gap: 8px;
@@ -160,7 +160,9 @@
     }
 
     .pill-badge {
-      display: inline-block;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
       padding: 5px 12px;
       border-radius: 999px;
       font-size: 0.82rem;
@@ -170,6 +172,10 @@
     .badge-sun { background: var(--sun-bg); color: var(--sun-badge); }
     .badge-wind { background: var(--wind-bg); color: var(--wind-badge); }
     .badge-mist { background: var(--mist-bg); color: var(--mist-badge); }
+
+    .dot-sun { width: 7px; height: 7px; border-radius: 50%; background: var(--sun-primary); display: inline-block; flex-shrink: 0; }
+    .dot-wind { width: 7px; height: 7px; border-radius: 50%; background: var(--wind-primary); display: inline-block; flex-shrink: 0; }
+    .dot-mist { width: 7px; height: 7px; border-radius: 50%; background: var(--mist-primary); display: inline-block; flex-shrink: 0; }
 
     .hero-title {
       font-size: 1.78rem;
@@ -197,7 +203,7 @@
       margin-bottom: 24px;
     }
 
-    /* 최상단 클릭 유도 빛나는 시작 버튼 */
+    /* 클릭 유도 빛나는 시작 버튼 */
     @keyframes ctaGlowPulse {
       0%, 100% {
         box-shadow: 0 0 0 0 rgba(255, 107, 53, 0.45), 0 8px 22px rgba(255, 107, 53, 0.35);
@@ -309,15 +315,18 @@
     }
 
     .showcase-icon {
-      width: 54px;
-      height: 54px;
-      border-radius: 14px;
-      background: #FFFFFF;
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
       display: flex;
       align-items: center;
       justify-content: center;
       margin-bottom: 8px;
-      border: 1px solid rgba(0, 0, 0, 0.05);
+    }
+
+    .showcase-icon svg {
+      width: 64px;
+      height: 64px;
     }
 
     .showcase-name {
@@ -523,15 +532,18 @@
     }
 
     .review-avatar {
-      width: 44px;
-      height: 44px;
-      border-radius: 12px;
-      background: #FFFFFF;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      border: 1px solid rgba(0, 0, 0, 0.06);
+    }
+
+    .review-avatar svg {
+      width: 48px;
+      height: 48px;
     }
 
     .review-meta-title {
@@ -696,13 +708,16 @@
     .svg-icon-box {
       width: 84px;
       height: 84px;
-      border-radius: 22px;
-      background-color: #FFFFFF;
+      border-radius: 50%;
       display: flex;
       align-items: center;
       justify-content: center;
       margin-bottom: 14px;
-      border: 1px solid rgba(0, 0, 0, 0.06);
+    }
+
+    .svg-icon-box svg {
+      width: 80px;
+      height: 80px;
     }
 
     .result-code {
@@ -872,7 +887,7 @@
       max-width: 180px;
     }
 
-    /* 업그레이드 3x3 날씨 기류 밈 조합표 */
+    /* 이모지 없는 세련된 3x3 조합표 */
     .meme-legend {
       display: flex;
       gap: 8px;
@@ -916,11 +931,18 @@
     }
 
     .meme-weather-line {
-      display: block;
-      font-size: 0.78rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      font-size: 0.76rem;
       font-weight: 800;
       color: var(--text-sub);
-      margin-bottom: 5px;
+      margin-bottom: 6px;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: #FFFFFF;
+      border: 1px solid var(--border-light);
     }
 
     .meme-cell-top {
@@ -940,16 +962,128 @@
 
     .meme-tag {
       display: inline-block;
-      margin-top: 6px;
-      padding: 3px 8px;
+      margin-top: 7px;
+      padding: 3px 9px;
       border-radius: 999px;
-      font-size: 0.74rem;
+      font-size: 0.73rem;
       font-weight: 800;
     }
 
     .highlight-row td {
       background-color: #FFFBEB;
       border: 2px solid var(--accent-gold);
+    }
+
+    /* 12궁합 인포그래픽 카드 (이모지 제거 + 듀오 SVG 씬) */
+    .couple-section-divider {
+      margin-top: 28px;
+      padding-top: 24px;
+      border-top: 2px dashed var(--border-mid);
+    }
+
+    .couple-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    .couple-card {
+      background: #FFFFFF;
+      border-radius: 18px;
+      border: 1.5px solid var(--border-mid);
+      overflow: hidden;
+      box-shadow: 0 6px 16px rgba(30, 41, 59, 0.04);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .couple-card-top {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 14px;
+      background: var(--bg-soft);
+      border-bottom: 1px solid var(--border-light);
+      flex-wrap: wrap;
+    }
+
+    .rank-badge {
+      background: var(--text-main);
+      color: #FFFFFF;
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .rank-badge.top3 {
+      background: var(--accent-cta);
+    }
+
+    .pair-title {
+      font-size: 0.95rem;
+      font-weight: 900;
+      color: var(--text-main);
+    }
+
+    .pair-connector {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--accent-cta);
+      margin: 0 2px;
+    }
+
+    .couple-chip {
+      margin-left: auto;
+      font-size: 0.73rem;
+      font-weight: 800;
+      color: var(--text-sub);
+      background: #FFFFFF;
+      border: 1px solid var(--border-mid);
+      padding: 2px 8px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .couple-card-body {
+      display: flex;
+      align-items: center;
+      padding: 14px;
+      gap: 12px;
+      flex: 1;
+    }
+
+    .duo-scene {
+      flex-shrink: 0;
+      width: 132px;
+      height: 76px;
+      background: var(--bg-page);
+      border-radius: 14px;
+      border: 1px solid var(--border-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .duo-scene svg.char-svg {
+      width: 52px;
+      height: 52px;
+    }
+
+    .couple-desc {
+      font-size: 0.85rem;
+      line-height: 1.5;
+      color: var(--text-sub);
+    }
+
+    .couple-desc strong {
+      display: block;
+      font-size: 0.93rem;
+      color: var(--text-main);
+      margin-bottom: 3px;
     }
 
     /* 12유형 도감 그리드 */
@@ -1003,9 +1137,8 @@
     }
 
     .dex-card .svg-icon-box {
-      width: 64px;
-      height: 64px;
-      border-radius: 16px;
+      width: 76px;
+      height: 76px;
       margin-bottom: 10px;
     }
 
@@ -1041,7 +1174,7 @@
 
     /* 정적 안내 섹션 & 최하단 테스트 시작 스트립 & 푸터 */
     .legal-static-wrap {
-      max-width: 840px;
+      max-width: 860px;
       margin: 0 auto 24px;
       padding: 0 16px;
     }
@@ -1068,7 +1201,7 @@
     }
 
     .very-bottom-start {
-      max-width: 840px;
+      max-width: 860px;
       margin: 0 auto 24px;
       padding: 0 16px;
       text-align: center;
@@ -1082,7 +1215,7 @@
     }
 
     .footer-inner {
-      max-width: 840px;
+      max-width: 860px;
       margin: 0 auto;
       text-align: center;
     }
@@ -1198,6 +1331,10 @@
         grid-template-columns: 1fr;
       }
 
+      .couple-grid {
+        grid-template-columns: 1fr;
+      }
+
       .dex-grid {
         grid-template-columns: repeat(2, 1fr);
         gap: 10px;
@@ -1220,7 +1357,7 @@
     <div class="nav-container">
       <button type="button" class="brand-title" id="brand-home">
         <span class="brand-dot"></span>
-        <span>기류랩</span>
+        <span>감정·기상 연구소</span>
       </button>
       <nav class="nav-tabs" aria-label="주요 메뉴">
         <button type="button" class="nav-tab active" data-tab="test">테스트</button>
@@ -1238,18 +1375,18 @@
         <!-- ① 상단 히어로 & 대표 아이콘 쇼케이스 -->
         <div class="card center-col">
           <div class="hero-badges">
-            <span class="pill-badge badge-sun">썬파 · 직진·열정</span>
-            <span class="pill-badge badge-wind">윈파 · 유연·자유</span>
-            <span class="pill-badge badge-mist">미파 · 신중·깊이</span>
+            <span class="pill-badge badge-sun"><span class="dot-sun"></span>썬파 · 직진·열정</span>
+            <span class="pill-badge badge-wind"><span class="dot-wind"></span>윈파 · 유연·자유</span>
+            <span class="pill-badge badge-mist"><span class="dot-mist"></span>미파 · 신중·깊이</span>
           </div>
           <h1 class="hero-title">내가 몰랐던 나의 연애 기상도를 만나보세요</h1>
-          <div class="hero-sub-bar">기류랩 · 날씨 3파 × 12유형 관계 분석</div>
+          <div class="hero-sub-bar">감정·기상 연구소 · 날씨 3파 × 12유형 관계 분석</div>
           <p class="hero-desc">
             20가지 일상 상황 질문으로 나의 썬파·윈파·미파 비율과 12가지 세부 유형,
-            성향 분포 기준 희귀도, 그리고 날씨 상황별 3×3 관계 밈 궁합까지 한 번에 확인해 보세요.
+            성향 분포 기준 희귀도, 6단 심층 해설과 3×3 관계 조합표·BEST 12 궁합 카드까지 한 번에 확인해 보세요.
           </p>
           <button type="button" id="btn-start-top" class="btn-hero-glow">
-            <span>⚡ 지금 바로 날씨 유형 테스트 시작</span>
+            <span>지금 바로 날씨 유형 테스트 시작</span>
             <span>→</span>
           </button>
 
@@ -1273,14 +1410,14 @@
             </div>
             <div class="value-card">
               <div class="value-icon">
-                <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M12 20S4 14.5 4 8.8C4 6.2 6 4.2 8.5 4.2C10.1 4.2 11.4 5 12 6.2C12.6 5 13.9 4.2 15.5 4.2C18 4.2 20 6.2 20 8.8C20 14.5 12 20 12 20Z" stroke="#087F5B" stroke-width="2" stroke-linejoin="round"/></svg>
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M12 20S4 14.5 4 8.8C4 6.2 6 4.2 8.5 4.2C10.1 4.2 11.4 5 12 6.2C12.6 5 13.9 4.2 15.5 4.2C18 4.2 20 6.2 20 8.8C20 14.5 12 20 12 20Z" stroke="#0B7285" stroke-width="2" stroke-linejoin="round"/></svg>
               </div>
               <h3>더 좋은 연애·썸</h3>
               <p>상대와의 온도 차이로 생기는 오해를 줄이고, 내 유형에 맞는 호감 표현과 갈등 대처법을 확인합니다.</p>
             </div>
             <div class="value-card">
               <div class="value-icon">
-                <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><circle cx="9" cy="9" r="3" stroke="#4338CA" stroke-width="2"/><circle cx="16" cy="11" r="2.5" stroke="#4338CA" stroke-width="2"/><path d="M3.5 19C3.5 16.3 5.8 14.5 9 14.5C12.2 14.5 14.5 16.3 14.5 19" stroke="#4338CA" stroke-width="2" stroke-linecap="round"/></svg>
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><circle cx="9" cy="9" r="3" stroke="#364FC7" stroke-width="2"/><circle cx="16" cy="11" r="2.5" stroke="#364FC7" stroke-width="2"/><path d="M3.5 19C3.5 16.3 5.8 14.5 9 14.5C12.2 14.5 14.5 16.3 14.5 19" stroke="#364FC7" stroke-width="2" stroke-linecap="round"/></svg>
               </div>
               <h3>모임 포지션 파악</h3>
               <p>새로운 모임이나 친구 사이에서 내가 자연스럽게 맡는 역할과 관계 피로도가 쌓이는 지점을 짚어줍니다.</p>
@@ -1289,8 +1426,8 @@
               <div class="value-icon">
                 <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8" stroke="#1E293B" stroke-width="2"/><path d="M15 9L13.2 13.2L9 15L10.8 10.8L15 9Z" fill="#FFB800" stroke="#1E293B" stroke-width="1.5" stroke-linejoin="round"/></svg>
               </div>
-              <h3>날씨 3×3 궁합표</h3>
-              <p>썬파·윈파·미파가 서로 만났을 때 벌어지는 기상 현상과 현실 티키타카를 한눈에 비교합니다.</p>
+              <h3>날씨 3×3 & BEST 12</h3>
+              <p>썬파·윈파·미파 조합표와 오래갈 것 같은 BEST 12 커플 카드로 현실 케미를 한눈에 비교합니다.</p>
             </div>
           </div>
         </div>
@@ -1298,7 +1435,7 @@
         <!-- ③ 우리 테스트만의 차별점 (VS 비교) -->
         <div class="card">
           <div class="sec-head">
-            <h2>기류랩 테스트만의 차별점</h2>
+            <h2>감정·기상 연구소 테스트만의 차별점</h2>
             <p>가벼운 재미를 넘어 실전 관계 해석까지 담았습니다</p>
           </div>
           <div class="vs-wrap">
@@ -1312,11 +1449,11 @@
             </div>
             <div class="vs-badge-circle">VS</div>
             <div class="vs-box right">
-              <h3>기류랩 날씨 테스트</h3>
+              <h3>감정·기상 연구소 테스트</h3>
               <ul class="vs-list">
                 <li><span>✔</span><span>상위 3파 비율(%) + 세부 12유형 정밀 매칭</span></li>
                 <li><span>✔</span><span>20문항 및 선택지 무작위 셔플로 편향 최소화</span></li>
-                <li><span>✔</span><span>성향 분포 희귀도·6단 심층 해설·날씨 3×3 궁합표</span></li>
+                <li><span>✔</span><span>6단 심층 해설·3×3 조합표·BEST 12 궁합 카드</span></li>
               </ul>
             </div>
           </div>
@@ -1400,12 +1537,12 @@
         <!-- 결과 화면 내 '내 결과 아이콘으로 후기 남기기' -->
         <div class="card detail-block" id="result-review-writer">
           <h3>내 결과 아이콘으로 한줄 후기 남기기</h3>
-          <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 12px;">
+          <p style="font-size:0.88rem; color:var(--text-muted); margin-bottom:12px;">
             별도 이메일이나 로그인 없이 방금 나온 <strong>내 결과 아이콘·유형 배지</strong>로 첫 화면 후기 목록에 소감을 등록할 수 있습니다.
           </p>
           <div class="review-form-box">
             <div class="review-form-row">
-              <label for="review-stars-select" style="font-size: 0.88rem; font-weight: 700;">만족도:</label>
+              <label for="review-stars-select" style="font-size:0.88rem; font-weight:700;">만족도:</label>
               <select id="review-stars-select" class="review-select">
                 <option value="5">★★★★★ (5.0)</option>
                 <option value="4">★★★★☆ (4.0)</option>
@@ -1428,7 +1565,7 @@
       <div class="card center-col">
         <h2 style="font-size: 1.35rem; font-weight: 900; margin-bottom: 6px;">날씨 12유형 도감</h2>
         <p style="font-size: 0.92rem; color: var(--text-sub); margin-bottom: 16px;">
-          카드를 누르면 각 유형의 성향 분포 희귀도, 6단 심층 해설과 날씨 3×3 궁합표를 바로 확인할 수 있습니다.
+          카드를 누르면 각 유형의 성향 분포 희귀도, 6단 심층 해설과 3×3 궁합표를 바로 확인할 수 있습니다.
         </p>
         <div class="filter-bar">
           <button type="button" class="filter-btn active" data-filter="all">전체 12유형</button>
@@ -1442,45 +1579,54 @@
       <div id="dex-detail-area" style="display: none;"></div>
     </section>
 
-    <!-- 3. 밈 조합표 탭 -->
+    <!-- 3. 밈 조합표 & BEST 12 궁합 카드 탭 -->
     <section id="view-meme" class="view-section">
       <div class="card">
-        <h2 style="font-size: 1.35rem; font-weight: 900; margin-bottom: 6px; text-align: center;">날씨 기류 3×3 밈 조합표</h2>
+        <h2 style="font-size: 1.35rem; font-weight: 900; margin-bottom: 6px; text-align: center;">날씨 기류 3×3 관계 조합표</h2>
         <p style="font-size: 0.92rem; color: var(--text-sub); margin-bottom: 12px; text-align: center;">
-          세로줄(나)과 가로줄(상대)이 만났을 때 펼쳐지는 날씨 현상과 연애·관계 현실 케미입니다.
+          세로줄(나)과 가로줄(상대)이 만났을 때 펼쳐지는 기상 현상과 연애·관계 현실 케미입니다.
         </p>
         <div class="meme-legend">
-          <span class="pill-badge" style="background:#FFF4E6; color:#D9480F;">🔥 찰떡·초고속 케미</span>
-          <span class="pill-badge" style="background:#E6FCF5; color:#087F5B;">🌿 힐링·평화 케미</span>
-          <span class="pill-badge" style="background:#EEF2FF; color:#4338CA;">⚡ 반전·속도 조율</span>
+          <span class="pill-badge" style="background:#FFF4E6; color:#D9480F;"><span class="dot-sun"></span>초고속·반전 케미</span>
+          <span class="pill-badge" style="background:#E3FAFC; color:#0B7285;"><span class="dot-wind"></span>힐링·평화 케미</span>
+          <span class="pill-badge" style="background:#EDF2FF; color:#364FC7;"><span class="dot-mist"></span>속도·온도 조율</span>
         </div>
         <div id="standalone-meme-table"></div>
 
         <div style="margin-top: 22px;">
           <div class="sub-box">
-            <strong>☀️ × ☀️ 썬파 × 썬파 (한낮의 폭염·쌍무지개)</strong>
+            <strong>썬파 × 썬파 — 한낮 폭염·쌍무지개</strong>
             <span>상대도 노빠꾸, 나도 올인. 썸 시작부터 사귀기까지 속도가 가장 빠르지만, 한 번 부딪히면 열기도 두 배로 커집니다.</span>
           </div>
           <div class="sub-box">
-            <strong>☀️ × 🍃 / 🍃 × ☀️ 썬파 × 윈파 (소나기 뒤 맑은 바람)</strong>
+            <strong>썬파 × 윈파 — 소나기 뒤 맑은 바람</strong>
             <span>썬파는 진지하게 직진하는데 윈파는 가볍게 농담으로 받아쳐 썬파 혼자 진지해지거나, 윈파 입장에선 썬파가 다짜고짜 다가와 뒷걸음질 치기 쉽습니다.</span>
           </div>
           <div class="sub-box">
-            <strong>☀️ × 🌫️ / 🌫️ × ☀️ 썬파 × 미파 (안개 속 번쩍이는 번개)</strong>
+            <strong>썬파 × 미파 — 안개 속 번쩍 번개</strong>
             <span>썬파의 직진 폭격에 미파의 철벽이 무너지며 의외의 운명적 끌림이 발생합니다. 다만 썬파는 미파의 묵묵부답에 급발진하지 않도록 속도 조절이 필요합니다.</span>
           </div>
           <div class="sub-box">
-            <strong>🍃 × 🍃 윈파 × 윈파 (잔잔한 미풍)</strong>
+            <strong>윈파 × 윈파 — 잔잔한 미풍</strong>
             <span>서로 구속하지 않고 쿨해서 트러블은 없지만, 둘 다 먼저 연락을 안 해서 자연스럽게 평화로운 남남이 될 확률이 높습니다.</span>
           </div>
           <div class="sub-box">
-            <strong>🍃 × 🌫️ / 🌫️ × 🍃 윈파 × 미파 (구름 사이 스며드는 햇살·이슬)</strong>
+            <strong>윈파 × 미파 — 구름 사이 햇살·이슬</strong>
             <span>윈파의 유쾌한 텐션업에 미파는 속으로 고마워하고, 미파의 은근한 챙김에 윈파가 슬그머니 마음을 여는 가장 편안한 이상적 궁합입니다.</span>
           </div>
           <div class="sub-box">
-            <strong>🌫️ × 🌫️ 미파 × 미파 (짙은 새벽 안개)</strong>
+            <strong>미파 × 미파 — 겹겹이 쌓인 새벽안개</strong>
             <span>서로 배려하고 조심하느라 상대도 눈치싸움, 나도 눈치싸움. 한 번 이어지면 가장 오래가지만 시작하기까지 시간이 오래 걸립니다.</span>
           </div>
+        </div>
+
+        <!-- 12궁합 인포그래픽에서 통합한 BEST 12 커플 카드 섹션 -->
+        <div class="couple-section-divider">
+          <div class="sec-head" style="margin-bottom: 10px;">
+            <h2>오래갈 것 같은 날씨 커플 BEST 12</h2>
+            <p>두 날씨가 만났을 때 균형과 호흡이 잘 맞는 세부 조합 12선입니다</p>
+          </div>
+          <div class="couple-grid" id="couple-best-grid"></div>
         </div>
       </div>
     </section>
@@ -1491,11 +1637,11 @@
     <div class="legal-static-card">
       <h3>서비스 소개</h3>
       <p>
-        <strong>기류랩</strong>은 일상 속 연애와 대인관계 상황을 날씨의 흐름(썬파·윈파·미파)과 12가지 세부 유형으로 풀어내며, 자신의 소통 방식과 관계 패턴을 돌아볼 수 있도록 제작된 자기이해 콘텐츠입니다. 콘텐츠 관련 문의 및 의견은 <strong>beaverjh@gamil.com</strong>으로 보내실 수 있습니다.
+        <strong>감정·기상 연구소</strong>는 일상 속 연애와 대인관계 상황을 날씨의 흐름(썬파·윈파·미파)과 12가지 세부 유형으로 풀어내며, 자신의 소통 방식과 관계 패턴을 돌아볼 수 있도록 제작된 자기이해 콘텐츠입니다. 콘텐츠 관련 문의 및 의견은 <strong>beaverjh@gamil.com</strong>으로 보내실 수 있습니다.
       </p>
       <h3>면책 조항</h3>
       <p>
-        본 테스트 및 12유형 도감, 성향 분포 기준 안내, 날씨 기류 3×3 밈 조합표에서 제공하는 모든 설명은 재미와 자기이해, 대인관계 소통을 돕기 위한 참고용 콘텐츠입니다. 본 서비스의 결과는 의학적·정신건강의학적·심리학적 전문 진단이나 상담, 치료를 대체하지 않습니다.
+        본 테스트 및 12유형 도감, 성향 분포 기준 안내, 3×3 관계 조합표와 BEST 12 궁합 카드에서 제공하는 모든 설명은 재미와 자기이해, 대인관계 소통을 돕기 위한 참고용 콘텐츠입니다. 본 서비스의 결과는 의학적·정신건강의학적·심리학적 전문 진단이나 상담, 치료를 대체하지 않습니다.
       </p>
       <h3>개인정보처리방침</h3>
       <p>
@@ -1507,7 +1653,7 @@
   <!-- 페이지 제일 아래 테스트 시작 버튼 -->
   <div class="very-bottom-start">
     <button type="button" id="btn-start-footer-above" class="btn-hero-glow">
-      <span>⚡ 기류랩 테스트 시작하기</span>
+      <span>감정·기상 연구소 테스트 시작하기</span>
       <span>→</span>
     </button>
   </div>
@@ -1520,7 +1666,7 @@
         <button type="button" class="footer-link-btn" data-legal="disclaimer">면책 조항</button>
         <button type="button" class="footer-link-btn" data-legal="privacy">개인정보처리방침</button>
       </div>
-      <p class="footer-copy">© 2026 기류랩. 문의: beaverjh@gamil.com</p>
+      <p class="footer-copy">© 2026 감정·기상 연구소. 문의: beaverjh@gamil.com</p>
     </div>
   </footer>
 
@@ -1553,72 +1699,106 @@
           eng: "WIND · 유연·자유",
           primary: "#15AABF",
           secondary: "#20C997",
-          bg: "#E6FCF5",
-          badge: "#087F5B"
+          bg: "#E3FAFC",
+          badge: "#0B7285"
         },
         mist: {
           key: "mist",
           name: "미파",
           eng: "MIST · 신중·깊이",
-          primary: "#6366F1",
+          primary: "#5C7CFA",
           secondary: "#8B5CF6",
-          bg: "#EEF2FF",
-          badge: "#4338CA"
+          bg: "#EDF2FF",
+          badge: "#364FC7"
         }
       };
 
       const TYPE_SVGS = {
-        sun_burn: `<svg width="48" height="48" viewBox="0 0 48 48" fill="none" aria-hidden="true">
-          <path d="M27 6L12 26H24L21 42L36 22H24L27 6Z" fill="#FFB800" stroke="#D9480F" stroke-width="2.5" stroke-linejoin="round"/>
+        sun_burn: `<svg width="80" height="80" viewBox="0 0 80 80" fill="none" aria-hidden="true">
+          <circle cx="40" cy="40" r="36" fill="#FFF3BF"/>
+          <path d="M44 16L26 43H39L35 64L54 37H41L44 16Z" fill="#FF922B" stroke="#E8590C" stroke-width="2.5" stroke-linejoin="round"/>
+          <circle cx="38" cy="39" r="2" fill="#4A2500"/>
+          <circle cx="45" cy="39" r="2" fill="#4A2500"/>
         </svg>`,
-        sun_shine: `<svg width="48" height="48" viewBox="0 0 48 48" fill="none" aria-hidden="true">
-          <circle cx="24" cy="24" r="10" fill="#FFB800" stroke="#D9480F" stroke-width="2.5"/>
-          <path d="M24 6V10M24 38V42M6 24H10M38 24H42M11.3 11.3L14.1 14.1M33.9 33.9L36.7 36.7M36.7 11.3L33.9 14.1M14.1 33.9L11.3 36.7" stroke="#FF8A00" stroke-width="3" stroke-linecap="round"/>
+        sun_shine: `<svg width="80" height="80" viewBox="0 0 80 80" fill="none" aria-hidden="true">
+          <circle cx="40" cy="40" r="36" fill="#FFF4E6"/>
+          <circle cx="40" cy="40" r="18" fill="#FFA94D"/>
+          <path d="M40 12V18M40 62V68M12 40H18M62 40H68M20 20L24.5 24.5M55.5 55.5L60 60M60 20L55.5 24.5M24.5 55.5L20 60" stroke="#FFC078" stroke-width="3.5" stroke-linecap="round"/>
+          <circle cx="34.5" cy="38.5" r="2.2" fill="#4A2500"/>
+          <circle cx="45.5" cy="38.5" r="2.2" fill="#4A2500"/>
+          <path d="M36 44C37.5 46.5 42.5 46.5 44 44" stroke="#4A2500" stroke-width="2.2" stroke-linecap="round"/>
         </svg>`,
-        sun_storm: `<svg width="48" height="48" viewBox="0 0 48 48" fill="none" aria-hidden="true">
-          <path d="M10 16C14 11 34 11 38 16" stroke="#D9480F" stroke-width="3" stroke-linecap="round"/>
-          <path d="M13 23C17 19 31 19 35 23" stroke="#FF8A00" stroke-width="3" stroke-linecap="round"/>
-          <path d="M17 30C20 27 28 27 31 30" stroke="#FFB800" stroke-width="3" stroke-linecap="round"/>
-          <circle cx="24" cy="37" r="3" fill="#D9480F"/>
+        sun_storm: `<svg width="80" height="80" viewBox="0 0 80 80" fill="none" aria-hidden="true">
+          <circle cx="40" cy="40" r="36" fill="#FFE8CC"/>
+          <path d="M22 28C22 22 58 22 58 28C58 34 26 34 26 40C26 46 54 46 54 51C54 56 32 56 32 60" stroke="#F76707" stroke-width="5" stroke-linecap="round"/>
+          <circle cx="36" cy="33" r="2.2" fill="#4A2500"/>
+          <circle cx="45" cy="33" r="2.2" fill="#4A2500"/>
         </svg>`,
-        sun_flare: `<svg width="48" height="48" viewBox="0 0 48 48" fill="none" aria-hidden="true">
-          <path d="M24 7C24 7 35 17 35 28C35 34.6 30.1 40 24 40C17.9 40 13 34.6 13 28C13 23 16 18.5 18 16.5C18 20 20.5 21.5 20.5 21.5C20.5 16 24 7 24 7Z" fill="#FF8A00" stroke="#D9480F" stroke-width="2.5" stroke-linejoin="round"/>
-          <path d="M24 25C24 25 28 28.5 28 32.5C28 34.9 26.2 37 24 37C21.8 37 20 34.9 20 32.5C20 28.5 24 25 24 25Z" fill="#FFB800"/>
+        sun_flare: `<svg width="80" height="80" viewBox="0 0 80 80" fill="none" aria-hidden="true">
+          <circle cx="40" cy="40" r="36" fill="#FFF0F6"/>
+          <path d="M40 16C40 16 56 30 56 44C56 53.5 48.8 61 40 61C31.2 61 24 53.5 24 44C24 36 30 29 33 26C32 32 36 34 36 34C36 26 40 16 40 16Z" fill="#FF6B6B"/>
+          <circle cx="35.5" cy="46" r="2.2" fill="#4A151B"/>
+          <circle cx="44.5" cy="46" r="2.2" fill="#4A151B"/>
+          <path d="M37.5 51.5H42.5" stroke="#4A151B" stroke-width="2.2" stroke-linecap="round"/>
         </svg>`,
-        wind_breeze: `<svg width="48" height="48" viewBox="0 0 48 48" fill="none" aria-hidden="true">
-          <path d="M8 18H31C34.3 18 37 15.3 37 12C37 9.2 34.8 7 32 7C29.5 7 27.5 8.8 27.1 11.2" stroke="#15AABF" stroke-width="3" stroke-linecap="round"/>
-          <path d="M6 26H37C40.3 26 43 28.7 43 32C43 34.8 40.8 37 38 37C35.5 37 33.5 35.2 33.1 32.8" stroke="#20C997" stroke-width="3" stroke-linecap="round"/>
-          <path d="M12 34H26" stroke="#087F5B" stroke-width="3" stroke-linecap="round"/>
+        wind_breeze: `<svg width="80" height="80" viewBox="0 0 80 80" fill="none" aria-hidden="true">
+          <circle cx="40" cy="40" r="36" fill="#E3FAFC"/>
+          <path d="M18 34H47C51 34 54 31 54 27C54 23 51 20 47 20C44 20 41.5 22 40.5 24.5" stroke="#15AABF" stroke-width="4" stroke-linecap="round"/>
+          <path d="M16 46H53C57 46 60 49 60 53C60 57 57 60 53 60C50 60 47.5 58 46.5 55.5" stroke="#38D9A9" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="33" cy="40" r="2" fill="#0B7285"/>
+          <circle cx="41" cy="40" r="2" fill="#0B7285"/>
         </svg>`,
-        wind_cloud: `<svg width="48" height="48" viewBox="0 0 48 48" fill="none" aria-hidden="true">
-          <path d="M14 35H35C39.4 35 43 31.4 43 27C43 22.9 39.9 19.5 35.9 19.1C34.5 13.8 29.7 10 24 10C17.4 10 12 15.4 12 22C12 22.4 12 22.8 12.1 23.2C8.6 24.1 6 27.2 6 31C6 33.2 7.8 35 10 35H14Z" fill="#E6FCF5" stroke="#15AABF" stroke-width="2.8" stroke-linejoin="round"/>
+        wind_cloud: `<svg width="80" height="80" viewBox="0 0 80 80" fill="none" aria-hidden="true">
+          <circle cx="40" cy="40" r="36" fill="#E6FCF5"/>
+          <path d="M26 52H54C59.5 52 64 47.5 64 42C64 36.8 60 32.5 54.9 32C53 24.5 46.2 19 38 19C28.6 19 21 26.6 21 36C21 36.5 21 37 21.1 37.5C17.5 39.2 15 42.8 15 47C15 49.8 17.2 52 20 52H26Z" fill="#63E6BE"/>
+          <circle cx="35" cy="40" r="2.2" fill="#087F5B"/>
+          <circle cx="45" cy="40" r="2.2" fill="#087F5B"/>
+          <path d="M38 44.5C39 46 41 46 42 44.5" stroke="#087F5B" stroke-width="2" stroke-linecap="round"/>
         </svg>`,
-        wind_rainbow: `<svg width="48" height="48" viewBox="0 0 48 48" fill="none" aria-hidden="true">
-          <path d="M8 34C8 22.9 15.2 14 24 14C32.8 14 40 22.9 40 34" stroke="#087F5B" stroke-width="3" stroke-linecap="round"/>
-          <path d="M13 34C13 26.2 17.9 20 24 20C30.1 20 35 26.2 35 34" stroke="#15AABF" stroke-width="3" stroke-linecap="round"/>
-          <path d="M18 34C18 29.6 20.7 26 24 26C27.3 26 30 29.6 30 34" stroke="#20C997" stroke-width="3" stroke-linecap="round"/>
+        wind_rainbow: `<svg width="80" height="80" viewBox="0 0 80 80" fill="none" aria-hidden="true">
+          <circle cx="40" cy="40" r="36" fill="#F3F0FF"/>
+          <path d="M18 52C18 39.8 27.8 30 40 30C52.2 30 62 39.8 62 52" stroke="#FF8787" stroke-width="4.5" stroke-linecap="round"/>
+          <path d="M24 52C24 43.2 31.2 36 40 36C48.8 36 56 43.2 56 52" stroke="#FFD43B" stroke-width="4.5" stroke-linecap="round"/>
+          <path d="M30 52C30 46.5 34.5 42 40 42C45.5 42 50 46.5 50 52" stroke="#38D9A9" stroke-width="4.5" stroke-linecap="round"/>
+          <circle cx="36" cy="51" r="2" fill="#333"/>
+          <circle cx="44" cy="51" r="2" fill="#333"/>
         </svg>`,
-        wind_sky: `<svg width="48" height="48" viewBox="0 0 48 48" fill="none" aria-hidden="true">
-          <circle cx="24" cy="24" r="15" fill="#E6FCF5" stroke="#15AABF" stroke-width="2.5"/>
-          <path d="M24 13L26.2 21.8L35 24L26.2 26.2L24 35L21.8 26.2L13 24L21.8 21.8L24 13Z" fill="#20C997" stroke="#087F5B" stroke-width="1.8" stroke-linejoin="round"/>
+        wind_sky: `<svg width="80" height="80" viewBox="0 0 80 80" fill="none" aria-hidden="true">
+          <circle cx="40" cy="40" r="36" fill="#E7F5FF"/>
+          <circle cx="40" cy="40" r="20" fill="#4DABF7"/>
+          <path d="M28 33L31 36M52 33L49 36" stroke="#D0EBFF" stroke-width="2.5" stroke-linecap="round"/>
+          <circle cx="34.5" cy="41" r="2.2" fill="#1864AB"/>
+          <circle cx="45.5" cy="41" r="2.2" fill="#1864AB"/>
+          <path d="M36 46.5C37.5 48.5 42.5 48.5 44 46.5" stroke="#1864AB" stroke-width="2.2" stroke-linecap="round"/>
         </svg>`,
-        mist_dew: `<svg width="48" height="48" viewBox="0 0 48 48" fill="none" aria-hidden="true">
-          <path d="M24 8C24 8 12 22.5 12 30.5C12 37.1 17.4 42 24 42C30.6 42 36 37.1 36 30.5C36 22.5 24 8 24 8Z" fill="#EEF2FF" stroke="#4338CA" stroke-width="2.8" stroke-linejoin="round"/>
-          <path d="M19 31C19 33.8 21.2 36 24 36" stroke="#6366F1" stroke-width="2.5" stroke-linecap="round"/>
+        mist_dew: `<svg width="80" height="80" viewBox="0 0 80 80" fill="none" aria-hidden="true">
+          <circle cx="40" cy="40" r="36" fill="#EDF2FF"/>
+          <path d="M40 18C40 18 24 36.5 24 47.5C24 56.3 31.2 63.5 40 63.5C48.8 63.5 56 56.3 56 47.5C56 36.5 40 18 40 18Z" fill="#748FFC"/>
+          <circle cx="35" cy="47" r="2.2" fill="#2B3A67"/>
+          <circle cx="45" cy="47" r="2.2" fill="#2B3A67"/>
+          <path d="M37.5 52.5C38.8 54 41.2 54 42.5 52.5" stroke="#2B3A67" stroke-width="2.2" stroke-linecap="round"/>
         </svg>`,
-        mist_moon: `<svg width="48" height="48" viewBox="0 0 48 48" fill="none" aria-hidden="true">
-          <path d="M33 31.5C26.1 31.5 20.5 25.9 20.5 19C20.5 15.4 22 12.1 24.5 9.8C17.2 10.5 11.5 16.7 11.5 24.2C11.5 32.2 18 38.7 26 38.7C31.7 38.7 36.6 35.4 38.9 30.6C37.1 31.2 35.1 31.5 33 31.5Z" fill="#8B5CF6" stroke="#4338CA" stroke-width="2.5" stroke-linejoin="round"/>
+        mist_moon: `<svg width="80" height="80" viewBox="0 0 80 80" fill="none" aria-hidden="true">
+          <circle cx="40" cy="40" r="36" fill="#F3F0FF"/>
+          <path d="M47 20C36.5 21.5 29 30.5 29 41.5C29 53.4 38.6 63 50.5 63C54.2 63 57.7 62 60.7 60.3C51.2 59.5 44 51.5 44 41.8C44 32.5 50.6 24.8 59.4 23.3C55.8 21.2 51.5 20 47 20Z" fill="#9775FA"/>
+          <circle cx="37" cy="42" r="2.1" fill="#3B1F7A"/>
+          <circle cx="43" cy="45" r="2.1" fill="#3B1F7A"/>
         </svg>`,
-        mist_lake: `<svg width="48" height="48" viewBox="0 0 48 48" fill="none" aria-hidden="true">
-          <ellipse cx="24" cy="24" rx="16" ry="7" fill="#EEF2FF" stroke="#4338CA" stroke-width="2.5"/>
-          <path d="M11 32C15 34.5 21 34.5 24 32C27 29.5 33 29.5 37 32" stroke="#6366F1" stroke-width="2.6" stroke-linecap="round"/>
-          <path d="M15 38C18 39.8 22 39.8 24 38C26 36.2 30 36.2 33 38" stroke="#8B5CF6" stroke-width="2.4" stroke-linecap="round"/>
+        mist_lake: `<svg width="80" height="80" viewBox="0 0 80 80" fill="none" aria-hidden="true">
+          <circle cx="40" cy="40" r="36" fill="#E7F5FF"/>
+          <path d="M18 42C23 38 28 38 33 42C38 46 43 46 48 42C53 38 58 38 62 42" stroke="#339AF0" stroke-width="4" stroke-linecap="round"/>
+          <path d="M22 52C27 48 32 48 37 52C42 56 47 56 52 52C56 49 59 49 61 51" stroke="#74C0FC" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="35" cy="31" r="2.2" fill="#1864AB"/>
+          <circle cx="45" cy="31" r="2.2" fill="#1864AB"/>
+          <path d="M38 35H42" stroke="#1864AB" stroke-width="2.2" stroke-linecap="round"/>
         </svg>`,
-        mist_fog: `<svg width="48" height="48" viewBox="0 0 48 48" fill="none" aria-hidden="true">
-          <path d="M10 17H34" stroke="#6366F1" stroke-width="3.2" stroke-linecap="round"/>
-          <path d="M14 24H40" stroke="#4338CA" stroke-width="3.2" stroke-linecap="round"/>
-          <path d="M8 31H32" stroke="#8B5CF6" stroke-width="3.2" stroke-linecap="round"/>
-          <path d="M16 38H36" stroke="#6366F1" stroke-width="3.2" stroke-linecap="round"/>
+        mist_fog: `<svg width="80" height="80" viewBox="0 0 80 80" fill="none" aria-hidden="true">
+          <circle cx="40" cy="40" r="36" fill="#F1F3F5"/>
+          <rect x="20" y="29" width="40" height="6" rx="3" fill="#868E96"/>
+          <rect x="16" y="40" width="48" height="6" rx="3" fill="#ADB5BD"/>
+          <rect x="22" y="51" width="36" height="6" rx="3" fill="#CED4DA"/>
+          <circle cx="35" cy="32" r="1.8" fill="#212529"/>
+          <circle cx="45" cy="32" r="1.8" fill="#212529"/>
         </svg>`
       };
 
@@ -1805,23 +1985,40 @@
         }
       ];
 
+      // 이모지 없는 세련된 3x3 조합표 데이터
       const MEME_MATRIX = {
         sun: {
-          sun: { weather: "☀️ × ☀️ 한낮 폭염·쌍무지개", top: "상대: 노빠꾸", bottom: "나: 올인", tag: "🔥 초고속 직진", color: "#D9480F", bg: "#FFF4E6" },
-          wind: { weather: "☀️ × 🍃 소나기 뒤 맑은 바람", top: "상대: 밀당고수", bottom: "나: 혼자진지", tag: "⚡ 온도차 주의", color: "#4338CA", bg: "#EEF2FF" },
-          mist: { weather: "☀️ × 🌫️ 안개 속 번쩍 번개", top: "상대: 묵묵부답", bottom: "나: 급발진", tag: "⚡ 속도 조율", color: "#4338CA", bg: "#EEF2FF" }
+          sun: { dotA: "sun", dotB: "sun", weather: "썬파 × 썬파 · 폭염", top: "상대: 노빠꾸", bottom: "나: 올인", tag: "초고속 직진", color: "#D9480F", bg: "#FFF4E6" },
+          wind: { dotA: "sun", dotB: "wind", weather: "썬파 × 윈파 · 소나기", top: "상대: 밀당고수", bottom: "나: 혼자진지", tag: "온도차 주의", color: "#364FC7", bg: "#EDF2FF" },
+          mist: { dotA: "sun", dotB: "mist", weather: "썬파 × 미파 · 번개", top: "상대: 묵묵부답", bottom: "나: 급발진", tag: "속도 조율", color: "#364FC7", bg: "#EDF2FF" }
         },
         wind: {
-          sun: { weather: "🍃 × ☀️ 돌풍 만난 깃털", top: "상대: 다짜고짜", bottom: "나: 뒷걸음질", tag: "⚡ 부담 경계", color: "#4338CA", bg: "#EEF2FF" },
-          wind: { weather: "🍃 × 🍃 잔잔한 미풍", top: "상대: 읽씹장인", bottom: "나: 안읽씹", tag: "🌿 평화·남남", color: "#087F5B", bg: "#E6FCF5" },
-          mist: { weather: "🍃 × 🌫️ 구름 사이 햇살·이슬", top: "상대: 은근챙김", bottom: "나: 슬그머니", tag: "🌿 이상적 궁합", color: "#087F5B", bg: "#E6FCF5" }
+          sun: { dotA: "wind", dotB: "sun", weather: "윈파 × 썬파 · 돌풍", top: "상대: 다짜고짜", bottom: "나: 뒷걸음질", tag: "부담 경계", color: "#364FC7", bg: "#EDF2FF" },
+          wind: { dotA: "wind", dotB: "wind", weather: "윈파 × 윈파 · 미풍", top: "상대: 읽씹장인", bottom: "나: 안읽씹", tag: "평화·남남", color: "#0B7285", bg: "#E3FAFC" },
+          mist: { dotA: "wind", dotB: "mist", weather: "윈파 × 미파 · 햇살이슬", top: "상대: 은근챙김", bottom: "나: 슬그머니", tag: "이상적 궁합", color: "#0B7285", bg: "#E3FAFC" }
         },
         mist: {
-          sun: { weather: "🌫️ × ☀️ 짙은 안개 녹인 햇살", top: "상대: 직진폭격", bottom: "나: 철벽붕괴", tag: "🔥 운명적 끌림", color: "#D9480F", bg: "#FFF4E6" },
-          wind: { weather: "🌫️ × 🍃 산들바람 스친 수면", top: "상대: 텐션업", bottom: "나: 속으로감사", tag: "🌿 힐링 케미", color: "#087F5B", bg: "#E6FCF5" },
-          mist: { weather: "🌫️ × 🌫️ 겹겹이 쌓인 새벽안개", top: "상대: 눈치싸움", bottom: "나: 눈치싸움", tag: "⚡ 장기전 돌입", color: "#4338CA", bg: "#EEF2FF" }
+          sun: { dotA: "mist", dotB: "sun", weather: "미파 × 썬파 · 해빙", top: "상대: 직진폭격", bottom: "나: 철벽붕괴", tag: "운명적 끌림", color: "#D9480F", bg: "#FFF4E6" },
+          wind: { dotA: "mist", dotB: "wind", weather: "미파 × 윈파 · 산들물결", top: "상대: 텐션업", bottom: "나: 속으로감사", tag: "힐링 케미", color: "#0B7285", bg: "#E3FAFC" },
+          mist: { dotA: "mist", dotB: "mist", weather: "미파 × 미파 · 새벽안개", top: "상대: 눈치싸움", bottom: "나: 눈치싸움", tag: "장기전 돌입", color: "#364FC7", bg: "#EDF2FF" }
         }
       };
+
+      // 12궁합 인포그래픽에서 통합한 BEST 12 커플 (이모지 제거 + 듀오 SVG 연결)
+      const BEST_12_COUPLES = [
+        { rank: "1위", isTop3: true, a: "썬번", b: "미듀", typeA: "sun_burn", typeB: "mist_dew", dotA: "sun", dotB: "mist", chip: "직진 × 세심챙김", headline: "철벽도 단번에 녹이는 직진·진국 커플", text: "거침없이 다가가는 썬번과 작은 말까지 기억해 챙기는 미듀가 만나 서로에게 푹 빠지는 호흡입니다." },
+        { rank: "2위", isTop3: true, a: "썬샤", b: "미문", typeA: "sun_shine", typeB: "mist_moon", dotA: "sun", dotB: "mist", chip: "아침햇살 × 은은달빛", headline: "낮과 밤처럼 빈틈없이 채워주는 커플", text: "밝은 에너지로 분위기를 띄우는 썬샤와 묵묵히 곁을 지켜주는 미문이 만나 안정감이 남다른 조합입니다." },
+        { rank: "3위", isTop3: true, a: "윈브", b: "미레", typeA: "wind_breeze", typeB: "mist_lake", dotA: "wind", dotB: "mist", chip: "산들바람 × 잔잔호수", headline: "잔잔한 수면 위를 스치는 힐링 커플", text: "억지 텐션 없이도 대화가 술술 통하고, 함께 있을수록 마음이 가장 편안해지는 균형 잡힌 조합입니다." },
+        { rank: "4위", isTop3: false, a: "썬번", b: "썬샤", typeA: "sun_burn", typeB: "sun_shine", dotA: "sun", dotB: "sun", chip: "한낮번개 × 아침햇살", headline: "밀당 없이 텐션이 살아나는 쾌속 커플", text: "좋으면 좋다고 바로 표현해서 답답함이 적고, 함께하는 활동마다 에너지가 빠르게 차오릅니다." },
+        { rank: "5위", isTop3: false, a: "윈클", b: "미포", typeA: "wind_cloud", typeB: "mist_fog", dotA: "wind", dotB: "mist", chip: "뭉게구름 × 새벽안개", headline: "재촉하지 않고 천천히 스며드는 커플", text: "서로의 혼자만의 시간을 존중하면서, 어느새 둘만의 깊은 세계를 만들어 가는 여유로운 조합입니다." },
+        { rank: "6위", isTop3: false, a: "썬플", b: "윈레", typeA: "sun_flare", typeB: "wind_rainbow", dotA: "sun", dotB: "wind", chip: "노을불꽃 × 무지개", headline: "티키타카 터지다 확 불타오르는 커플", text: "평소엔 친구처럼 유쾌하게 장난치다가 결정적인 순간에는 누구보다 뜨겁게 몰입하는 반전 커플입니다." },
+        { rank: "7위", isTop3: false, a: "윈레", b: "썬샤", typeA: "wind_rainbow", typeB: "sun_shine", dotA: "wind", dotB: "sun", chip: "무지개 × 아침햇살", headline: "만나기만 하면 웃음이 피어나는 커플", text: "센스 있는 리액션과 따뜻한 다정함이 만나 사소한 일상 데이트도 기분 좋게 즐기는 밝은 조합입니다." },
+        { rank: "8위", isTop3: false, a: "미듀", b: "윈브", typeA: "mist_dew", typeB: "wind_breeze", dotA: "mist", dotB: "wind", chip: "새벽이슬 × 산들바람", headline: "은근한 배려에 스르르 마음을 여는 커플", text: "부담스럽지 않게 다가오는 윈브 덕분에 신중한 미듀가 편하게 마음의 문을 열기 좋은 조합입니다." },
+        { rank: "9위", isTop3: false, a: "썬스", b: "미레", typeA: "sun_storm", typeB: "mist_lake", dotA: "sun", dotB: "mist", chip: "열대폭풍 × 잔잔호수", headline: "뜨거운 열정을 차분히 받아주는 커플", text: "감정 진폭이 큰 썬스를 차분한 미레가 흔들림 없이 받아주면서 오래도록 단단해지는 관계입니다." },
+        { rank: "10위", isTop3: false, a: "윈스", b: "윈클", typeA: "wind_sky", typeB: "wind_cloud", dotA: "wind", dotB: "wind", chip: "맑은하늘 × 뭉게구름", headline: "구속 없이 쿨하게 오래가는 절친 커플", text: "집착이나 눈치싸움 없이 각자의 일상을 응원하며 맑은 하늘처럼 투명하게 이어가는 커플입니다." },
+        { rank: "11위", isTop3: false, a: "미문", b: "썬플", typeA: "mist_moon", typeB: "sun_flare", dotA: "mist", dotB: "sun", chip: "은은달빛 × 노을불꽃", headline: "조용한 신뢰 속에 반전 진심이 담긴 커플", text: "겉으론 차분해 보이지만 둘만 있을 때 깊고 진한 애정 표현이 살아나는 반전 매력이 돋보입니다." },
+        { rank: "12위", isTop3: false, a: "미포", b: "썬스", typeA: "mist_fog", typeB: "sun_storm", dotA: "mist", dotB: "sun", chip: "새벽안개 × 열대폭풍", headline: "안개를 걷어내는 강렬한 집중력 커플", text: "쉽게 마음을 안 여는 미포의 거리를 썬스의 진심 어린 직진이 단번에 좁혀버리는 드라마틱한 조합입니다." }
+      ];
 
       const DEFAULT_REVIEWS = [
         {
@@ -2028,14 +2225,14 @@
         about: {
           title: "서비스 소개",
           html: `
-            <p><strong>기류랩</strong>은 일상 속 연애와 대인관계 상황을 날씨의 흐름(썬파·윈파·미파)과 12가지 세부 유형으로 풀어내며, 자신의 소통 방식과 관계 패턴을 돌아볼 수 있도록 제작된 자기이해 콘텐츠입니다.</p>
-            <p>20가지 일상 상황 문항을 통해 상위 3파 에너지 비율과 성향 분포 기준 희귀도를 확인하고, 유형별 성향 총평·연애 및 갈등 대처법·관계 주의보·날씨 기류 3×3 밈 조합표를 함께 살펴볼 수 있습니다. 콘텐츠 관련 문의나 의견은 <strong>beaverjh@gamil.com</strong>으로 보내실 수 있습니다.</p>
+            <p><strong>감정·기상 연구소</strong>는 일상 속 연애와 대인관계 상황을 날씨의 흐름(썬파·윈파·미파)과 12가지 세부 유형으로 풀어내며, 자신의 소통 방식과 관계 패턴을 돌아볼 수 있도록 제작된 자기이해 콘텐츠입니다.</p>
+            <p>20가지 일상 상황 문항을 통해 상위 3파 에너지 비율과 성향 분포 기준 희귀도를 확인하고, 유형별 성향 총평·연애 및 갈등 대처법·관계 주의보·3×3 관계 조합표와 BEST 12 궁합 카드를 함께 살펴볼 수 있습니다. 문의: <strong>beaverjh@gamil.com</strong></p>
           `
         },
         disclaimer: {
           title: "면책 조항",
           html: `
-            <p>본 테스트 및 12유형 도감, 성향 분포 기준 안내, 날씨 기류 3×3 밈 조합표에서 제공하는 모든 설명은 재미와 자기이해, 대인관계 소통을 돕기 위한 참고용 콘텐츠입니다.</p>
+            <p>본 테스트 및 12유형 도감, 성향 분포 기준 안내, 3×3 관계 조합표와 BEST 12 궁합 카드에서 제공하는 모든 설명은 재미와 자기이해, 대인관계 소통을 돕기 위한 참고용 콘텐츠입니다.</p>
             <p>본 서비스의 결과는 의학적·정신건강의학적·심리학적 전문 진단이나 상담, 치료를 대체하지 않으며, 테스트 결과 해석 및 이를 바탕으로 한 개인의 선택이나 행동에 대해 서비스 운영자는 법적 책임을 지지 않습니다.</p>
           `
         },
@@ -2053,7 +2250,6 @@
       let currentIdx = 0;
       let userAnswers = [];
       let latestMatchedType = null;
-      let currentDexFilter = "all";
 
       function shuffleArray(arr) {
         const copy = arr.slice();
@@ -2169,7 +2365,11 @@
             const cell = MEME_MATRIX[myF][oppF];
             return (
               "<td>" +
-                '<span class="meme-weather-line">' + cell.weather + "</span>" +
+                '<span class="meme-weather-line">' +
+                  '<span class="dot-' + cell.dotA + '"></span>' +
+                  '<span class="dot-' + cell.dotB + '"></span>' +
+                  "<span>" + cell.weather + "</span>" +
+                "</span>" +
                 '<span class="meme-cell-top">' + cell.top + "</span>" +
                 '<span class="meme-cell-bottom">' + cell.bottom + "</span>" +
                 '<span class="meme-tag" style="background:' + cell.bg + "; color:" + cell.color + ';">' + cell.tag + "</span>" +
@@ -2179,7 +2379,7 @@
 
           return (
             '<tr class="' + (isHighlight ? "highlight-row" : "") + '">' +
-              '<th style="background:' + myFc.bg + "; color:" + myFc.badge + ';">나: ' + myFc.name + (isHighlight ? " ★" : "") + "</th>" +
+              '<th style="background:' + myFc.bg + "; color:" + myFc.badge + ';">나: ' + myFc.name + (isHighlight ? " · 내 유형" : "") + "</th>" +
               cells +
             "</tr>"
           );
@@ -2193,6 +2393,38 @@
             "</table>" +
           "</div>"
         );
+      }
+
+      function renderBest12Couples() {
+        const grid = document.getElementById("couple-best-grid");
+        if (!grid) return;
+
+        grid.innerHTML = BEST_12_COUPLES.map(function (c) {
+          const svgA = TYPE_SVGS[c.typeA].replace("<svg ", '<svg class="char-svg" ');
+          const svgB = TYPE_SVGS[c.typeB].replace("<svg ", '<svg class="char-svg" ');
+          return (
+            '<div class="couple-card">' +
+              '<div class="couple-card-top">' +
+                '<span class="rank-badge' + (c.isTop3 ? " top3" : "") + '">' + c.rank + "</span>" +
+                '<div class="pair-title">' + c.a + '<span class="pair-connector">&</span>' + c.b + "</div>" +
+                '<span class="couple-chip"><span class="dot-' + c.dotA + '"></span><span class="dot-' + c.dotB + '"></span><span>' + c.chip + "</span></span>" +
+              "</div>" +
+              '<div class="couple-card-body">' +
+                '<div class="duo-scene">' +
+                  svgA +
+                  '<svg width="20" height="20" viewBox="0 0 24 24" fill="#FF6B35" style="margin:0 -3px; flex-shrink:0;" aria-hidden="true">' +
+                    '<path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>' +
+                  "</svg>" +
+                  svgB +
+                "</div>" +
+                '<div class="couple-desc">' +
+                  "<strong>" + c.headline + "</strong>" +
+                  c.text +
+                "</div>" +
+              "</div>" +
+            "</div>"
+          );
+        }).join("");
       }
 
       function buildSixStageDetailHTML(typeObj, ratios) {
@@ -2224,7 +2456,7 @@
         return (
           '<div class="result-hero center-col" style="background-color:' + fc.bg + ';">' +
             '<div class="svg-icon-box">' + svg + "</div>" +
-            '<span class="pill-badge" style="background:#FFFFFF; color:' + fc.badge + ';">' + fc.name + " (" + fc.eng + ")</span>" +
+            '<span class="pill-badge" style="background:#FFFFFF; color:' + fc.badge + ';"><span class="dot-' + typeObj.faction + '"></span>' + fc.name + " (" + typeObj.eng + ")</span>" +
             '<div class="result-code" style="color:' + fc.badge + ';">' + typeObj.shortName + "</div>" +
             '<div class="result-subtitle">' + typeObj.fullName + "</div>" +
             '<div class="rarity-box" style="color:' + fc.badge + ';">' + typeObj.rarityLabel + "</div>" +
@@ -2263,7 +2495,7 @@
           "</div>" +
 
           '<div class="card detail-block">' +
-            '<h3><span style="color:' + fc.badge + ';">06</span> ' + fc.name + " 기준 날씨 기류 3×3 밈 조합표</h3>" +
+            '<h3><span style="color:' + fc.badge + ';">06</span> ' + fc.name + " 기준 3×3 관계 조합표</h3>" +
             '<p style="font-size:0.86rem; color:var(--text-muted); margin-bottom:8px;">강조 표시된 가로줄이 <strong>' + typeObj.shortName + "(" + fc.name + ")</strong>의 시점입니다.</p>" +
             buildMemeTableHTML(typeObj.faction) +
           "</div>"
@@ -2331,7 +2563,7 @@
           return (
             '<div class="showcase-item" data-showcase-type="' + t.id + '">' +
               '<span class="showcase-tag" style="background:' + fc.bg + "; color:" + fc.badge + ';">' + t.shortName + "</span>" +
-              '<div class="showcase-icon" style="background:' + fc.bg + ';">' + TYPE_SVGS[t.id] + "</div>" +
+              '<div class="showcase-icon">' + TYPE_SVGS[t.id] + "</div>" +
               '<div class="showcase-name">' + t.fullName.split("/")[1].trim() + "</div>" +
               '<div class="showcase-sub">분포 ' + t.rarityPercent + "</div>" +
             "</div>"
@@ -2342,7 +2574,7 @@
       function renderReviews() {
         let saved = [];
         try {
-          saved = JSON.parse(localStorage.getItem("giryulab_reviews") || "[]");
+          saved = JSON.parse(localStorage.getItem("gamjeong_reviews") || "[]");
         } catch (e) {
           saved = [];
         }
@@ -2356,7 +2588,7 @@
           return (
             '<div class="review-card">' +
               '<div class="review-top">' +
-                '<div class="review-avatar" style="background:' + fc.bg + ';">' + TYPE_SVGS[t.id] + "</div>" +
+                '<div class="review-avatar">' + TYPE_SVGS[t.id] + "</div>" +
                 "<div>" +
                   '<div class="review-meta-title">' + t.shortName + " · " + t.fullName.split("/")[1].trim() + "</div>" +
                   '<div class="review-stars">' + starStr + "</div>" +
@@ -2370,18 +2602,18 @@
       }
 
       function renderDex(filter) {
-        currentDexFilter = filter || "all";
-        const list = currentDexFilter === "all"
+        const currentFilter = filter || "all";
+        const list = currentFilter === "all"
           ? TYPES_DATA
-          : TYPES_DATA.filter(function (t) { return t.faction === currentDexFilter; });
+          : TYPES_DATA.filter(function (t) { return t.faction === currentFilter; });
         const dexGrid = document.getElementById("dex-grid");
 
         dexGrid.innerHTML = list.map(function (t) {
           const fc = FACTIONS[t.faction];
           return (
             '<div class="dex-card" data-dex-id="' + t.id + '" style="border-top:4px solid ' + fc.primary + ';">' +
-              '<div class="svg-icon-box" style="background:' + fc.bg + ';">' + TYPE_SVGS[t.id] + "</div>" +
-              '<span class="pill-badge" style="background:' + fc.bg + "; color:" + fc.badge + ';">' + fc.name + "</span>" +
+              '<div class="svg-icon-box">' + TYPE_SVGS[t.id] + "</div>" +
+              '<span class="pill-badge" style="background:' + fc.bg + "; color:" + fc.badge + ';"><span class="dot-' + t.faction + '"></span>' + fc.name + "</span>" +
               '<div class="dex-card-name" style="color:' + fc.badge + ';">' + t.shortName + "</div>" +
               '<div class="dex-card-sub">' + t.fullName.split("/")[1].trim() + "</div>" +
               '<div class="dex-card-rarity">성향 분포 ' + t.rarityPercent + "</div>" +
@@ -2391,11 +2623,9 @@
         }).join("");
       }
 
-      // 안정적인 전체 이벤트 위임
       document.addEventListener("click", function (event) {
         const target = event.target;
 
-        // 1) 상단 탭 버튼
         const tabBtn = target.closest(".nav-tab");
         if (tabBtn) {
           const tabName = tabBtn.getAttribute("data-tab");
@@ -2403,7 +2633,6 @@
           return;
         }
 
-        // 2) 브랜드 홈 버튼
         if (target.closest("#brand-home")) {
           document.getElementById("screen-quiz").style.display = "none";
           document.getElementById("screen-result").style.display = "none";
@@ -2412,7 +2641,6 @@
           return;
         }
 
-        // 3) 테스트 시작 버튼들 (상단 / 중단 배너 / 최하단 / 재시작)
         if (
           target.closest("#btn-start-top") ||
           target.closest("#btn-start-bottom") ||
@@ -2423,7 +2651,6 @@
           return;
         }
 
-        // 4) 쇼케이스 아이콘 클릭 시 도감 상세 이동
         const showcaseItem = target.closest(".showcase-item");
         if (showcaseItem) {
           const typeId = showcaseItem.getAttribute("data-showcase-type");
@@ -2438,7 +2665,6 @@
           return;
         }
 
-        // 5) 퀴즈 선택지 클릭
         const optBtn = target.closest(".option-btn");
         if (optBtn) {
           const idx = parseInt(optBtn.getAttribute("data-opt-idx"), 10);
@@ -2452,7 +2678,6 @@
           return;
         }
 
-        // 6) 이전 / 다음 버튼
         if (target.closest("#btn-prev")) {
           if (currentIdx > 0) {
             currentIdx--;
@@ -2472,7 +2697,6 @@
           return;
         }
 
-        // 7) 후기 등록 버튼
         if (target.closest("#btn-submit-review")) {
           const textInput = document.getElementById("review-text-input");
           const starsSelect = document.getElementById("review-stars-select");
@@ -2484,9 +2708,9 @@
           const typeId = latestMatchedType ? latestMatchedType.id : "sun_burn";
           const stars = parseInt(starsSelect.value, 10) || 5;
           try {
-            const saved = JSON.parse(localStorage.getItem("giryulab_reviews") || "[]");
+            const saved = JSON.parse(localStorage.getItem("gamjeong_reviews") || "[]");
             saved.unshift({ typeId: typeId, stars: stars, text: text });
-            localStorage.setItem("giryulab_reviews", JSON.stringify(saved.slice(0, 6)));
+            localStorage.setItem("gamjeong_reviews", JSON.stringify(saved.slice(0, 6)));
           } catch (e) {}
           textInput.value = "";
           renderReviews();
@@ -2497,7 +2721,6 @@
           return;
         }
 
-        // 8) 도감 필터 버튼
         const filterBtn = target.closest(".filter-btn");
         if (filterBtn) {
           document.querySelectorAll(".filter-btn").forEach(function (b) { b.classList.remove("active"); });
@@ -2507,7 +2730,6 @@
           return;
         }
 
-        // 9) 도감 카드 클릭 시 6단 해설 표시
         const dexCard = target.closest(".dex-card");
         if (dexCard) {
           const dexId = dexCard.getAttribute("data-dex-id");
@@ -2521,7 +2743,6 @@
           return;
         }
 
-        // 10) 푸터 법적 안내 모달 열기/닫기
         const legalBtn = target.closest(".footer-link-btn");
         if (legalBtn) {
           const key = legalBtn.getAttribute("data-legal");
@@ -2539,11 +2760,11 @@
         }
       });
 
-      // 초기 실행
       renderHeroShowcase();
       renderReviews();
       renderDex("all");
       document.getElementById("standalone-meme-table").innerHTML = buildMemeTableHTML(null);
+      renderBest12Couples();
     })();
   </script>
 </body>
