@@ -3,11 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>감정·기상 연구소</title>
+  <title>감정·기상 연구소 — 내 관계 기류 확인하기</title>
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="감정·기상 연구소" />
-  <meta property="og:description" content="나의 연애와 인간관계 기류를 알아보는 감정·기상 연구소 테스트" />
-  <meta name="description" content="감정·기상 연구소(썬파·윈파·미파 × 12유형)에서 알아보는 나의 연애·인간관계 스타일 테스트. 성향 분포 희귀도, 6단 심층 해설, 찰떡·주의궁합 해법과 12×12 궁합 설명을 확인하세요." />
+  <meta property="og:title" content="감정·기상 연구소 — 내 관계 기류 확인하기" />
+  <meta property="og:description" content="썬파·윈파·미파 중 나는 어떤 기류일까? 친구·연인과 비교하는 12유형 궁합 설명까지 한 번에" />
+  <meta property="og:image" content="https://beaverjh-glitch.github.io/og-thumbnail.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="675" />
+  <meta name="description" content="썬파·윈파·미파 중 나는 어떤 기류일까? 친구·연인과 비교하는 12유형 궁합 설명까지 한 번에" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
@@ -91,7 +94,7 @@
     }
 
     .nav-container {
-      max-width: 860px;
+      max-width: 920px;
       margin: 0 auto;
       padding: 0 16px;
       display: flex;
@@ -146,7 +149,7 @@
     main {
       flex: 1;
       width: 100%;
-      max-width: 860px;
+      max-width: 920px;
       margin: 0 auto;
       padding: 24px 16px 28px;
     }
@@ -641,7 +644,7 @@
       cursor: pointer;
     }
 
-    /* 질문 진행 화면 (모바일 최적화 + 한 줄 선택지 + 라운드 박스) */
+    /* 질문 진행 화면 */
     .quiz-card {
       border-radius: 22px;
       padding: 22px 18px;
@@ -1248,13 +1251,13 @@
       max-width: 180px;
     }
 
-    /* 날씨 도감 그리드 */
+    /* 날씨 도감: 대분류별 4장 가로 정렬 & 슬림 카드 */
     .filter-bar {
       display: flex;
       gap: 8px;
       flex-wrap: wrap;
       justify-content: center;
-      margin-bottom: 20px;
+      margin-bottom: 22px;
     }
 
     .filter-btn {
@@ -1274,69 +1277,102 @@
       border-color: var(--text-main);
     }
 
-    .dex-grid {
+    .dex-groups-wrap {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .dex-faction-group {
+      width: 100%;
+      text-align: left;
+    }
+
+    .dex-faction-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 10px 14px;
+      border-radius: 14px;
+      margin-bottom: 12px;
+    }
+
+    .dex-faction-title {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 1.02rem;
+      font-weight: 900;
+    }
+
+    .dex-faction-sub {
+      font-size: 0.84rem;
+      font-weight: 700;
+      opacity: 0.88;
+    }
+
+    .dex-grid-four {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 14px;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      width: 100%;
     }
 
     .dex-card {
       background: #FFFFFF;
       border: 1px solid var(--border-light);
       border-radius: 18px;
-      padding: 20px 14px;
+      padding: 16px 12px;
       display: flex;
       flex-direction: column;
       align-items: center;
       text-align: center;
       cursor: pointer;
-      transition: transform 0.22s ease, box-shadow 0.22s ease;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
 
     .dex-card:hover {
-      transform: translateY(-6px);
-      box-shadow: 0 12px 22px rgba(30, 41, 59, 0.08);
+      transform: translateY(-5px);
+      box-shadow: 0 10px 20px rgba(30, 41, 59, 0.08);
     }
 
     .dex-card .svg-icon-box {
-      width: 76px;
-      height: 76px;
-      margin-bottom: 10px;
-    }
-
-    .dex-card-name {
-      font-size: 1.15rem;
-      font-weight: 900;
-      margin-top: 6px;
-      margin-bottom: 2px;
-    }
-
-    .dex-card-sub {
-      font-size: 0.82rem;
-      font-weight: 700;
-      color: var(--text-muted);
-      margin-bottom: 6px;
-    }
-
-    .dex-card-rarity {
-      font-size: 0.76rem;
-      font-weight: 800;
-      padding: 3px 9px;
-      border-radius: 999px;
-      background: var(--bg-soft);
-      color: var(--text-sub);
+      width: 68px;
+      height: 68px;
       margin-bottom: 8px;
     }
 
+    .dex-card .svg-icon-box svg {
+      width: 68px;
+      height: 68px;
+    }
+
+    .dex-card-name {
+      font-size: 1.12rem;
+      font-weight: 900;
+      line-height: 1.25;
+      margin-bottom: 3px;
+    }
+
+    .dex-card-meta {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 7px;
+    }
+
     .dex-card-desc {
-      font-size: 0.88rem;
+      font-size: 0.85rem;
       color: var(--text-sub);
-      line-height: 1.6;
+      line-height: 1.52;
     }
 
     /* 정적 안내 섹션 & 최하단 테스트 시작 스트립 & 푸터 */
     .legal-static-wrap {
-      max-width: 860px;
+      max-width: 920px;
       margin: 0 auto 24px;
       padding: 0 16px;
     }
@@ -1364,7 +1400,7 @@
     }
 
     .very-bottom-start {
-      max-width: 860px;
+      max-width: 920px;
       margin: 0 auto 24px;
       padding: 0 16px;
       text-align: center;
@@ -1378,7 +1414,7 @@
     }
 
     .footer-inner {
-      max-width: 860px;
+      max-width: 920px;
       margin: 0 auto;
       text-align: center;
     }
@@ -1463,7 +1499,7 @@
       margin-bottom: 10px;
     }
 
-    @media (max-width: 680px) {
+    @media (max-width: 720px) {
       .nav-container {
         flex-direction: column;
         height: auto;
@@ -1495,7 +1531,7 @@
         grid-template-columns: 1fr;
       }
 
-      .dex-grid {
+      .dex-grid-four {
         grid-template-columns: repeat(2, 1fr);
         gap: 10px;
       }
@@ -1737,7 +1773,7 @@
       </div>
     </section>
 
-    <!-- 2. 날씨 도감 탭 -->
+    <!-- 2. 날씨 도감 탭 (대분류별 4장 가로 정렬 & 슬림 카드) -->
     <section id="view-dex" class="view-section">
       <div class="card center-col">
         <h2 style="font-size: 1.38rem; font-weight: 900; margin-bottom: 6px;">날씨 도감 (12유형)</h2>
@@ -1750,7 +1786,7 @@
           <button type="button" class="filter-btn" data-filter="wind">윈파 (4종)</button>
           <button type="button" class="filter-btn" data-filter="mist">미파 (4종)</button>
         </div>
-        <div id="dex-grid" class="dex-grid"></div>
+        <div id="dex-groups-wrap" class="dex-groups-wrap"></div>
       </div>
 
       <div id="dex-detail-area" style="display: none;"></div>
@@ -1848,6 +1884,7 @@
           key: "sun",
           name: "썬파",
           eng: "SUN · 직진·열정",
+          desc: "감정이 움직이면 솔직하게 행동과 말로 먼저 다가가는 직진·열정 기류",
           primary: "#FF8A00",
           secondary: "#FFB800",
           bg: "#FFF4E6",
@@ -1857,6 +1894,7 @@
           key: "wind",
           name: "윈파",
           eng: "WIND · 유연·자유",
+          desc: "상황과 상대의 호흡에 맞춰 유연하고 편안하게 어울리는 자유·센스 기류",
           primary: "#15AABF",
           secondary: "#20C997",
           bg: "#E3FAFC",
@@ -1866,6 +1904,7 @@
           key: "mist",
           name: "미파",
           eng: "MIST · 신중·깊이",
+          desc: "천천히 상대를 관찰한 뒤 한 번 마음을 열면 깊고 오래가는 신중·안정 기류",
           primary: "#5C7CFA",
           secondary: "#8B5CF6",
           bg: "#EDF2FF",
@@ -1873,92 +1912,124 @@
         }
       };
 
+      // 썸네일 일러스트와 통일감을 높인 얇은 외곽선 + 볼터치(홍조) + 하이라이트 SVG 아이콘
       const TYPE_SVGS = {
         sun_burn: `<svg width="80" height="80" viewBox="0 0 80 80" fill="none" aria-hidden="true">
-          <circle cx="40" cy="40" r="36" fill="#FFF3BF"/>
-          <path d="M44 16L26 43H39L35 64L54 37H41L44 16Z" fill="#FF922B" stroke="#E8590C" stroke-width="2.5" stroke-linejoin="round"/>
-          <circle cx="38" cy="39" r="2" fill="#4A2500"/>
-          <circle cx="45" cy="39" r="2" fill="#4A2500"/>
+          <circle cx="40" cy="40" r="35" fill="#FFF3BF" stroke="#FFE066" stroke-width="2"/>
+          <path d="M44 15L25 43H38.5L34.5 65L55 37H41.5L44 15Z" fill="#FF922B" stroke="#9C3608" stroke-width="2.2" stroke-linejoin="round"/>
+          <circle cx="37.5" cy="39" r="2.1" fill="#4A2500"/>
+          <circle cx="44.5" cy="39" r="2.1" fill="#4A2500"/>
+          <ellipse cx="34.5" cy="42" rx="2.4" ry="1.4" fill="#FF6B6B" opacity="0.7"/>
+          <ellipse cx="47.5" cy="42" rx="2.4" ry="1.4" fill="#FF6B6B" opacity="0.7"/>
         </svg>`,
         sun_shine: `<svg width="80" height="80" viewBox="0 0 80 80" fill="none" aria-hidden="true">
-          <circle cx="40" cy="40" r="36" fill="#FFF4E6"/>
-          <circle cx="40" cy="40" r="18" fill="#FFA94D"/>
-          <path d="M40 12V18M40 62V68M12 40H18M62 40H68M20 20L24.5 24.5M55.5 55.5L60 60M60 20L55.5 24.5M24.5 55.5L20 60" stroke="#FFC078" stroke-width="3.5" stroke-linecap="round"/>
+          <circle cx="40" cy="40" r="35" fill="#FFF4E6" stroke="#FFD8A8" stroke-width="2"/>
+          <circle cx="40" cy="40" r="18" fill="#FFC078" stroke="#D9480F" stroke-width="2.2"/>
+          <path d="M32 31C34 28.5 38 27.5 41 28" stroke="#FFF9DB" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M40 12V17.5M40 62.5V68M12 40H17.5M62.5 40H68M20.5 20.5L24.5 24.5M55.5 55.5L59.5 59.5M59.5 20.5L55.5 24.5M24.5 55.5L20.5 59.5" stroke="#F76707" stroke-width="3" stroke-linecap="round"/>
           <circle cx="34.5" cy="38.5" r="2.2" fill="#4A2500"/>
           <circle cx="45.5" cy="38.5" r="2.2" fill="#4A2500"/>
-          <path d="M36 44C37.5 46.5 42.5 46.5 44 44" stroke="#4A2500" stroke-width="2.2" stroke-linecap="round"/>
+          <ellipse cx="31.5" cy="42" rx="2.8" ry="1.6" fill="#FF6B6B" opacity="0.72"/>
+          <ellipse cx="48.5" cy="42" rx="2.8" ry="1.6" fill="#FF6B6B" opacity="0.72"/>
+          <path d="M36.5 44C38 46.2 42 46.2 43.5 44" stroke="#4A2500" stroke-width="2.1" stroke-linecap="round"/>
         </svg>`,
         sun_storm: `<svg width="80" height="80" viewBox="0 0 80 80" fill="none" aria-hidden="true">
-          <circle cx="40" cy="40" r="36" fill="#FFE8CC"/>
-          <path d="M22 28C22 22 58 22 58 28C58 34 26 34 26 40C26 46 54 46 54 51C54 56 32 56 32 60" stroke="#F76707" stroke-width="5" stroke-linecap="round"/>
-          <circle cx="36" cy="33" r="2.2" fill="#4A2500"/>
-          <circle cx="45" cy="33" r="2.2" fill="#4A2500"/>
+          <circle cx="40" cy="40" r="35" fill="#FFE8CC" stroke="#FFC078" stroke-width="2"/>
+          <path d="M22 27C22 21 58 21 58 27C58 33 26 33 26 39.5C26 45.5 54 45.5 54 51C54 56 32 56 32 60" stroke="#9C3608" stroke-width="7.2" stroke-linecap="round"/>
+          <path d="M22 27C22 21 58 21 58 27C58 33 26 33 26 39.5C26 45.5 54 45.5 54 51C54 56 32 56 32 60" stroke="#FF922B" stroke-width="4.2" stroke-linecap="round"/>
+          <circle cx="36" cy="33" r="2.1" fill="#4A2500"/>
+          <circle cx="45" cy="33" r="2.1" fill="#4A2500"/>
+          <ellipse cx="33" cy="35.8" rx="2.3" ry="1.3" fill="#FF6B6B" opacity="0.75"/>
+          <ellipse cx="48" cy="35.8" rx="2.3" ry="1.3" fill="#FF6B6B" opacity="0.75"/>
         </svg>`,
         sun_flare: `<svg width="80" height="80" viewBox="0 0 80 80" fill="none" aria-hidden="true">
-          <circle cx="40" cy="40" r="36" fill="#FFF0F6"/>
-          <path d="M40 16C40 16 56 30 56 44C56 53.5 48.8 61 40 61C31.2 61 24 53.5 24 44C24 36 30 29 33 26C32 32 36 34 36 34C36 26 40 16 40 16Z" fill="#FF6B6B"/>
-          <circle cx="35.5" cy="46" r="2.2" fill="#4A151B"/>
-          <circle cx="44.5" cy="46" r="2.2" fill="#4A151B"/>
-          <path d="M37.5 51.5H42.5" stroke="#4A151B" stroke-width="2.2" stroke-linecap="round"/>
+          <circle cx="40" cy="40" r="35" fill="#FFF0F6" stroke="#FFDEEB" stroke-width="2"/>
+          <path d="M40 15C40 15 56 29.5 56 44C56 53.5 48.8 61 40 61C31.2 61 24 53.5 24 44C24 36 30 29 33 26C32 32 36 34 36 34C36 26 40 15 40 15Z" fill="#FF8787" stroke="#A61E4D" stroke-width="2.2" stroke-linejoin="round"/>
+          <circle cx="35.5" cy="46" r="2.1" fill="#4A151B"/>
+          <circle cx="44.5" cy="46" r="2.1" fill="#4A151B"/>
+          <ellipse cx="32.2" cy="49" rx="2.6" ry="1.5" fill="#FA5252" opacity="0.65"/>
+          <ellipse cx="47.8" cy="49" rx="2.6" ry="1.5" fill="#FA5252" opacity="0.65"/>
+          <path d="M37.5 51.5C39 53 41 53 42.5 51.5" stroke="#4A151B" stroke-width="2" stroke-linecap="round"/>
         </svg>`,
         wind_breeze: `<svg width="80" height="80" viewBox="0 0 80 80" fill="none" aria-hidden="true">
-          <circle cx="40" cy="40" r="36" fill="#E3FAFC"/>
-          <path d="M18 34H47C51 34 54 31 54 27C54 23 51 20 47 20C44 20 41.5 22 40.5 24.5" stroke="#15AABF" stroke-width="4" stroke-linecap="round"/>
-          <path d="M16 46H53C57 46 60 49 60 53C60 57 57 60 53 60C50 60 47.5 58 46.5 55.5" stroke="#38D9A9" stroke-width="4" stroke-linecap="round"/>
-          <circle cx="33" cy="40" r="2" fill="#0B7285"/>
-          <circle cx="41" cy="40" r="2" fill="#0B7285"/>
+          <circle cx="40" cy="40" r="35" fill="#E3FAFC" stroke="#99E9F2" stroke-width="2"/>
+          <path d="M18 34H47C51 34 54 31 54 27C54 23 51 20 47 20C44 20 41.5 22 40.5 24.5" stroke="#0B7285" stroke-width="6" stroke-linecap="round"/>
+          <path d="M18 34H47C51 34 54 31 54 27C54 23 51 20 47 20C44 20 41.5 22 40.5 24.5" stroke="#3BC9DB" stroke-width="3.2" stroke-linecap="round"/>
+          <path d="M16 46H53C57 46 60 49 60 53C60 57 57 60 53 60C50 60 47.5 58 46.5 55.5" stroke="#0B7285" stroke-width="6" stroke-linecap="round"/>
+          <path d="M16 46H53C57 46 60 49 60 53C60 57 57 60 53 60C50 60 47.5 58 46.5 55.5" stroke="#63E6BE" stroke-width="3.2" stroke-linecap="round"/>
+          <circle cx="33.5" cy="40" r="2" fill="#0B7285"/>
+          <circle cx="41.5" cy="40" r="2" fill="#0B7285"/>
+          <ellipse cx="30.5" cy="42.3" rx="2.2" ry="1.2" fill="#FF8787" opacity="0.75"/>
+          <ellipse cx="44.5" cy="42.3" rx="2.2" ry="1.2" fill="#FF8787" opacity="0.75"/>
         </svg>`,
         wind_cloud: `<svg width="80" height="80" viewBox="0 0 80 80" fill="none" aria-hidden="true">
-          <circle cx="40" cy="40" r="36" fill="#E6FCF5"/>
-          <path d="M26 52H54C59.5 52 64 47.5 64 42C64 36.8 60 32.5 54.9 32C53 24.5 46.2 19 38 19C28.6 19 21 26.6 21 36C21 36.5 21 37 21.1 37.5C17.5 39.2 15 42.8 15 47C15 49.8 17.2 52 20 52H26Z" fill="#63E6BE"/>
+          <circle cx="40" cy="40" r="35" fill="#E6FCF5" stroke="#96F2D7" stroke-width="2"/>
+          <path d="M26 52H54C59.5 52 64 47.5 64 42C64 36.8 60 32.5 54.9 32C53 24.5 46.2 19 38 19C28.6 19 21 26.6 21 36C21 36.5 21 37 21.1 37.5C17.5 39.2 15 42.8 15 47C15 49.8 17.2 52 20 52H26Z" fill="#96F2D7" stroke="#087F5B" stroke-width="2.2" stroke-linejoin="round"/>
           <circle cx="35" cy="40" r="2.2" fill="#087F5B"/>
           <circle cx="45" cy="40" r="2.2" fill="#087F5B"/>
+          <ellipse cx="31.5" cy="43" rx="2.7" ry="1.5" fill="#FF8787" opacity="0.75"/>
+          <ellipse cx="48.5" cy="43" rx="2.7" ry="1.5" fill="#FF8787" opacity="0.75"/>
           <path d="M38 44.5C39 46 41 46 42 44.5" stroke="#087F5B" stroke-width="2" stroke-linecap="round"/>
         </svg>`,
         wind_rainbow: `<svg width="80" height="80" viewBox="0 0 80 80" fill="none" aria-hidden="true">
-          <circle cx="40" cy="40" r="36" fill="#F3F0FF"/>
-          <path d="M18 52C18 39.8 27.8 30 40 30C52.2 30 62 39.8 62 52" stroke="#FF8787" stroke-width="4.5" stroke-linecap="round"/>
-          <path d="M24 52C24 43.2 31.2 36 40 36C48.8 36 56 43.2 56 52" stroke="#FFD43B" stroke-width="4.5" stroke-linecap="round"/>
-          <path d="M30 52C30 46.5 34.5 42 40 42C45.5 42 50 46.5 50 52" stroke="#38D9A9" stroke-width="4.5" stroke-linecap="round"/>
-          <circle cx="36" cy="51" r="2" fill="#333"/>
-          <circle cx="44" cy="51" r="2" fill="#333"/>
+          <circle cx="40" cy="40" r="35" fill="#F3F0FF" stroke="#D0BFFF" stroke-width="2"/>
+          <path d="M18 52C18 39.8 27.8 30 40 30C52.2 30 62 39.8 62 52" stroke="#5F3DC4" stroke-width="6.5" stroke-linecap="round"/>
+          <path d="M18 52C18 39.8 27.8 30 40 30C52.2 30 62 39.8 62 52" stroke="#FF8787" stroke-width="3.8" stroke-linecap="round"/>
+          <path d="M24 52C24 43.2 31.2 36 40 36C48.8 36 56 43.2 56 52" stroke="#FFD43B" stroke-width="4" stroke-linecap="round"/>
+          <path d="M30 52C30 46.5 34.5 42 40 42C45.5 42 50 46.5 50 52" stroke="#38D9A9" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="36" cy="51.5" r="2" fill="#2B2D42"/>
+          <circle cx="44" cy="51.5" r="2" fill="#2B2D42"/>
+          <ellipse cx="33.2" cy="54" rx="2.2" ry="1.2" fill="#FF6B6B" opacity="0.75"/>
+          <ellipse cx="46.8" cy="54" rx="2.2" ry="1.2" fill="#FF6B6B" opacity="0.75"/>
         </svg>`,
         wind_sky: `<svg width="80" height="80" viewBox="0 0 80 80" fill="none" aria-hidden="true">
-          <circle cx="40" cy="40" r="36" fill="#E7F5FF"/>
-          <circle cx="40" cy="40" r="20" fill="#4DABF7"/>
-          <path d="M28 33L31 36M52 33L49 36" stroke="#D0EBFF" stroke-width="2.5" stroke-linecap="round"/>
+          <circle cx="40" cy="40" r="35" fill="#E7F5FF" stroke="#A5D8FF" stroke-width="2"/>
+          <circle cx="40" cy="40" r="20" fill="#74C0FC" stroke="#1864AB" stroke-width="2.2"/>
+          <path d="M29 31C31.5 28.5 35.5 27.5 38.5 28" stroke="#E7F5FF" stroke-width="2.2" stroke-linecap="round"/>
           <circle cx="34.5" cy="41" r="2.2" fill="#1864AB"/>
           <circle cx="45.5" cy="41" r="2.2" fill="#1864AB"/>
-          <path d="M36 46.5C37.5 48.5 42.5 48.5 44 46.5" stroke="#1864AB" stroke-width="2.2" stroke-linecap="round"/>
+          <ellipse cx="31.5" cy="44" rx="2.6" ry="1.5" fill="#FF8787" opacity="0.75"/>
+          <ellipse cx="48.5" cy="44" rx="2.6" ry="1.5" fill="#FF8787" opacity="0.75"/>
+          <path d="M36.5 46.5C38 48.3 42 48.3 43.5 46.5" stroke="#1864AB" stroke-width="2.1" stroke-linecap="round"/>
         </svg>`,
         mist_dew: `<svg width="80" height="80" viewBox="0 0 80 80" fill="none" aria-hidden="true">
-          <circle cx="40" cy="40" r="36" fill="#EDF2FF"/>
-          <path d="M40 18C40 18 24 36.5 24 47.5C24 56.3 31.2 63.5 40 63.5C48.8 63.5 56 56.3 56 47.5C56 36.5 40 18 40 18Z" fill="#748FFC"/>
-          <circle cx="35" cy="47" r="2.2" fill="#2B3A67"/>
-          <circle cx="45" cy="47" r="2.2" fill="#2B3A67"/>
-          <path d="M37.5 52.5C38.8 54 41.2 54 42.5 52.5" stroke="#2B3A67" stroke-width="2.2" stroke-linecap="round"/>
+          <circle cx="40" cy="40" r="35" fill="#EDF2FF" stroke="#BAC8FF" stroke-width="2"/>
+          <path d="M40 17C40 17 24 36 24 47.5C24 56.3 31.2 63.5 40 63.5C48.8 63.5 56 56.3 56 47.5C56 36 40 17 40 17Z" fill="#91A7FF" stroke="#364FC7" stroke-width="2.2" stroke-linejoin="round"/>
+          <path d="M32 41C32 37.5 34.5 33.5 37 31" stroke="#EDF2FF" stroke-width="2.2" stroke-linecap="round"/>
+          <circle cx="35" cy="47.5" r="2.2" fill="#2B3A67"/>
+          <circle cx="45" cy="47.5" r="2.2" fill="#2B3A67"/>
+          <ellipse cx="31.8" cy="50.5" rx="2.6" ry="1.5" fill="#FF8787" opacity="0.75"/>
+          <ellipse cx="48.2" cy="50.5" rx="2.6" ry="1.5" fill="#FF8787" opacity="0.75"/>
+          <path d="M37.5 52.8C38.8 54.3 41.2 54.3 42.5 52.8" stroke="#2B3A67" stroke-width="2.1" stroke-linecap="round"/>
         </svg>`,
         mist_moon: `<svg width="80" height="80" viewBox="0 0 80 80" fill="none" aria-hidden="true">
-          <circle cx="40" cy="40" r="36" fill="#F3F0FF"/>
-          <path d="M47 20C36.5 21.5 29 30.5 29 41.5C29 53.4 38.6 63 50.5 63C54.2 63 57.7 62 60.7 60.3C51.2 59.5 44 51.5 44 41.8C44 32.5 50.6 24.8 59.4 23.3C55.8 21.2 51.5 20 47 20Z" fill="#9775FA"/>
-          <circle cx="37" cy="42" r="2.1" fill="#3B1F7A"/>
-          <circle cx="43" cy="45" r="2.1" fill="#3B1F7A"/>
+          <circle cx="40" cy="40" r="35" fill="#F3F0FF" stroke="#D0BFFF" stroke-width="2"/>
+          <path d="M47 19C36.5 20.5 29 29.8 29 41C29 53.2 38.8 63 51 63C54.7 63 58.2 62 61.2 60.3C51.5 59.5 44 51.3 44 41.3C44 31.8 50.8 24 59.8 22.5C56.2 20.3 51.7 19 47 19Z" fill="#B197FC" stroke="#5F3DC4" stroke-width="2.2" stroke-linejoin="round"/>
+          <circle cx="36.5" cy="41.5" r="2.1" fill="#3B1F7A"/>
+          <circle cx="42.5" cy="44.5" r="2.1" fill="#3B1F7A"/>
+          <ellipse cx="34" cy="44.5" rx="2.2" ry="1.3" fill="#FF8787" opacity="0.75"/>
         </svg>`,
         mist_lake: `<svg width="80" height="80" viewBox="0 0 80 80" fill="none" aria-hidden="true">
-          <circle cx="40" cy="40" r="36" fill="#E7F5FF"/>
-          <path d="M18 42C23 38 28 38 33 42C38 46 43 46 48 42C53 38 58 38 62 42" stroke="#339AF0" stroke-width="4" stroke-linecap="round"/>
-          <path d="M22 52C27 48 32 48 37 52C42 56 47 56 52 52C56 49 59 49 61 51" stroke="#74C0FC" stroke-width="4" stroke-linecap="round"/>
-          <circle cx="35" cy="31" r="2.2" fill="#1864AB"/>
-          <circle cx="45" cy="31" r="2.2" fill="#1864AB"/>
-          <path d="M38 35H42" stroke="#1864AB" stroke-width="2.2" stroke-linecap="round"/>
+          <circle cx="40" cy="40" r="35" fill="#E7F5FF" stroke="#A5D8FF" stroke-width="2"/>
+          <path d="M18 42C23 38 28 38 33 42C38 46 43 46 48 42C53 38 58 38 62 42" stroke="#1864AB" stroke-width="6" stroke-linecap="round"/>
+          <path d="M18 42C23 38 28 38 33 42C38 46 43 46 48 42C53 38 58 38 62 42" stroke="#4DABF7" stroke-width="3.2" stroke-linecap="round"/>
+          <path d="M22 52C27 48 32 48 37 52C42 56 47 56 52 52C56 49 59 49 61 51" stroke="#1864AB" stroke-width="5.5" stroke-linecap="round"/>
+          <path d="M22 52C27 48 32 48 37 52C42 56 47 56 52 52C56 49 59 49 61 51" stroke="#A5D8FF" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="35" cy="30.5" r="2.1" fill="#1864AB"/>
+          <circle cx="45" cy="30.5" r="2.1" fill="#1864AB"/>
+          <ellipse cx="32" cy="33" rx="2.4" ry="1.3" fill="#FF8787" opacity="0.75"/>
+          <ellipse cx="48" cy="33" rx="2.4" ry="1.3" fill="#FF8787" opacity="0.75"/>
+          <path d="M38 34.5C39 35.8 41 35.8 42 34.5" stroke="#1864AB" stroke-width="2" stroke-linecap="round"/>
         </svg>`,
         mist_fog: `<svg width="80" height="80" viewBox="0 0 80 80" fill="none" aria-hidden="true">
-          <circle cx="40" cy="40" r="36" fill="#F1F3F5"/>
-          <rect x="20" y="29" width="40" height="6" rx="3" fill="#868E96"/>
-          <rect x="16" y="40" width="48" height="6" rx="3" fill="#ADB5BD"/>
-          <rect x="22" y="51" width="36" height="6" rx="3" fill="#CED4DA"/>
-          <circle cx="35" cy="32" r="1.8" fill="#212529"/>
-          <circle cx="45" cy="32" r="1.8" fill="#212529"/>
+          <circle cx="40" cy="40" r="35" fill="#F1F3F5" stroke="#DEE2E6" stroke-width="2"/>
+          <rect x="20" y="28" width="40" height="7" rx="3.5" fill="#ADB5BD" stroke="#495057" stroke-width="1.8"/>
+          <rect x="16" y="39.5" width="48" height="7" rx="3.5" fill="#CED4DA" stroke="#495057" stroke-width="1.8"/>
+          <rect x="22" y="51" width="36" height="7" rx="3.5" fill="#E9ECEF" stroke="#495057" stroke-width="1.8"/>
+          <circle cx="35" cy="31.5" r="1.8" fill="#212529"/>
+          <circle cx="45" cy="31.5" r="1.8" fill="#212529"/>
+          <ellipse cx="32" cy="33.2" rx="2" ry="1.1" fill="#FF8787" opacity="0.75"/>
+          <ellipse cx="48" cy="33.2" rx="2" ry="1.1" fill="#FF8787" opacity="0.75"/>
         </svg>`
       };
 
@@ -2053,7 +2124,7 @@
           consultingTip: "상대에게 맞추다 보면 정작 본인의 불편함을 뒤로 미루는 경향이 있습니다. 관계 초반에 '나는 이런 부분이 편해'라고 가볍게 기준을 알려두면 오래 편해집니다.",
           overview: "억지로 텐션을 끌어올리거나 상대를 압박하지 않으면서도 어느새 곁에 자연스럽게 스며드는 유형입니다. 대화할 때 상대의 리듬을 잘 맞춰주어 처음 만난 사람도 금세 경계심을 풀게 만듭니다. 편안하고 부드러운 태도 덕분에 친구에서 연인으로 발전하는 경우가 많습니다.",
           loveApproach: "거창한 이벤트보다 자연스러운 안부, 가벼운 산책이나 커피 한 잔처럼 부담 없는 접점을 늘려가며 스며듭니다. 호감이 깊어질 때는 친구 같은 편안함을 넘어 연애 의사를 분명히 해 주는 것이 좋습니다.",
-          loveConflict: "날 선 언쟁을 피하고 한 템포 쉬어간 뒤 부드게 이야기를 꺼냅니다. 작은 불편함이라도 초기에 가볍게 언급하면 큰 다툼으로 번지는 것을 막을 수 있습니다.",
+          loveConflict: "날 선 언쟁을 피하고 한 템포 쉬어간 뒤 부드럽게 이야기를 꺼냅니다. 작은 불편함이라도 초기에 가볍게 언급하면 큰 다툼으로 번지는 것을 막을 수 있습니다.",
           socialPos: "어느 그룹에 들어가도 모난 데 없이 두루 잘 어울리는 평화주의자입니다. 갈등이 생긴 친구들 사이에서 자연스럽게 중재자 역할을 합니다.",
           strengths: ["상대에게 심리적 압박을 주지 않는 편안한 분위기", "누구와도 무난하게 호흡을 맞추는 뛰어난 적응력", "일상 속에서 잔잔하게 스며드는 지속력"],
           cautions: ["너무 친구처럼 편해져서 연애 텐션이 약해질 수 있음", "싫은 소리를 못 해 혼자 속으로 피곤함을 쌓을 수 있음"]
@@ -2891,7 +2962,6 @@
         const matchedType = factionTypes[bestSubIdx];
         latestMatchedType = matchedType;
 
-        // 궁합 설명 탭의 '나의 날씨 유형'도 자동으로 내 결과로 맞춰둠
         const mySel = document.getElementById("select-my-type");
         if (mySel) {
           mySel.value = matchedType.id;
@@ -2962,23 +3032,35 @@
         }).join("");
       }
 
+      // 날씨 도감: 대분류별(썬파/윈파/미파) 세로 섹션 + 각 섹션 내 4개 가로 배치
       function renderDex(filter) {
         const currentFilter = filter || "all";
-        const list = currentFilter === "all"
-          ? TYPES_DATA
-          : TYPES_DATA.filter(function (t) { return t.faction === currentFilter; });
-        const dexGrid = document.getElementById("dex-grid");
+        const factionKeys = currentFilter === "all" ? ["sun", "wind", "mist"] : [currentFilter];
+        const groupsWrap = document.getElementById("dex-groups-wrap");
 
-        dexGrid.innerHTML = list.map(function (t) {
-          const fc = FACTIONS[t.faction];
+        groupsWrap.innerHTML = factionKeys.map(function (fKey) {
+          const fc = FACTIONS[fKey];
+          const items = TYPES_DATA.filter(function (t) { return t.faction === fKey; });
+
+          const cardsHTML = items.map(function (t) {
+            const subLabel = t.fullName.split("/")[1].trim();
+            return (
+              '<div class="dex-card" data-dex-id="' + t.id + '" style="border-top:4px solid ' + fc.primary + ';">' +
+                '<div class="svg-icon-box">' + TYPE_SVGS[t.id] + "</div>" +
+                '<div class="dex-card-name" style="color:' + fc.badge + ';">' + t.shortName + "</div>" +
+                '<div class="dex-card-meta">' + subLabel + " · " + t.rarityPercent + "</div>" +
+                '<p class="dex-card-desc">' + t.summary + "</p>" +
+              "</div>"
+            );
+          }).join("");
+
           return (
-            '<div class="dex-card" data-dex-id="' + t.id + '" style="border-top:4px solid ' + fc.primary + ';">' +
-              '<div class="svg-icon-box">' + TYPE_SVGS[t.id] + "</div>" +
-              '<span class="pill-badge" style="background:' + fc.bg + "; color:" + fc.badge + ';"><span class="dot-' + t.faction + '"></span>' + fc.name + "</span>" +
-              '<div class="dex-card-name" style="color:' + fc.badge + ';">' + t.shortName + "</div>" +
-              '<div class="dex-card-sub">' + t.fullName.split("/")[1].trim() + "</div>" +
-              '<div class="dex-card-rarity">성향 분포 ' + t.rarityPercent + "</div>" +
-              '<p class="dex-card-desc">' + t.summary + "</p>" +
+            '<div class="dex-faction-group">' +
+              '<div class="dex-faction-header" style="background:' + fc.bg + "; color:" + fc.badge + ';">' +
+                '<div class="dex-faction-title"><span class="dot-' + fKey + '"></span><span>' + fc.name + " (" + fc.eng + ")</span></div>" +
+                '<span class="dex-faction-sub">' + fc.desc + "</span>" +
+              "</div>" +
+              '<div class="dex-grid-four">' + cardsHTML + "</div>" +
             "</div>"
           );
         }).join("");
