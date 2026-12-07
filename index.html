@@ -1,0 +1,1740 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>날씨 3파 × 12유형 연애·인간관계 테스트</title>
+  <style>
+    :root {
+      --bg-page: #F8F9FA;
+      --bg-card: #FFFFFF;
+      --text-main: #212529;
+      --text-sub: #495057;
+      --text-muted: #868E96;
+      --border-light: #E9ECEF;
+      --border-mid: #DEE2E6;
+
+      /* 썬파 (SUN) */
+      --sun-primary: #FF8A00;
+      --sun-secondary: #FFB800;
+      --sun-bg: #FFF4E6;
+      --sun-badge: #E8590C;
+
+      /* 윈파 (WIND) */
+      --wind-primary: #15AABF;
+      --wind-secondary: #38D9A9;
+      --wind-bg: #E3FAFC;
+      --wind-badge: #0C8599;
+
+      /* 미파 (MIST) */
+      --mist-primary: #748FFC;
+      --mist-secondary: #9775FA;
+      --mist-bg: #EDF2FF;
+      --mist-badge: #4263EB;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Malgun Gothic", sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.65;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* 상단 네비게이션 */
+    header {
+      background-color: var(--bg-card);
+      border-bottom: 1px solid var(--border-light);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-container {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 58px;
+    }
+
+    .brand-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--text-main);
+      letter-spacing: -0.02em;
+    }
+
+    .nav-tabs {
+      display: flex;
+      gap: 6px;
+    }
+
+    .nav-tab {
+      background: transparent;
+      border: 1px solid transparent;
+      padding: 8px 12px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text-sub);
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .nav-tab.active {
+      background-color: #212529;
+      color: #FFFFFF;
+    }
+
+    /* 메인 컨테이너 */
+    main {
+      flex: 1;
+      width: 100%;
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 24px 16px 48px;
+    }
+
+    .view-section {
+      display: none;
+    }
+
+    .view-section.active {
+      display: block;
+    }
+
+    /* 공통 카드 */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: 16px;
+      padding: 28px 22px;
+      margin-bottom: 20px;
+    }
+
+    .center-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    /* 시작 화면 */
+    .hero-badges {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-bottom: 16px;
+    }
+
+    .pill-badge {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .badge-sun { background: var(--sun-bg); color: var(--sun-badge); }
+    .badge-wind { background: var(--wind-bg); color: var(--wind-badge); }
+    .badge-mist { background: var(--mist-bg); color: var(--mist-badge); }
+
+    .hero-title {
+      font-size: 1.65rem;
+      font-weight: 800;
+      line-height: 1.35;
+      margin-bottom: 12px;
+      letter-spacing: -0.02em;
+    }
+
+    .hero-desc {
+      font-size: 0.98rem;
+      color: var(--text-sub);
+      max-width: 520px;
+      margin-bottom: 24px;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      width: 100%;
+      max-width: 320px;
+      padding: 15px 24px;
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: #FFFFFF;
+      background-color: #212529;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .btn-primary:disabled {
+      background-color: #CED4DA;
+      color: #868E96;
+      cursor: not-allowed;
+    }
+
+    .btn-secondary {
+      display: inline-block;
+      padding: 12px 20px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text-main);
+      background-color: #F1F3F5;
+      border: 1px solid var(--border-mid);
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    /* 3파 요약 소개 그리드 */
+    .faction-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 24px;
+      width: 100%;
+    }
+
+    .faction-box {
+      border-radius: 12px;
+      padding: 16px 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .faction-box h3 {
+      font-size: 1rem;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .faction-box p {
+      font-size: 0.84rem;
+      line-height: 1.45;
+    }
+
+    /* 진행 바 & 질문 화면 */
+    .progress-wrap {
+      margin-bottom: 20px;
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text-sub);
+      margin-bottom: 8px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background-color: #E9ECEF;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 5%;
+      background-color: #212529;
+    }
+
+    .question-num {
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .question-text {
+      font-size: 1.25rem;
+      font-weight: 800;
+      line-height: 1.45;
+      margin-bottom: 24px;
+      color: var(--text-main);
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      width: 100%;
+      margin-bottom: 24px;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      padding: 16px 18px;
+      font-size: 0.98rem;
+      font-weight: 600;
+      line-height: 1.5;
+      color: var(--text-main);
+      background-color: #F8F9FA;
+      border: 2px solid var(--border-mid);
+      border-radius: 12px;
+      cursor: pointer;
+    }
+
+    .option-btn.selected {
+      background-color: #212529;
+      border-color: #212529;
+      color: #FFFFFF;
+    }
+
+    .quiz-actions {
+      display: flex;
+      gap: 10px;
+      justify-content: space-between;
+      width: 100%;
+    }
+
+    .quiz-actions .btn-secondary {
+      flex: 0 0 auto;
+    }
+
+    .quiz-actions .btn-primary {
+      flex: 1;
+      max-width: none;
+    }
+
+    /* 결과 화면 6단 해설 */
+    .result-hero {
+      border-radius: 16px;
+      padding: 32px 20px;
+      margin-bottom: 20px;
+      border: 1px solid var(--border-light);
+    }
+
+    .svg-icon-box {
+      width: 84px;
+      height: 84px;
+      border-radius: 22px;
+      background-color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+      border: 1px solid rgba(0,0,0,0.06);
+    }
+
+    .result-code {
+      font-size: 2rem;
+      font-weight: 900;
+      line-height: 1.2;
+      margin-top: 8px;
+      margin-bottom: 4px;
+    }
+
+    .result-subtitle {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .result-one-liner {
+      font-size: 0.96rem;
+      color: var(--text-sub);
+      max-width: 480px;
+    }
+
+    /* 3파 비율 그래프 */
+    .ratio-section {
+      width: 100%;
+      margin-top: 22px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(0,0,0,0.08);
+    }
+
+    .ratio-title {
+      font-size: 0.9rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+      color: var(--text-main);
+    }
+
+    .ratio-row {
+      margin-bottom: 10px;
+      text-align: left;
+    }
+
+    .ratio-label-line {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .ratio-bar-bg {
+      width: 100%;
+      height: 10px;
+      background: rgba(255,255,255,0.85);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .ratio-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+    }
+
+    .detail-block {
+      margin-bottom: 20px;
+    }
+
+    .detail-block h3 {
+      font-size: 1.1rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--border-light);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .detail-block p {
+      font-size: 0.96rem;
+      color: var(--text-sub);
+      margin-bottom: 10px;
+    }
+
+    .sub-box {
+      background-color: #F8F9FA;
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 10px;
+    }
+
+    .sub-box strong {
+      display: block;
+      font-size: 0.93rem;
+      color: var(--text-main);
+      margin-bottom: 4px;
+    }
+
+    .sub-box span {
+      font-size: 0.92rem;
+      color: var(--text-sub);
+    }
+
+    .two-col-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .list-clean {
+      list-style: none;
+      padding-left: 0;
+    }
+
+    .list-clean li {
+      font-size: 0.92rem;
+      color: var(--text-sub);
+      padding: 5px 0 5px 14px;
+      position: relative;
+    }
+
+    .list-clean li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      font-weight: 900;
+      color: var(--text-main);
+    }
+
+    /* 3x3 밈 조합표 */
+    .meme-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin-top: 10px;
+    }
+
+    .meme-table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+      min-width: 310px;
+    }
+
+    .meme-table th,
+    .meme-table td {
+      border: 1px solid var(--border-mid);
+      padding: 10px 6px;
+      text-align: center;
+      vertical-align: middle;
+    }
+
+    .meme-table th {
+      font-size: 0.85rem;
+      font-weight: 800;
+      background-color: #F1F3F5;
+    }
+
+    .meme-cell-top {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-sub);
+      margin-bottom: 3px;
+    }
+
+    .meme-cell-bottom {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .meme-tag {
+      display: inline-block;
+      margin-top: 4px;
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-size: 0.72rem;
+      font-weight: 800;
+    }
+
+    .highlight-row td {
+      background-color: #FFF9DB;
+    }
+
+    /* 12유형 도감 그리드 */
+    .filter-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+
+    .filter-btn {
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border-mid);
+      background: #FFFFFF;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--text-sub);
+    }
+
+    .filter-btn.active {
+      background: #212529;
+      color: #FFFFFF;
+      border-color: #212529;
+    }
+
+    .dex-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .dex-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border-light);
+      border-radius: 16px;
+      padding: 20px 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      cursor: pointer;
+    }
+
+    .dex-card .svg-icon-box {
+      width: 64px;
+      height: 64px;
+      border-radius: 16px;
+      margin-bottom: 10px;
+    }
+
+    .dex-card-name {
+      font-size: 1.15rem;
+      font-weight: 900;
+      margin-top: 6px;
+      margin-bottom: 2px;
+    }
+
+    .dex-card-sub {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .dex-card-desc {
+      font-size: 0.85rem;
+      color: var(--text-sub);
+      line-height: 1.45;
+    }
+
+    /* 푸터 & 법적 안내 */
+    footer {
+      background-color: #FFFFFF;
+      border-top: 1px solid var(--border-light);
+      padding: 24px 16px;
+      margin-top: auto;
+    }
+
+    .footer-inner {
+      max-width: 760px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .footer-link-btn {
+      background: none;
+      border: none;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--text-sub);
+      text-decoration: underline;
+      cursor: pointer;
+    }
+
+    .footer-copy {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* 모달 */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 200;
+      padding: 16px;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: #FFFFFF;
+      border-radius: 16px;
+      max-width: 560px;
+      width: 100%;
+      max-height: 85vh;
+      overflow-y: auto;
+      padding: 24px 20px;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .modal-header h3 {
+      font-size: 1.1rem;
+      font-weight: 800;
+    }
+
+    .modal-close {
+      background: #F1F3F5;
+      border: none;
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .modal-body p {
+      font-size: 0.92rem;
+      color: var(--text-sub);
+      margin-bottom: 10px;
+    }
+
+    /* 반응형 모바일 대응 */
+    @media (max-width: 640px) {
+      .nav-container {
+        flex-direction: column;
+        height: auto;
+        padding: 10px 12px;
+        gap: 8px;
+      }
+
+      .hero-title {
+        font-size: 1.38rem;
+      }
+
+      .faction-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .dex-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+      }
+
+      .two-col-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .question-text {
+        font-size: 1.12rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 상단 탭 메뉴 -->
+  <header>
+    <div class="nav-container">
+      <div class="brand-title">날씨 3파 × 12유형 테스트</div>
+      <nav class="nav-tabs" aria-label="주요 메뉴">
+        <button type="button" class="nav-tab active" data-tab="test">테스트</button>
+        <button type="button" class="nav-tab" data-tab="dex">12유형 도감</button>
+        <button type="button" class="nav-tab" data-tab="meme">밈 조합표</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. 테스트 탭 -->
+    <section id="view-test" class="view-section active">
+      <!-- 시작 안내 화면 -->
+      <div id="screen-intro" class="card center-col">
+        <div class="hero-badges">
+          <span class="pill-badge badge-sun">썬파 · 직진·열정</span>
+          <span class="pill-badge badge-wind">윈파 · 유연·자유</span>
+          <span class="pill-badge badge-mist">미파 · 신중·깊이</span>
+        </div>
+        <h1 class="hero-title">나의 연애·인간관계<br>기상도는 어떤 날씨일까?</h1>
+        <p class="hero-desc">
+          20가지 상황 질문으로 알아보는 나의 연애·관계 스타일!
+          상위 3파(썬파·윈파·미파) 비율부터 12가지 세부 유형 해설과 3×3 관계 밈 궁합까지 한 번에 확인해 보세요.
+        </p>
+        <button type="button" id="btn-start" class="btn-primary">테스트 시작하기 (20문항)</button>
+
+        <div class="faction-grid">
+          <div class="faction-box" style="background: var(--sun-bg); color: var(--sun-badge);">
+            <h3>썬파 (SUN)</h3>
+            <p>꽂히면 직진하고 감정을 숨기지 않는 뜨겁고 솔직한 에너지</p>
+          </div>
+          <div class="faction-box" style="background: var(--wind-bg); color: var(--wind-badge);">
+            <h3>윈파 (WIND)</h3>
+            <p>부담 없이 스며들고 상황에 맞춰 유연하게 어울리는 자유로운 매력</p>
+          </div>
+          <div class="faction-box" style="background: var(--mist-bg); color: var(--mist-badge);">
+            <h3>미파 (MIST)</h3>
+            <p>천천히 마음을 열지만 한 번 신뢰하면 깊고 오래가는 신중한 진국</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 질문 진행 화면 -->
+      <div id="screen-quiz" class="card" style="display: none;">
+        <div class="progress-wrap">
+          <div class="progress-meta">
+            <span id="progress-label">질문 1 / 20</span>
+            <span id="progress-percent">5%</span>
+          </div>
+          <div class="progress-track">
+            <div id="progress-fill" class="progress-fill"></div>
+          </div>
+        </div>
+
+        <div id="question-num" class="question-num">Q1.</div>
+        <h2 id="question-text" class="question-text">질문 내용</h2>
+
+        <div id="options-list" class="options-list"></div>
+
+        <div class="quiz-actions">
+          <button type="button" id="btn-prev" class="btn-secondary">이전</button>
+          <button type="button" id="btn-next" class="btn-primary" disabled>다음</button>
+        </div>
+      </div>
+
+      <!-- 결과 화면 -->
+      <div id="screen-result" style="display: none;">
+        <div id="result-content"></div>
+        <div class="card center-col">
+          <button type="button" id="btn-restart" class="btn-primary">테스트 다시 하기</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. 12유형 도감 탭 -->
+    <section id="view-dex" class="view-section">
+      <div class="card center-col">
+        <h2 style="font-size: 1.35rem; font-weight: 800; margin-bottom: 6px;">날씨 12유형 도감</h2>
+        <p style="font-size: 0.92rem; color: var(--text-sub); margin-bottom: 16px;">
+          카드를 누르면 각 유형의 6단 심층 해설과 관계 궁합표를 바로 확인할 수 있습니다.
+        </p>
+        <div class="filter-bar">
+          <button type="button" class="filter-btn active" data-filter="all">전체 12유형</button>
+          <button type="button" class="filter-btn" data-filter="sun">썬파 (4종)</button>
+          <button type="button" class="filter-btn" data-filter="wind">윈파 (4종)</button>
+          <button type="button" class="filter-btn" data-filter="mist">미파 (4종)</button>
+        </div>
+        <div id="dex-grid" class="dex-grid"></div>
+      </div>
+
+      <div id="dex-detail-area" style="display: none;"></div>
+    </section>
+
+    <!-- 3. 밈 조합표 탭 -->
+    <section id="view-meme" class="view-section">
+      <div class="card">
+        <h2 style="font-size: 1.35rem; font-weight: 800; margin-bottom: 6px; text-align: center;">날씨 3파 × 3파 밈 조합표</h2>
+        <p style="font-size: 0.92rem; color: var(--text-sub); margin-bottom: 18px; text-align: center;">
+          세로줄(나)과 가로줄(상대)이 만났을 때 벌어지는 연애·관계 현실 케미 요약입니다.
+        </p>
+        <div id="standalone-meme-table"></div>
+
+        <div style="margin-top: 22px;">
+          <div class="sub-box">
+            <strong>썬파 × 썬파 (쌍방 노빠꾸 직진)</strong>
+            <span>상대도 노빠꾸, 나도 올인. 썸 시작부터 사귀기까지 속도가 가장 빠르지만, 한 번 부딪히면 화력도 두 배로 큽니다.</span>
+          </div>
+          <div class="sub-box">
+            <strong>썬파 × 윈파 / 윈파 × 썬파 (직진과 밀당의 온도차)</strong>
+            <span>썬파는 진지하게 직진하는데 윈파는 가볍게 농담으로 받아쳐 썬파 혼자 진지해지거나, 윈파 입장에선 썬파가 다짜고짜 다가와 뒷걸음질 치기 쉽습니다.</span>
+          </div>
+          <div class="sub-box">
+            <strong>썬파 × 미파 / 미파 × 썬파 (철벽 붕괴 운명적 끌림)</strong>
+            <span>썬파의 직진 폭격에 미파의 철벽이 무너지며 의외의 운명적 끌림이 발생합니다. 다만 썬파는 미파의 묵묵부답에 급발진하지 않도록 속도 조절이 필요합니다.</span>
+          </div>
+          <div class="sub-box">
+            <strong>윈파 × 윈파 (평화로운 읽씹·안읽씹)</strong>
+            <span>서로 구속하지 않고 쿨해서 트러블은 없지만, 둘 다 먼저 연락을 안 해서 자연스럽게 평화로운 남남이 될 확률이 높습니다.</span>
+          </div>
+          <div class="sub-box">
+            <strong>윈파 × 미파 / 미파 × 윈파 (이상적 힐링 궁합)</strong>
+            <span>윈파의 유쾌한 텐션업에 미파는 속으로 고마워하고, 미파의 은근한 챙김에 윈파가 슬그머니 마음을 여는 가장 편안한 이상적 궁합입니다.</span>
+          </div>
+          <div class="sub-box">
+            <strong>미파 × 미파 (끝없는 눈치싸움)</strong>
+            <span>서로 배려하고 조심하느라 상대도 눈치싸움, 나도 눈치싸움. 한 번 이어지면 가장 오래가지만 시작하기까지 시간이 오래 걸립니다.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 하단 푸터 -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-links">
+        <button type="button" class="footer-link-btn" data-legal="about">서비스 소개</button>
+        <button type="button" class="footer-link-btn" data-legal="disclaimer">면책 조항</button>
+        <button type="button" class="footer-link-btn" data-legal="privacy">개인정보처리방침</button>
+      </div>
+      <p class="footer-copy">© 2026 날씨 3파 × 12유형 연애·인간관계 테스트. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- 법적 안내 모달 -->
+  <div id="legal-modal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="modal-title">안내</h3>
+        <button type="button" id="modal-close" class="modal-close">닫기</button>
+      </div>
+      <div id="modal-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <script>
+    // 1. 상위 3파 컬러 및 기본 메타
+    const FACTIONS = {
+      sun: {
+        key: "sun",
+        name: "썬파",
+        eng: "SUN · 직진·열정",
+        primary: "#FF8A00",
+        secondary: "#FFB800",
+        bg: "#FFF4E6",
+        badge: "#E8590C"
+      },
+      wind: {
+        key: "wind",
+        name: "윈파",
+        eng: "WIND · 유연·자유",
+        primary: "#15AABF",
+        secondary: "#38D9A9",
+        bg: "#E3FAFC",
+        badge: "#0C8599"
+      },
+      mist: {
+        key: "mist",
+        name: "미파",
+        eng: "MIST · 신중·깊이",
+        primary: "#748FFC",
+        secondary: "#9775FA",
+        bg: "#EDF2FF",
+        badge: "#4263EB"
+      }
+    };
+
+    // 2. 12종 고유 SVG 아이콘
+    const TYPE_SVGS = {
+      sun_burn: `<svg width="48" height="48" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+        <path d="M27 6L12 26H24L21 42L36 22H24L27 6Z" fill="#FFB800" stroke="#E8590C" stroke-width="2.5" stroke-linejoin="round"/>
+      </svg>`,
+      sun_shine: `<svg width="48" height="48" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+        <circle cx="24" cy="24" r="10" fill="#FFB800" stroke="#E8590C" stroke-width="2.5"/>
+        <path d="M24 6V10M24 38V42M6 24H10M38 24H42M11.3 11.3L14.1 14.1M33.9 33.9L36.7 36.7M36.7 11.3L33.9 14.1M14.1 33.9L11.3 36.7" stroke="#FF8A00" stroke-width="3" stroke-linecap="round"/>
+      </svg>`,
+      sun_storm: `<svg width="48" height="48" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+        <path d="M10 16C14 11 34 11 38 16" stroke="#E8590C" stroke-width="3" stroke-linecap="round"/>
+        <path d="M13 23C17 19 31 19 35 23" stroke="#FF8A00" stroke-width="3" stroke-linecap="round"/>
+        <path d="M17 30C20 27 28 27 31 30" stroke="#FFB800" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="24" cy="37" r="3" fill="#E8590C"/>
+      </svg>`,
+      sun_flare: `<svg width="48" height="48" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+        <path d="M24 7C24 7 35 17 35 28C35 34.6 30.1 40 24 40C17.9 40 13 34.6 13 28C13 23 16 18.5 18 16.5C18 20 20.5 21.5 20.5 21.5C20.5 16 24 7 24 7Z" fill="#FF8A00" stroke="#E8590C" stroke-width="2.5" stroke-linejoin="round"/>
+        <path d="M24 25C24 25 28 28.5 28 32.5C28 34.9 26.2 37 24 37C21.8 37 20 34.9 20 32.5C20 28.5 24 25 24 25Z" fill="#FFB800"/>
+      </svg>`,
+      wind_breeze: `<svg width="48" height="48" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+        <path d="M8 18H31C34.3 18 37 15.3 37 12C37 9.2 34.8 7 32 7C29.5 7 27.5 8.8 27.1 11.2" stroke="#15AABF" stroke-width="3" stroke-linecap="round"/>
+        <path d="M6 26H37C40.3 26 43 28.7 43 32C43 34.8 40.8 37 38 37C35.5 37 33.5 35.2 33.1 32.8" stroke="#38D9A9" stroke-width="3" stroke-linecap="round"/>
+        <path d="M12 34H26" stroke="#0C8599" stroke-width="3" stroke-linecap="round"/>
+      </svg>`,
+      wind_cloud: `<svg width="48" height="48" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+        <path d="M14 35H35C39.4 35 43 31.4 43 27C43 22.9 39.9 19.5 35.9 19.1C34.5 13.8 29.7 10 24 10C17.4 10 12 15.4 12 22C12 22.4 12 22.8 12.1 23.2C8.6 24.1 6 27.2 6 31C6 33.2 7.8 35 10 35H14Z" fill="#E3FAFC" stroke="#15AABF" stroke-width="2.8" stroke-linejoin="round"/>
+      </svg>`,
+      wind_rainbow: `<svg width="48" height="48" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+        <path d="M8 34C8 22.9 15.2 14 24 14C32.8 14 40 22.9 40 34" stroke="#0C8599" stroke-width="3" stroke-linecap="round"/>
+        <path d="M13 34C13 26.2 17.9 20 24 20C30.1 20 35 26.2 35 34" stroke="#15AABF" stroke-width="3" stroke-linecap="round"/>
+        <path d="M18 34C18 29.6 20.7 26 24 26C27.3 26 30 29.6 30 34" stroke="#38D9A9" stroke-width="3" stroke-linecap="round"/>
+      </svg>`,
+      wind_sky: `<svg width="48" height="48" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+        <circle cx="24" cy="24" r="15" fill="#E3FAFC" stroke="#15AABF" stroke-width="2.5"/>
+        <path d="M24 13L26.2 21.8L35 24L26.2 26.2L24 35L21.8 26.2L13 24L21.8 21.8L24 13Z" fill="#38D9A9" stroke="#0C8599" stroke-width="1.8" stroke-linejoin="round"/>
+      </svg>`,
+      mist_dew: `<svg width="48" height="48" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+        <path d="M24 8C24 8 12 22.5 12 30.5C12 37.1 17.4 42 24 42C30.6 42 36 37.1 36 30.5C36 22.5 24 8 24 8Z" fill="#EDF2FF" stroke="#4263EB" stroke-width="2.8" stroke-linejoin="round"/>
+        <path d="M19 31C19 33.8 21.2 36 24 36" stroke="#748FFC" stroke-width="2.5" stroke-linecap="round"/>
+      </svg>`,
+      mist_moon: `<svg width="48" height="48" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+        <path d="M33 31.5C26.1 31.5 20.5 25.9 20.5 19C20.5 15.4 22 12.1 24.5 9.8C17.2 10.5 11.5 16.7 11.5 24.2C11.5 32.2 18 38.7 26 38.7C31.7 38.7 36.6 35.4 38.9 30.6C37.1 31.2 35.1 31.5 33 31.5Z" fill="#9775FA" stroke="#4263EB" stroke-width="2.5" stroke-linejoin="round"/>
+      </svg>`,
+      mist_lake: `<svg width="48" height="48" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+        <ellipse cx="24" cy="24" rx="16" ry="7" fill="#EDF2FF" stroke="#4263EB" stroke-width="2.5"/>
+        <path d="M11 32C15 34.5 21 34.5 24 32C27 29.5 33 29.5 37 32" stroke="#748FFC" stroke-width="2.6" stroke-linecap="round"/>
+        <path d="M15 38C18 39.8 22 39.8 24 38C26 36.2 30 36.2 33 38" stroke="#9775FA" stroke-width="2.4" stroke-linecap="round"/>
+      </svg>`,
+      mist_fog: `<svg width="48" height="48" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+        <path d="M10 17H34" stroke="#748FFC" stroke-width="3.2" stroke-linecap="round"/>
+        <path d="M14 24H40" stroke="#4263EB" stroke-width="3.2" stroke-linecap="round"/>
+        <path d="M8 31H32" stroke="#9775FA" stroke-width="3.2" stroke-linecap="round"/>
+        <path d="M16 38H36" stroke="#748FFC" stroke-width="3.2" stroke-linecap="round"/>
+      </svg>`
+    };
+
+    // 3. 세부 12유형 데이터 (6단 심층 해설 포함)
+    const TYPES_DATA = [
+      // 썬파 4종
+      {
+        id: "sun_burn",
+        faction: "sun",
+        shortName: "썬번",
+        fullName: "썬 · 번개 / 한낮의 번개",
+        summary: "꽂히면 망설임 없이 바로 직진하는 행동파",
+        overview: "마음이 움직이는 순간 계산기부터 두드리는 법이 없습니다. 좋으면 좋다, 싫으면 싫다 태도가 분명해 주변에서 속내를 추측할 필요가 없는 투명한 사람입니다. 답답한 밀당이나 애매한 여지를 가장 싫어하며, 결심이 서면 누구보다 빠르게 실행으로 옮기는 추진력을 지녔습니다.",
+        loveApproach: "호감이 생기면 먼저 연락하고 약속을 잡으며 직진 시그널을 확실히 보냅니다. 썸 단계를 길게 끌지 않고 명확한 관계 정립을 선호합니다.",
+        loveConflict: "서운하거나 오해가 생기면 그 자리에서 바로 대화로 풀어야 직성이 풀립니다. 다만 감정이 올라온 상태에서 말이 빠르게 나갈 수 있습니다.",
+        socialPos: "모임에서 어색한 침묵을 깨고 분위기를 주도하는 행동대장 역할을 맡습니다. 추진력이 좋아 번개 모임이나 여행 계획을 주도할 때 빛납니다.",
+        strengths: ["눈치 볼 필요 없는 솔직함과 명확한 표현력", "위기나 어색함을 돌파하는 빠른 결단력", "내 사람이라고 느끼면 아낌없이 쏟아붓는 의리"],
+        cautions: ["상대의 마음 속도를 기다리지 못해 급발진할 수 있음", "식었을 때 온도 차이가 커서 상대가 당황할 수 있음"]
+      },
+      {
+        id: "sun_shine",
+        faction: "sun",
+        shortName: "썬샤",
+        fullName: "썬 · 샤인 / 아침 햇살",
+        summary: "밝고 따뜻하게 상대를 녹이는 다정 에너지",
+        overview: "곁에 있는 것만으로도 주변 공기를 따뜻하게 데워주는 긍정 에너지의 소유자입니다. 애정 표현이 풍부하고 리액션이 좋아 상대방에게 '내가 정말 사랑받고 있구나'라는 확신을 줍니다. 사람을 대할 때 진심을 다하며, 사소한 칭찬과 응원을 아끼지 않는 다정한 열정파입니다.",
+        loveApproach: "따뜻한 안부 인사와 칭찬, 적극적인 반응으로 자연스럽게 상대의 마음벽을 녹입니다. 이벤트나 기념일도 정성껏 챙기는 편입니다.",
+        loveConflict: "갈등 상황에서도 상대를 상처 주기보다 먼저 대화로 풀고 화해하려는 의지가 강합니다. 다만 서운함이 쌓이면 눈물이나 감정 표현으로 드러납니다.",
+        socialPos: "누구와 붙여놓아도 금세 웃음꽃을 피우는 사교적 윤활유입니다. 새 멤버나 낯가리는 사람도 소외되지 않도록 먼저 말을 건넵니다.",
+        strengths: ["상대의 자존감을 높여주는 아낌없는 칭찬과 리액션", "진심이 느껴지는 따뜻한 애정 표현", "어두운 분위기도 밝게 바꾸는 긍정적 회복력"],
+        cautions: ["상대 반응이 미지근하면 혼자 상처받고 에너지를 소진할 수 있음", "거절을 어려워해 본인 컨디션을 놓칠 때가 있음"]
+      },
+      {
+        id: "sun_storm",
+        faction: "sun",
+        shortName: "썬스",
+        fullName: "썬 · 스톰 / 열대 폭풍",
+        summary: "감정선도 추진력도 화끈한 몰입 승부사",
+        overview: "한 번 마음을 주면 일상 전체의 우선순위가 그 사람에게 집중되는 강렬한 몰입형입니다. 얕고 가벼운 관계보다 서로의 모든 감정을 솔직하게 나누는 깊은 유대감을 추구합니다. 자기 사람에 대한 보호 본능과 책임감이 강해 어려운 순간에도 앞장서서 지켜주는 든든한 면모가 있습니다.",
+        loveApproach: "확실한 눈빛과 거침없는 행동으로 상대의 시선을 단번에 사로잡습니다. 애매한 태도 대신 확실한 존재감을 각인시킵니다.",
+        loveConflict: "문제가 생기면 회피하지 않고 끝장을 볼 때까지 솔직하게 부딪혀 해결하려 합니다. 뒤끝은 없지만 대화 강도가 세질 수 있습니다.",
+        socialPos: "모임의 중심에서 카리스마 있게 흐름을 이끄는 리더형입니다. 친한 친구들에게는 의리 넘치고 화끈한 해결사로 통합니다.",
+        strengths: ["애매함 없이 온 마음을 다하는 진정성과 몰입도", "내 사람을 끝까지 책임지는 강한 의리", "문제를 회피하지 않고 정면 돌파하는 용기"],
+        cautions: ["감정 기복이나 몰입도가 커서 상대가 숨 쉴 틈을 필요로 할 수 있음", "기대치가 높은 만큼 실망감도 크게 느낄 수 있음"]
+      },
+      {
+        id: "sun_flare",
+        faction: "sun",
+        shortName: "썬플",
+        fullName: "썬 · 플레어 / 노을 불꽃",
+        summary: "평소엔 쿨하다가 결정적일 때 불타는 반전형",
+        overview: "평소에는 자기 일에 집중하며 담백하게 지내다가도, 결정적인 순간이 오면 누구보다 뜨겁게 마음을 불태우는 반전 매력의 소유자입니다. 쓸데없는 감정 소모는 피하지만 진짜 내 사람이라고 확신이 서면 망설임 없이 올인합니다. 쿨함과 열정을 동시에 지녀 상대에게 묘한 긴장감과 설렘을 줍니다.",
+        loveApproach: "초반에는 과하지 않게 호감을 보이다가, 타이밍이 왔다고 느끼면 결정적인 한 방으로 확실하게 마음을 고백합니다.",
+        loveConflict: "작은 일에는 크게 흔들리지 않지만, 핵심적인 신뢰나 선을 넘는 문제에는 단호하게 입장을 밝히고 정리합니다.",
+        socialPos: "평소엔 과묵하거나 쿨한 듯 보이지만, 중요한 순간마다 핵심 아이디어나 결단을 내놓는 실속파 키플레이어입니다.",
+        strengths: ["감정에 휘둘리지 않으면서도 결정적일 때 발휘하는 추진력", "쿨한 매력과 뜨거운 진심이 공존하는 반전 매력", "불필요한 집착 없이 서로의 영역을 존중하는 태도"],
+        cautions: ["평소 표현이 담백해 상대가 마음을 오해할 수 있음", "혼자 판단하고 결정해 버려 상대가 갑작스럽다고 느낄 수 있음"]
+      },
+
+      // 윈파 4종
+      {
+        id: "wind_breeze",
+        faction: "wind",
+        shortName: "윈브",
+        fullName: "윈 · 브리즈 / 산들바람",
+        summary: "부담 없이 자연스럽게 스며드는 편안한 매력",
+        overview: "억지로 텐션을 끌어올리거나 상대를 압박하지 않으면서도 어느새 곁에 자연스럽게 스며드는 유형입니다. 대화할 때 상대의 리듬을 잘 맞춰주어 처음 만난 사람도 금세 경계심을 풀게 만듭니다. 편안하고 부드러운 태도 덕분에 친구에서 연인으로 발전하는 경우가 많습니다.",
+        loveApproach: "거창한 이벤트보다 자연스러운 안부, 가벼운 산책이나 커피 한 잔처럼 부담 없는 접점을 늘려가며 스며듭니다.",
+        loveConflict: "날 선 언쟁을 피하고 한 템포 쉬어간 뒤 부드럽게 이야기를 꺼냅니다. 서로 감정이 상하지 않는 선에서 절충안을 찾습니다.",
+        socialPos: "어느 그룹에 들어가도 모난 데 없이 두루 잘 어울리는 평화주의자입니다. 갈등이 생긴 친구들 사이에서 자연스럽게 중재자 역할을 합니다.",
+        strengths: ["상대에게 심리적 압박을 주지 않는 편안한 분위기", "누구와도 무난하게 호흡을 맞추는 뛰어난 적응력", "일상 속에서 잔잔하게 스며드는 지속력"],
+        cautions: ["너무 친구처럼 편해져서 연애 텐션이 약해질 수 있음", "싫은 소리를 못 해 혼자 속으로 피곤함을 쌓을 수 있음"]
+      },
+      {
+        id: "wind_cloud",
+        faction: "wind",
+        shortName: "윈클",
+        fullName: "윈 · 클라우드 / 뭉게구름",
+        summary: "구속보다 자유로운 호흡을 즐기는 여유파",
+        overview: "연애나 인간관계에서도 각자의 시간과 공간이 반드시 보장되어야 숨통이 트이는 자유로운 영혼입니다. 상대를 통제하려 들지 않는 만큼 본인 역시 간섭받는 것을 싫어합니다. 연락 빈도나 형식에 얽매이지 않고, 만났을 때 즐겁고 쿨한 관계를 가장 이상적으로 여깁니다.",
+        loveApproach: "서로의 일상을 존중하면서 기분 좋은 여운을 남기는 멘트로 자연스럽게 호감을 나눕니다.",
+        loveConflict: "감정이 과열되면 잠시 거리를 두고 각자 머리를 식힌 뒤, 쿨하게 핵심만 정리하고 털어내는 방식을 택합니다.",
+        socialPos: "특정 무리에 얽매이지 않고 여기저기 자유롭게 오가며 재미있는 소식과 새로운 관점을 가져다주는 자유인입니다.",
+        strengths: ["상대를 구속하거나 집착하지 않는 쿨하고 성숙한 태도", "사소한 일에 일희일비하지 않는 여유로움", "서로의 개인 시간과 성장을 존중하는 가치관"],
+        cautions: ["연락 텀이 길어 상대에게 무관심하다는 오해를 살 수 있음", "진지한 대화가 필요한 순간에도 가볍게 넘기려 할 수 있음"]
+      },
+      {
+        id: "wind_rainbow",
+        faction: "wind",
+        shortName: "윈레",
+        fullName: "윈 · 레인보우 / 무지개",
+        summary: "센스 있게 분위기를 살리는 티키타카 장인",
+        overview: "눈치가 빠르고 유머 감각이 뛰어나 대화의 맥락을 짚어내는 센스가 탁월합니다. 상대의 말에 재치 있게 받아치며 티키타카를 이어가는 능력이 좋아 함께 있으면 시간 가는 줄 모르게 만듭니다. 지루한 일상에 다채로운 재미와 설렘을 불어넣는 매력적인 소통가입니다.",
+        loveApproach: "재치 있는 농담과 센스 있는 칭찬, 밀당인 듯 아닌 듯한 설렘 포인트로 상대의 호기심을 자극합니다.",
+        loveConflict: "무거운 분위기를 유머나 가벼운 전환으로 풀어내려 노력하며, 대화가 막히지 않도록 유연하게 소통합니다.",
+        socialPos: "모임의 웃음 타율을 책임지는 센스 만점 분위기 메이커입니다. 어색한 자리에서도 적절한 화제를 던져 모두를 웃게 만듭니다.",
+        strengths: ["대화를 지루할 틈 없게 만드는 탁월한 티키타카 센스", "상대의 기분 변화를 빠르게 캐치하는 눈치", "관계에 활력과 즐거움을 불어넣는 다채로운 매력"],
+        cautions: ["가벼워 보이거나 진심이 덜 느껴진다는 인상을 줄 수 있음", "분위기를 맞추느라 정작 본인의 진지한 속마음을 숨길 때가 있음"]
+      },
+      {
+        id: "wind_sky",
+        faction: "wind",
+        shortName: "윈스",
+        fullName: "윈 · 스카이 / 맑은 하늘",
+        summary: "뒤끝 없이 쿨하고 솔직하게 어울리는 관계형",
+        overview: "속으로 꿍하게 담아두는 법이 없고, 담백하고 맑은 에너지를 지닌 유형입니다. 사람을 편견 없이 대하며, 좋은 점은 솔직하게 인정하고 안 맞는 부분은 깔끔하게 존중합니다. 감정 소모적인 밀당이나 복잡한 신경전을 피하고 건강한 파트너십 같은 관계를 선호합니다.",
+        loveApproach: "과한 포장 없이 솔직담백하게 호감을 표현하며, 함께 취미나 일상을 공유하는 친구 같은 연애를 지향합니다.",
+        loveConflict: "서운한 점은 감정적으로 비난하지 않고 담백하게 짚고 넘어간 뒤, 해결되면 뒤끝 없이 깔끔하게 잊습니다.",
+        socialPos: "누구에게나 공정하고 편견 없이 대하는 쿨한 동료이자 친구입니다. 뒷말이 없어 주변 사람들이 편하게 속마음을 털어놓습니다.",
+        strengths: ["감정 싸움이나 뒤끝이 없는 깔끔하고 건강한 소통", "편견 없이 상대를 있는 그대로 존중하는 개방성", "위기 상황에서도 당황하지 않고 유연하게 대처하는 침착함"],
+        cautions: ["로맨틱한 무드나 세심한 감정 케어가 다소 부족하게 느껴질 수 있음", "쿨하게 넘기는 태도가 상대에겐 냉정함으로 비칠 수 있음"]
+      },
+
+      // 미파 4종
+      {
+        id: "mist_dew",
+        faction: "mist",
+        shortName: "미듀",
+        fullName: "미 · 듀 / 새벽 이슬",
+        summary: "조용히 기억했다가 세심하게 챙기는 배려파",
+        overview: "겉으로 요란하게 생색내지 않지만, 상대가 지나가듯 흘린 말이나 취향을 조용히 기억해 두었다가 꼭 필요한 순간에 챙겨주는 섬세한 유형입니다. 말보다 행동과 디테일로 진심을 증명하며, 한 번 마음을 주면 상대의 작은 컨디션 변화까지 세심하게 살핍니다.",
+        loveApproach: "화려한 말솜씨 대신 상대가 좋아하던 간식, 피곤할 때 건네는 따뜻한 한마디처럼 디테일한 배려로 마음을 전합니다.",
+        loveConflict: "상대가 상처받을까 봐 말을 고르고 또 고른 뒤 차분하게 대화를 청합니다. 감정이 가라앉은 뒤 진심을 전달합니다.",
+        socialPos: "모임의 뒤편에서 필요한 물건이나 일정, 소외된 사람을 묵묵히 챙기는 숨은 조력자입니다. 디테일한 배려로 깊은 신뢰를 얻습니다.",
+        strengths: ["사소한 말과 취향까지 기억하는 놀라운 관찰력과 배려", "생색내지 않고 묵묵히 챙기는 진정성", "상대의 감정을 세심하게 헤아리는 높은 공감 능력"],
+        cautions: ["혼자 속으로 배려하고 서운함을 삭이다가 지칠 수 있음", "표현이 조심스러워 상대가 호감을 눈치채는 데 시간이 걸림"]
+      },
+      {
+        id: "mist_moon",
+        faction: "mist",
+        shortName: "미문",
+        fullName: "미 · 문 / 은은한 달빛",
+        summary: "묵묵히 곁을 지키며 깊은 신뢰를 주는 타입",
+        overview: "초반에는 말수가 적고 조용해 보이지만, 시간이 지날수록 한결같은 태도로 깊은 신뢰를 쌓아가는 유형입니다. 화려한 불꽃처럼 금방 타오르고 식는 관계보다, 밤하늘의 달빛처럼 변함없이 곁을 비춰주는 깊은 유대감을 소중히 여깁니다.",
+        loveApproach: "서두르지 않고 상대의 보폭에 맞추며, 언제든 기댈 수 있는 안정적이고 일관된 태도로 믿음을 줍니다.",
+        loveConflict: "충동적으로 반응하지 않고 충분히 생각한 뒤, 관계가 더 단단해지는 방향으로 진중하게 대화를 나눕니다.",
+        socialPos: "여럿이 떠드는 자리보다 한두 사람과 밤새 깊은 속마음을 나눌 때 진가가 드러나는 진국 상담가입니다.",
+        strengths: ["시간이 지나도 변치 않는 한결같음과 깊은 신뢰감", "상대의 이야기를 끝까지 경청해 주는 진중한 태도", "내면이 단단해 쉽게 흔들리지 않는 안정감"],
+        cautions: ["마음을 열기까지 시간이 오래 걸려 철벽처럼 보일 수 있음", "속마음을 너무 아껴 상대가 답답함을 느낄 수 있음"]
+      },
+      {
+        id: "mist_lake",
+        faction: "mist",
+        shortName: "미레",
+        fullName: "미 · 레이크 / 잔잔한 호수",
+        summary: "감정 기복이 적고 안정감을 주는 버팀목형",
+        overview: "어떤 상황에서도 쉽게 요동치지 않고 잔잔한 호수처럼 평온함을 유지하는 유형입니다. 감정의 롤러코스터를 싫어하며, 서로에게 가장 안전하고 편안한 안식처가 되어주는 관계를 지향합니다. 상대가 불안해할 때도 차분하게 중심을 잡아주는 든든한 버팀목입니다.",
+        loveApproach: "과장된 밀당 없이 차분하고 진실된 태도로 다가가며, 일상의 평온함을 함께 나눌 수 있는 사람인지 신중히 살핍니다.",
+        loveConflict: "감정이 격해지면 잠시 침묵하며 마음을 가라앉힌 뒤, 논리적이고 차분한 어조로 오해를 풀어갑니다.",
+        socialPos: "모임에서 과열된 분위기를 차분하게 가라앉히고 중심을 잡아주는 믿음직한 어른스러운 존재입니다.",
+        strengths: ["감정 기복이 적어 관계에 주는 최고의 심리적 안정감", "갈등 상황에서도 이성을 잃지 않는 차분한 해결력", "오래 만날수록 편안하고 깊어지는 성숙한 매력"],
+        cautions: ["감정 표현이 절제되어 있어 텐션이 낮아 보일 수 있음", "변화나 새로운 시도에 보수적이어서 루틴에 머물 수 있음"]
+      },
+      {
+        id: "mist_fog",
+        faction: "mist",
+        shortName: "미포",
+        fullName: "미 · 포그 / 새벽 안개",
+        summary: "천천히 마음을 열지만 한 번 열면 깊은 진국",
+        overview: "첫인상은 신비롭고 조심스러워 속을 알기 어렵지만, 한 번 마음의 문을 열고 신뢰를 허락하면 누구보다 깊고 진한 애정을 보여주는 유형입니다. 인간관계의 양보다 질을 중시하며, 가벼운 스몰토크보다 가치관과 내면이 통하는 진짜 인연을 찾습니다.",
+        loveApproach: "멀리서 상대를 오래 관찰하며 진심을 확인한 뒤, 확신이 들면 조용하지만 깊게 마음을 내어줍니다.",
+        loveConflict: "서운함이 생기면 혼자만의 동굴에서 생각을 정리하는 시간이 꼭 필요하며, 정리가 끝나면 진심을 담아 대화합니다.",
+        socialPos: "처음엔 조용히 관찰하는 포지션이지만, 한 번 친해진 소수의 지인에게는 비밀까지 털어놓는 둘도 없는 단짝이 됩니다.",
+        strengths: ["가벼운 관계에 흔들리지 않는 깊은 진정성과 충실함", "사람의 본질을 꿰뚫어 보는 신중한 통찰력", "내 사람에게는 한없이 따뜻하고 깊은 헌신"],
+        cautions: ["초반 경계심이 강해 좋은 인연을 놓칠 수 있음", "혼자 생각하고 결론 내리는 습관 때문에 오해가 생길 수 있음"]
+      }
+    ];
+
+    // 4. 3x3 밈 조합표 데이터
+    const MEME_MATRIX = {
+      sun: {
+        sun: { top: "상대: 노빠꾸", bottom: "나: 올인", tag: "초고속 직진", color: "#E8590C", bg: "#FFF4E6" },
+        wind: { top: "상대: 밀당고수", bottom: "나: 혼자진지", tag: "온도차 주의", color: "#495057", bg: "#F1F3F5" },
+        mist: { top: "상대: 묵묵부답", bottom: "나: 급발진", tag: "속도 조절", color: "#495057", bg: "#F1F3F5" }
+      },
+      wind: {
+        sun: { top: "상대: 다짜고짜", bottom: "나: 뒷걸음질", tag: "부담 경계", color: "#495057", bg: "#F1F3F5" },
+        wind: { top: "상대: 읽씹장인", bottom: "나: 안읽씹", tag: "평화·남남", color: "#0C8599", bg: "#E3FAFC" },
+        mist: { top: "상대: 은근챙김", bottom: "나: 슬그머니", tag: "이상적 궁합", color: "#0C8599", bg: "#E3FAFC" }
+      },
+      mist: {
+        sun: { top: "상대: 직진폭격", bottom: "나: 철벽붕괴", tag: "운명적 끌림", color: "#4263EB", bg: "#EDF2FF" },
+        wind: { top: "상대: 텐션업", bottom: "나: 속으로감사", tag: "힐링 케미", color: "#4263EB", bg: "#EDF2FF" },
+        mist: { top: "상대: 눈치싸움", bottom: "나: 눈치싸움", tag: "장기전 돌입", color: "#495057", bg: "#F1F3F5" }
+      }
+    };
+
+    // 5. 20문항 원문 데이터 (각 문항에 세부 유형 가중치 subTag 부여하여 12종 모두 고르게 도출)
+    const RAW_QUESTIONS = [
+      {
+        id: 1,
+        text: "여럿이 모인 자리에서 내 포지션에 가까운 쪽은?",
+        options: [
+          { text: "분위기를 이끌고 리액션을 크게 주도한다.", faction: "sun", subIdx: 1 },
+          { text: "이리저리 오가며 웃음 포인트를 만든다.", faction: "wind", subIdx: 2 },
+          { text: "말수는 적어도 한두 사람과 깊게 이야기한다.", faction: "mist", subIdx: 1 }
+        ]
+      },
+      {
+        id: 2,
+        text: "상대방의 답장이 평소보다 반나절 이상 늦을 때?",
+        options: [
+          { text: "\"무슨 일 있나?\" 궁금해서 마음이 먼저 앞선다.", faction: "sun", subIdx: 0 },
+          { text: "\"바쁘겠지 뭐\" 하고 내 할 일 하면서 기다린다.", faction: "wind", subIdx: 1 },
+          { text: "혹시 내가 실수했나? 혼자 속으로 생각 정리한다.", faction: "mist", subIdx: 3 }
+        ]
+      },
+      {
+        id: 3,
+        text: "마음이 식거나 정리가 될 때 나타나는 특징은?",
+        options: [
+          { text: "표현과 에너지가 눈에 띄게 확 줄어든다.", faction: "sun", subIdx: 3 },
+          { text: "연락이 뜸해지고 자연스럽게 멀어진다.", faction: "wind", subIdx: 1 },
+          { text: "겉으론 티가 안 나도 마음속으로 이미 선을 긋는다.", faction: "mist", subIdx: 2 }
+        ]
+      },
+      {
+        id: 4,
+        text: "호감 가는 사람이 생겼을 때 나의 첫 움직임은?",
+        options: [
+          { text: "뜸 들이지 않고 먼저 다가가 티를 낸다.", faction: "sun", subIdx: 0 },
+          { text: "가볍게 농담 던지며 자연스럽게 친해진다.", faction: "wind", subIdx: 0 },
+          { text: "멀리서 지켜보며 상대 신호를 먼저 살핀다.", faction: "mist", subIdx: 3 }
+        ]
+      },
+      {
+        id: 5,
+        text: "주변 사람이 고민을 털어놓을 때 나의 반응은?",
+        options: [
+          { text: "\"당장 이렇게 해!\" 하며 해결책을 같이 찾는다.", faction: "sun", subIdx: 2 },
+          { text: "\"에이 별일 아냐~\" 하며 기분을 풀어준다.", faction: "wind", subIdx: 2 },
+          { text: "끝까지 들어주고 조용히 공감해 준다.", faction: "mist", subIdx: 1 }
+        ]
+      },
+      {
+        id: 6,
+        text: "관계에서 서운한 점이 생겼을 때 나의 태도는?",
+        options: [
+          { text: "그 자리에서 솔직하게 바로 털어놓는 편이다.", faction: "sun", subIdx: 0 },
+          { text: "크게 얽매이지 않고 유쾌하게 넘기려 한다.", faction: "wind", subIdx: 3 },
+          { text: "삭이다가 마음이 충분히 정리된 뒤에 조심스레 말한다.", faction: "mist", subIdx: 0 }
+        ]
+      },
+      {
+        id: 7,
+        text: "새로운 모임이나 낯선 사람들과 있을 때?",
+        options: [
+          { text: "먼저 말 걸고 금방 친해지는 편이다.", faction: "sun", subIdx: 1 },
+          { text: "눈치껏 섞이면서 편한 사람들과 어울린다.", faction: "wind", subIdx: 0 },
+          { text: "처음엔 조용히 관찰하다가 천천히 마음을 연다.", faction: "mist", subIdx: 3 }
+        ]
+      },
+      {
+        id: 8,
+        text: "썸 타는 분위기에서 결정적인 한 방을 날릴 때는?",
+        options: [
+          { text: "확실하게 마음을 표현하고 직진한다.", faction: "sun", subIdx: 3 },
+          { text: "여운 남기는 멘트로 설렘만 슬쩍 띄운다.", faction: "wind", subIdx: 2 },
+          { text: "상대가 먼저 확신을 줄 때까지 천천히 다가간다.", faction: "mist", subIdx: 2 }
+        ]
+      },
+      {
+        id: 9,
+        text: "친구나 지인들에게 나는 어떤 사람으로 불릴까?",
+        options: [
+          { text: "추진력 있고 화끈한 행동파", faction: "sun", subIdx: 2 },
+          { text: "어디서든 잘 어울리는 분위기 메이커", faction: "wind", subIdx: 0 },
+          { text: "속이 깊고 믿음직한 조용한 실력파", faction: "mist", subIdx: 1 }
+        ]
+      },
+      {
+        id: 10,
+        text: "상대가 갑자기 거리를 두는 것 같을 때?",
+        options: [
+          { text: "이유를 물어보거나 정면 돌파하려 한다.", faction: "sun", subIdx: 2 },
+          { text: "나도 한 발 물러서서 흐름을 지켜본다.", faction: "wind", subIdx: 3 },
+          { text: "조용히 혼자만의 시간을 가지며 마음을 추스른다.", faction: "mist", subIdx: 2 }
+        ]
+      },
+      {
+        id: 11,
+        text: "연인이나 가까운 친구에게 깜짝 이벤트·선물을 할 때?",
+        options: [
+          { text: "티 나더라도 확실하고 크게 준비한다.", faction: "sun", subIdx: 1 },
+          { text: "가볍고 센스 있는 한마디·간식 정도로 툭 던진다.", faction: "wind", subIdx: 2 },
+          { text: "평소에 흘린 말을 기억했다가 꼭 필요한 걸 챙긴다.", faction: "mist", subIdx: 0 }
+        ]
+      },
+      {
+        id: 12,
+        text: "연애할 때 가장 중요하게 느끼는 온도는?",
+        options: [
+          { text: "뜨겁고 확실한 애정 표현과 몰입감", faction: "sun", subIdx: 2 },
+          { text: "서로의 자유와 숨통이 트이는 편안함", faction: "wind", subIdx: 1 },
+          { text: "오래가도 변치 않는 신뢰와 깊은 안정감", faction: "mist", subIdx: 2 }
+        ]
+      },
+      {
+        id: 13,
+        text: "갈등이나 다툼이 생겼을 때 해결 스타일은?",
+        options: [
+          { text: "빨리 풀고 끝내야 직성이 풀린다.", faction: "sun", subIdx: 0 },
+          { text: "한 템포 식히고 가볍게 풀려고 한다.", faction: "wind", subIdx: 3 },
+          { text: "감정이 가라앉을 때까지 시간이 꼭 필요하다.", faction: "mist", subIdx: 2 }
+        ]
+      },
+      {
+        id: 14,
+        text: "마음에 드는 상대와 단둘이 대화할 때 흐름은?",
+        options: [
+          { text: "내가 화제를 던지고 분위기를 끌고 간다.", faction: "sun", subIdx: 1 },
+          { text: "상대 말에 맞장구치며 티키타카를 이어간다.", faction: "wind", subIdx: 0 },
+          { text: "듣는 비중이 높고 핵심만 차분히 말한다.", faction: "mist", subIdx: 1 }
+        ]
+      },
+      {
+        id: 15,
+        text: "인간관계에서 '이 사람과는 안 맞는다' 싶을 때는?",
+        options: [
+          { text: "태도나 말이 선을 넘을 때 바로 느껴진다.", faction: "sun", subIdx: 3 },
+          { text: "대화 결이 안 맞고 피곤할 때 슬슬 거리를 둔다.", faction: "wind", subIdx: 1 },
+          { text: "신뢰가 깨지거나 속내를 감출 때 마음이 닫힌다.", faction: "mist", subIdx: 3 }
+        ]
+      },
+      {
+        id: 16,
+        text: "상대가 내게 호감을 표현할 때 가장 끌리는 방식은?",
+        options: [
+          { text: "망설임 없는 직진과 적극적인 행동", faction: "sun", subIdx: 0 },
+          { text: "센스 있는 칭찬과 자연스러운 스킨십·농담", faction: "wind", subIdx: 2 },
+          { text: "말없이 챙겨주는 세심함과 일관된 태도", faction: "mist", subIdx: 0 }
+        ]
+      },
+      {
+        id: 17,
+        text: "약속 잡을 때 나의 스타일은?",
+        options: [
+          { text: "날짜·장소까지 바로 정하고 리드한다.", faction: "sun", subIdx: 0 },
+          { text: "그때 기분과 흐름에 맞춰 유연하게 잡는다.", faction: "wind", subIdx: 1 },
+          { text: "상대 일정과 컨디션을 먼저 배려해 맞춘다.", faction: "mist", subIdx: 0 }
+        ]
+      },
+      {
+        id: 18,
+        text: "내 감정 표현의 강도를 날씨에 비유한다면?",
+        options: [
+          { text: "숨길 수 없이 확 드러나는 햇살·번개", faction: "sun", subIdx: 1 },
+          { text: "상황에 따라 바뀌는 바람·구름", faction: "wind", subIdx: 3 },
+          { text: "쉽게 걷히지 않는 안개·잔물결", faction: "mist", subIdx: 3 }
+        ]
+      },
+      {
+        id: 19,
+        text: "누군가 나에게 \"너 진짜 연애/관계할 때 이렇다\"라고 할 말은?",
+        options: [
+          { text: "\"좋아하는 티가 얼굴에 다 써 있어.\"", faction: "sun", subIdx: 1 },
+          { text: "\"밀당 고수 같다가도 은근 쿨해.\"", faction: "wind", subIdx: 3 },
+          { text: "\"처음엔 어려운데 한 번 깊어지면 진짜야.\"", faction: "mist", subIdx: 3 }
+        ]
+      },
+      {
+        id: 20,
+        text: "이 테스트 결과를 본 친구가 \"인정, 딱 너네\" 할 포인트는?",
+        options: [
+          { text: "꽂히면 앞뒤 안 재는 직진력", faction: "sun", subIdx: 3 },
+          { text: "눈치 빠르고 유연한 대처력", faction: "wind", subIdx: 0 },
+          { text: "한 번 마음 주면 깊고 오래가는 진국 면모", faction: "mist", subIdx: 1 }
+        ]
+      }
+    ];
+
+    // 법적 안내 모달 콘텐츠 (애드센스 심사 대비)
+    const LEGAL_CONTENT = {
+      about: {
+        title: "서비스 소개",
+        html: `
+          <p><strong>날씨 3파 × 12유형 연애·인간관계 테스트</strong>는 일상 속 다양한 대인관계와 연애 상황을 날씨의 기류(썬파·윈파·미파)에 비유해 자신의 소통 스타일을 돌아볼 수 있도록 제작된 심리·관계 콘텐츠입니다.</p>
+          <p>20가지 일상 시나리오 문항을 통해 나의 주된 관계 에너지 비율을 확인하고, 12가지 세부 유형별 강점과 주의 포인트, 그리고 3×3 관계 궁합표를 통해 타인과의 다름을 유쾌하게 이해할 수 있습니다.</p>
+        `
+      },
+      disclaimer: {
+        title: "면책 조항",
+        html: `
+          <p>본 테스트에서 제공하는 유형 분류 및 해설 결과는 자기이해와 흥미, 대인관계 소통의 참고 자료로 제공되는 엔터테인먼트 콘텐츠입니다.</p>
+          <p>어떠한 경우에도 전문적인 의학적·심리학적 진단이나 상담, 치료를 대체하지 않으며, 결과 해석에 따른 개인의 판단 및 행동에 대해 서비스 제공자는 법적 책임을 지지 않습니다.</p>
+        `
+      },
+      privacy: {
+        title: "개인정보처리방침",
+        html: `
+          <p><strong>1. 개인정보의 수집 및 저장:</strong> 본 서비스는 별도의 회원가입 절차나 서버 데이터베이스를 운영하지 않으며, 사용자가 선택한 테스트 응답 및 결과 데이터는 사용자의 웹 브라우저 내에서만 일시적으로 처리됩니다.</p>
+          <p><strong>2. 쿠키 및 광고 안내:</strong> 서비스 운영 및 품질 개선을 위해 추후 Google AdSense 등 제3자 광고 서비스가 게재될 수 있으며, 이 과정에서 맞춤형 광고 제공을 위해 브라우저 쿠키(Cookie)가 사용될 수 있습니다. 사용자는 브라우저 설정을 통해 쿠키 저장을 거부하거나 삭제할 수 있습니다.</p>
+        `
+      }
+    };
+
+    // 상태 변수
+    let shuffledQuestions = [];
+    let currentIdx = 0;
+    let userAnswers = []; // 각 문항에서 선택한 option 객체 저장
+
+    // 유틸: 피셔-예이츠 셔플
+    function shuffleArray(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    // 탭 전환
+    const navTabs = document.querySelectorAll(".nav-tab");
+    const viewSections = document.querySelectorAll(".view-section");
+
+    function switchTab(tabName) {
+      navTabs.forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.tab === tabName);
+      });
+      viewSections.forEach((sec) => {
+        sec.classList.toggle("active", sec.id === `view-${tabName}`);
+      });
+      window.scrollTo(0, 0);
+    }
+
+    navTabs.forEach((btn) => {
+      btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+    });
+
+    // 테스트 시작 및 초기화
+    function startTest() {
+      shuffledQuestions = shuffleArray(RAW_QUESTIONS).map((q) => ({
+        ...q,
+        options: shuffleArray(q.options)
+      }));
+      currentIdx = 0;
+      userAnswers = new Array(shuffledQuestions.length).fill(null);
+
+      document.getElementById("screen-intro").style.display = "none";
+      document.getElementById("screen-result").style.display = "none";
+      document.getElementById("screen-quiz").style.display = "block";
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      const total = shuffledQuestions.length;
+      const q = shuffledQuestions[currentIdx];
+      const pct = Math.round(((currentIdx + 1) / total) * 100);
+
+      document.getElementById("progress-label").textContent = `질문 ${currentIdx + 1} / ${total}`;
+      document.getElementById("progress-percent").textContent = `${pct}%`;
+      document.getElementById("progress-fill").style.width = `${pct}%`;
+      document.getElementById("question-num").textContent = `Q${currentIdx + 1}.`;
+      document.getElementById("question-text").textContent = q.text;
+
+      const optionsList = document.getElementById("options-list");
+      optionsList.innerHTML = "";
+
+      q.options.forEach((opt, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "option-btn";
+        btn.textContent = opt.text;
+
+        if (userAnswers[currentIdx] && userAnswers[currentIdx].text === opt.text) {
+          btn.classList.add("selected");
+        }
+
+        btn.addEventListener("click", () => {
+          userAnswers[currentIdx] = opt;
+          document.querySelectorAll(".option-btn").forEach((b) => b.classList.remove("selected"));
+          btn.classList.add("selected");
+          document.getElementById("btn-next").disabled = false;
+        });
+
+        optionsList.appendChild(btn);
+      });
+
+      const prevBtn = document.getElementById("btn-prev");
+      prevBtn.style.visibility = currentIdx === 0 ? "hidden" : "visible";
+
+      const nextBtn = document.getElementById("btn-next");
+      nextBtn.textContent = currentIdx === total - 1 ? "결과 보기" : "다음";
+      nextBtn.disabled = !userAnswers[currentIdx];
+    }
+
+    document.getElementById("btn-start").addEventListener("click", startTest);
+    document.getElementById("btn-restart").addEventListener("click", startTest);
+
+    document.getElementById("btn-prev").addEventListener("click", () => {
+      if (currentIdx > 0) {
+        currentIdx--;
+        renderQuestion();
+      }
+    });
+
+    document.getElementById("btn-next").addEventListener("click", () => {
+      if (!userAnswers[currentIdx]) return;
+      if (currentIdx < shuffledQuestions.length - 1) {
+        currentIdx++;
+        renderQuestion();
+      } else {
+        calculateAndShowResult();
+      }
+    });
+
+    // 점수 합산 및 12유형 판별 로직
+    function calculateAndShowResult() {
+      const counts = { sun: 0, wind: 0, mist: 0 };
+      const subScores = {
+        sun: [0, 0, 0, 0],
+        wind: [0, 0, 0, 0],
+        mist: [0, 0, 0, 0]
+      };
+
+      userAnswers.forEach((ans, index) => {
+        counts[ans.faction] += 1;
+        // 문항 가중치 + 구간(초반/중반/후반) 보정으로 4개 세부 유형 모두 균형 있게 도출
+        const phaseBonus = index < 7 ? 0.35 : index < 14 ? 0.25 : 0.15;
+        subScores[ans.faction][ans.subIdx] += 1 + phaseBonus;
+      });
+
+      // 1위 상위 그룹 결정 (동점 시 마지막 선택 기준 우선)
+      let topFaction = "sun";
+      let maxCount = -1;
+      ["sun", "wind", "mist"].forEach((f) => {
+        if (counts[f] > maxCount) {
+          maxCount = counts[f];
+          topFaction = f;
+        }
+      });
+
+      // 해당 그룹 내 세부 4유형 중 최고점 인덱스 결정
+      const arr = subScores[topFaction];
+      let bestSubIdx = 0;
+      for (let i = 1; i < 4; i++) {
+        if (arr[i] > arr[bestSubIdx]) {
+          bestSubIdx = i;
+        }
+      }
+
+      const factionTypes = TYPES_DATA.filter((t) => t.faction === topFaction);
+      const matchedType = factionTypes[bestSubIdx];
+
+      const total = userAnswers.length;
+      const ratios = {
+        sun: Math.round((counts.sun / total) * 100),
+        wind: Math.round((counts.wind / total) * 100),
+        mist: Math.round((counts.mist / total) * 100)
+      };
+      // 반올림 합계 100% 보정
+      const diff = 100 - (ratios.sun + ratios.wind + ratios.mist);
+      ratios[topFaction] += diff;
+
+      document.getElementById("screen-quiz").style.display = "none";
+      const resultScreen = document.getElementById("screen-result");
+      resultScreen.style.display = "block";
+      document.getElementById("result-content").innerHTML = buildSixStageDetailHTML(matchedType, ratios);
+      window.scrollTo(0, 0);
+    }
+
+    // 3x3 밈 조합표 HTML 생성 (highlightFaction이 있으면 해당 행 강조)
+    function buildMemeTableHTML(highlightFaction = null) {
+      const order = ["sun", "wind", "mist"];
+      const headers = order
+        .map((f) => {
+          const fc = FACTIONS[f];
+          return `<th style="background:${fc.bg}; color:${fc.badge};">상대: ${fc.name}</th>`;
+        })
+        .join("");
+
+      const rows = order
+        .map((myF) => {
+          const myFc = FACTIONS[myF];
+          const isHighlight = highlightFaction === myF;
+          const cells = order
+            .map((oppF) => {
+              const cell = MEME_MATRIX[myF][oppF];
+              return `
+                <td>
+                  <span class="meme-cell-top">${cell.top}</span>
+                  <span class="meme-cell-bottom">${cell.bottom}</span>
+                  <span class="meme-tag" style="background:${cell.bg}; color:${cell.color};">${cell.tag}</span>
+                </td>
+              `;
+            })
+            .join("");
+
+          return `
+            <tr class="${isHighlight ? "highlight-row" : ""}">
+              <th style="background:${myFc.bg}; color:${myFc.badge};">나: ${myFc.name}${isHighlight ? " ★" : ""}</th>
+              ${cells}
+            </tr>
+          `;
+        })
+        .join("");
+
+      return `
+        <div class="meme-table-wrap">
+          <table class="meme-table">
+            <thead>
+              <tr>
+                <th>구분</th>
+                ${headers}
+              </tr>
+            </thead>
+            <tbody>
+              ${rows}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    // 6단 심층 결과 해설 HTML 생성 (테스트 결과 & 도감 상세 공용)
+    function buildSixStageDetailHTML(typeObj, ratios = null) {
+      const fc = FACTIONS[typeObj.faction];
+      const svg = TYPE_SVGS[typeObj.id];
+
+      const ratioHTML = ratios
+        ? `
+          <div class="ratio-section">
+            <div class="ratio-title">나의 날씨 3파 에너지 비율</div>
+            ${["sun", "wind", "mist"]
+              .map((key) => {
+                const f = FACTIONS[key];
+                return `
+                  <div class="ratio-row">
+                    <div class="ratio-label-line" style="color:${f.badge};">
+                      <span>${f.name} (${f.eng.split("·")[1].trim()})</span>
+                      <span>${ratios[key]}%</span>
+                    </div>
+                    <div class="ratio-bar-bg">
+                      <div class="ratio-bar-fill" style="width:${ratios[key]}%; background:${f.primary};"></div>
+                    </div>
+                  </div>
+                `;
+              })
+              .join("")}
+          </div>
+        `
+        : "";
+
+      return `
+        <!-- ① 유형 타이틀 & 3파 비율 바 -->
+        <div class="result-hero center-col" style="background-color: ${fc.bg};">
+          <div class="svg-icon-box">${svg}</div>
+          <span class="pill-badge" style="background:#FFFFFF; color:${fc.badge};">${fc.name} (${fc.eng})</span>
+          <div class="result-code" style="color:${fc.badge};">${typeObj.shortName}</div>
+          <div class="result-subtitle">${typeObj.fullName}</div>
+          <p class="result-one-liner">"${typeObj.summary}"</p>
+          ${ratioHTML}
+        </div>
+
+        <!-- ② 전체 성향 총평 -->
+        <div class="card detail-block">
+          <h3><span style="color:${fc.badge};">02</span> 전체 성향 총평</h3>
+          <p>${typeObj.overview}</p>
+        </div>
+
+        <!-- ③ 연애 & 썸 백서 -->
+        <div class="card detail-block">
+          <h3><span style="color:${fc.badge};">03</span> 연애 & 썸 백서</h3>
+          <div class="sub-box">
+            <strong>호감 표시 방식</strong>
+            <span>${typeObj.loveApproach}</span>
+          </div>
+          <div class="sub-box" style="margin-bottom:0;">
+            <strong>갈등 & 서운함 대처법</strong>
+            <span>${typeObj.loveConflict}</span>
+          </div>
+        </div>
+
+        <!-- ④ 인간관계 & 모임 포지션 -->
+        <div class="card detail-block">
+          <h3><span style="color:${fc.badge};">04</span> 인간관계 & 모임 포지션</h3>
+          <p style="margin-bottom:0;">${typeObj.socialPos}</p>
+        </div>
+
+        <!-- ⑤ 강점 & 관계 주의보 -->
+        <div class="card detail-block">
+          <h3><span style="color:${fc.badge};">05</span> 강점 & 관계 주의보</h3>
+          <div class="two-col-grid">
+            <div class="sub-box" style="margin-bottom:0;">
+              <strong style="color:${fc.badge};">핵심 강점</strong>
+              <ul class="list-clean">
+                ${typeObj.strengths.map((s) => `<li>${s}</li>`).join("")}
+              </ul>
+            </div>
+            <div class="sub-box" style="margin-bottom:0;">
+              <strong>관계 주의보</strong>
+              <ul class="list-clean">
+                ${typeObj.cautions.map((c) => `<li>${c}</li>`).join("")}
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- ⑥ 3x3 대각선 밈 조합표 -->
+        <div class="card detail-block">
+          <h3><span style="color:${fc.badge};">06</span> ${fc.name} 기준 3×3 관계 밈 조합표</h3>
+          <p style="font-size:0.86rem; color:var(--text-muted); margin-bottom:8px;">
+            강조 표시된 가로줄이 <strong>${typeObj.shortName}(${fc.name})</strong>의 시점입니다.
+          </p>
+          ${buildMemeTableHTML(typeObj.faction)}
+        </div>
+      `;
+    }
+
+    // 12유형 도감 렌더링
+    const dexGrid = document.getElementById("dex-grid");
+    const dexDetailArea = document.getElementById("dex-detail-area");
+
+    function renderDex(filter = "all") {
+      const list = filter === "all" ? TYPES_DATA : TYPES_DATA.filter((t) => t.faction === filter);
+      dexGrid.innerHTML = "";
+
+      list.forEach((t) => {
+        const fc = FACTIONS[t.faction];
+        const card = document.createElement("div");
+        card.className = "dex-card";
+        card.style.borderTop = `4px solid ${fc.primary}`;
+        card.innerHTML = `
+          <div class="svg-icon-box" style="background:${fc.bg};">${TYPE_SVGS[t.id]}</div>
+          <span class="pill-badge" style="background:${fc.bg}; color:${fc.badge};">${fc.name}</span>
+          <div class="dex-card-name" style="color:${fc.badge};">${t.shortName}</div>
+          <div class="dex-card-sub">${t.fullName.split("/")[1].trim()}</div>
+          <p class="dex-card-desc">${t.summary}</p>
+        `;
+        card.addEventListener("click", () => {
+          dexDetailArea.style.display = "block";
+          dexDetailArea.innerHTML = buildSixStageDetailHTML(t, null);
+          dexDetailArea.scrollIntoView({ behavior: "auto" });
+        });
+        dexGrid.appendChild(card);
+      });
+    }
+
+    document.querySelectorAll(".filter-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        dexDetailArea.style.display = "none";
+        renderDex(btn.dataset.filter);
+      });
+    });
+
+    // 모달 제어
+    const legalModal = document.getElementById("legal-modal");
+    const modalTitle = document.getElementById("modal-title");
+    const modalBody = document.getElementById("modal-body");
+
+    document.querySelectorAll(".footer-link-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const info = LEGAL_CONTENT[btn.dataset.legal];
+        if (!info) return;
+        modalTitle.textContent = info.title;
+        modalBody.innerHTML = info.html;
+        legalModal.classList.add("open");
+      });
+    });
+
+    document.getElementById("modal-close").addEventListener("click", () => {
+      legalModal.classList.remove("open");
+    });
+
+    legalModal.addEventListener("click", (e) => {
+      if (e.target === legalModal) {
+        legalModal.classList.remove("open");
+      }
+    });
+
+    // 초기 렌더링
+    renderDex("all");
+    document.getElementById("standalone-meme-table").innerHTML = buildMemeTableHTML(null);
+  </script>
+</body>
+</html>
