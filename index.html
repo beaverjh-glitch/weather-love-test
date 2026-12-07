@@ -58,7 +58,7 @@
       position: sticky;
       top: 0;
       z-index: 40;
-      background: rgba(250, 248, 245, 0.94);
+      background: rgba(250, 248, 245, 0.95);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--line-soft);
     }
@@ -160,7 +160,7 @@
       box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
     }
 
-    /* 레이아웃 (큰 감쌈 박스 제거, 여백 기반 구성) */
+    /* 레이아웃 (큰 감쌈 박스 없음, 여백 기반 구성) */
     .container {
       max-width: 1040px;
       margin: 0 auto;
@@ -254,14 +254,12 @@
       margin-top: 32px;
       overflow: hidden;
       padding: 8px 0;
-      mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
-      -webkit-mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
     }
 
     .character-marquee-track {
       display: flex;
       width: max-content;
-      animation: slowMarquee 52s linear infinite;
+      animation: slowMarquee 54s linear infinite;
     }
 
     .character-marquee:hover .character-marquee-track {
@@ -605,7 +603,6 @@
       border-radius: 50%;
       border: 2px solid #B5BECB;
       flex-shrink: 0;
-      position: relative;
     }
 
     .option-btn.selected .option-radio {
@@ -1661,6 +1658,7 @@
       let latestCode = "썬번";
       let selectedMyCompat = "썬번";
       let selectedPartnerCompat = "미듀";
+      let isInitialized = false;
 
       const TYPE_ORDER = ["썬번", "썬샤", "썬스", "썬플", "윈브", "윈클", "윈레", "윈스", "미듀", "미문", "미레", "미포"];
 
@@ -2938,8 +2936,8 @@
           btn.textContent = i === 0 ? t.startBtn : t.bottomCtaBtn;
         });
 
-        renderCharacterMarquee();
-        renderMajorThree();
+        try { renderCharacterMarquee(); } catch (e) {}
+        try { renderMajorThree(); } catch (e) {}
 
         setText("ui-flow-essay-title", t.flowEssayTitle);
         setText("ui-flow-essay-sub", t.flowEssaySub);
@@ -2987,7 +2985,7 @@
 
         setText("ui-nickname-title", t.nicknameTitle);
         setText("ui-nickname-sub", t.nicknameSub);
-        renderNicknameGrid();
+        try { renderNicknameGrid(); } catch (e) {}
 
         setText("ui-steps-title", t.stepsTitle);
         setText("ui-steps-sub", t.stepsSub);
@@ -3020,7 +3018,7 @@
 
         setText("ui-reviews-title", t.reviewsTitle);
         setText("ui-reviews-sub", t.reviewsSub);
-        renderReviews();
+        try { renderReviews(); } catch (e) {}
 
         setText("ui-bottom-cta-title", t.bottomCtaTitle);
         setText("ui-bottom-cta-sub", t.bottomCtaSub);
@@ -3082,8 +3080,8 @@
         setText("ui-faq-cta-title", t.faqCtaTitle);
         setText("ui-faq-cta-sub", t.faqCtaSub);
 
-        renderFaq();
-        renderContactUI();
+        try { renderFaq(); } catch (e) {}
+        try { renderContactUI(); } catch (e) {}
 
         setText("ui-footer-brand", t.footerBrand);
         setText("ui-footer-about", t.footerAbout);
@@ -3101,11 +3099,11 @@
         setText("ui-footer-disclaimer", t.footerDisclaimer);
         setText("ui-footer-copy", t.footerCopy);
 
-        renderDex(currentDexFilter);
-        renderCompatSelectors();
-        renderCompatDetail();
-        renderCompatAllForMyType();
-        renderBestTwelveCards();
+        try { renderDex(currentDexFilter); } catch (e) {}
+        try { renderCompatSelectors(); } catch (e) {}
+        try { renderCompatDetail(); } catch (e) {}
+        try { renderCompatAllForMyType(); } catch (e) {}
+        try { renderBestTwelveCards(); } catch (e) {}
       }
 
       function renderDexFlowOverview(filter) {
@@ -3736,6 +3734,11 @@
         });
 
         document.addEventListener("click", e => {
+          const tabBtn = e.target.closest(".nav-tab-btn");
+          if (tabBtn) {
+            switchTab(tabBtn.getAttribute("data-tab"));
+            return;
+          }
           const startBtn = e.target.closest("[data-start-quiz='true']");
           if (startBtn) {
             startQuiz();
@@ -3855,10 +3858,18 @@
         }
       }
 
-      document.addEventListener("DOMContentLoaded", () => {
-        bindEvents();
-        renderUI();
-      });
+      function initApp() {
+        if (isInitialized) return;
+        isInitialized = true;
+        try { bindEvents(); } catch (e) {}
+        try { renderUI(); } catch (e) {}
+      }
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", initApp);
+      } else {
+        initApp();
+      }
     })();
   </script>
 </body>
