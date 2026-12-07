@@ -4,7 +4,17 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>기상관측소 · 나의 연애 기류 — 12가지 기류 성향 테스트</title>
-  <meta name="description" content="기상관측소 · 나의 연애 기류에서 25가지 상황으로 알아보는 나의 연애 기류 성향, 12가지 날씨 도감, 내 기준 12유형 궁합 및 해법, 144종 궁합 탐색을 확인해 보세요." />
+  <meta name="description" content="기상관측소 · 나의 연애 기류에서 25가지 일상 상황으로 알아보는 나의 연애 기류 성향, 12가지 날씨 도감, 내 기준 12유형 궁합과 해법, 144종 궁합 탐색을 확인해 보세요." />
+
+  <!-- 카카오톡 및 소셜 미리보기(Open Graph) 메타데이터 -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="기상관측소 · 나의 연애 기류" />
+  <meta property="og:url" content="https://beaverjh-glitch.github.io/weather-love-test/" />
+  <meta property="og:title" content="기상관측소 · 나의 연애 기류 — 나의 연애 기상도 확인하기" />
+  <meta property="og:description" content="열정기류·자유기류·심해기류 속 12가지 기류 성향과 내 기준 12유형 궁합 해법, 144종 궁합을 지금 만나보세요." />
+  <meta property="og:image" content="https://beaverjh-glitch.github.io/weather-love-test/og-thumbnail.png" />
+  <meta property="og:image:alt" content="기상관측소 · 나의 연애 기류 썸네일 일러스트" />
+
   <style>
     :root {
       --bg-page: #FAF8F5;
@@ -18,17 +28,17 @@
       --accent-cta: #FF6B35;
       --accent-cta-hover: #E8590C;
 
-      --sun-primary: #FF8A00;
-      --sun-bg: #FFF4E6;
-      --sun-badge: #D9480F;
+      --passion-primary: #FF8A00;
+      --passion-bg: #FFF4E6;
+      --passion-badge: #D9480F;
 
-      --wind-primary: #15AABF;
-      --wind-bg: #E3FAFC;
-      --wind-badge: #0B7285;
+      --breeze-primary: #15AABF;
+      --breeze-bg: #E3FAFC;
+      --breeze-badge: #0B7285;
 
-      --mist-primary: #5C7CFA;
-      --mist-bg: #EDF2FF;
-      --mist-badge: #364FC7;
+      --deep-primary: #5C7CFA;
+      --deep-bg: #EDF2FF;
+      --deep-badge: #364FC7;
     }
 
     * {
@@ -50,14 +60,33 @@
       flex-direction: column;
     }
 
-    /* 타이포그래피 위계 통일 */
-    .t-title-lg { font-size: clamp(1.55rem, 3.6vw, 2.05rem); font-weight: 900; line-height: 1.28; }
-    .t-title-md { font-size: 1.35rem; font-weight: 800; line-height: 1.35; }
-    .t-title-sm { font-size: 1.05rem; font-weight: 800; line-height: 1.4; }
-    .t-sub { font-size: 0.92rem; color: var(--text-sub); line-height: 1.55; }
+    /* 통일된 타이포그래피 위계 */
+    .t-title-lg { font-size: clamp(1.5rem, 3.5vw, 2rem); font-weight: 900; line-height: 1.28; }
+    .t-title-md { font-size: 1.3rem; font-weight: 800; line-height: 1.35; }
+    .t-title-sm { font-size: 1.02rem; font-weight: 800; line-height: 1.4; }
+    .t-sub { font-size: 0.9rem; color: var(--text-sub); line-height: 1.55; }
     .t-body { font-size: 0.92rem; color: var(--text-sub); line-height: 1.6; }
     .t-small { font-size: 0.84rem; color: var(--text-sub); line-height: 1.5; }
     .t-micro { font-size: 0.78rem; color: var(--text-muted); line-height: 1.4; }
+
+    /* 절제된 기류 포인트 모션(카드 하얀 영역 내부 전용) */
+    @keyframes flowDrift {
+      0%, 100% { transform: translateX(0px); opacity: 0.85; }
+      50% { transform: translateX(4px); opacity: 1; }
+    }
+
+    @keyframes flowPulse {
+      0%, 100% { transform: scale(1); opacity: 0.9; }
+      50% { transform: scale(1.04); opacity: 1; }
+    }
+
+    .flow-motion-breeze {
+      animation: flowDrift 2.4s ease-in-out infinite;
+    }
+
+    .flow-motion-pulse {
+      animation: flowPulse 2.4s ease-in-out infinite;
+    }
 
     /* 헤더 */
     header {
@@ -83,7 +112,7 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      font-size: 1.02rem;
+      font-size: 1rem;
       font-weight: 800;
       color: var(--text-main);
       cursor: pointer;
@@ -115,7 +144,7 @@
       background-color: transparent;
       border: 1px solid transparent;
       color: var(--text-sub);
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 700;
       padding: 7px 14px;
       border-radius: 999px;
@@ -202,7 +231,7 @@
       padding: 34px 24px;
     }
 
-    .wave-pills {
+    .flow-pills {
       display: flex;
       justify-content: center;
       flex-wrap: wrap;
@@ -210,7 +239,7 @@
       margin-bottom: 16px;
     }
 
-    .wave-pill {
+    .flow-pill {
       font-size: 0.82rem;
       font-weight: 700;
       padding: 5px 12px;
@@ -227,12 +256,12 @@
       display: inline-block;
     }
 
-    .pill-sun { background-color: var(--sun-bg); color: var(--sun-badge); }
-    .pill-sun .pill-dot { background-color: var(--sun-primary); }
-    .pill-wind { background-color: var(--wind-bg); color: var(--wind-badge); }
-    .pill-wind .pill-dot { background-color: var(--wind-primary); }
-    .pill-mist { background-color: var(--mist-bg); color: var(--mist-badge); }
-    .pill-mist .pill-dot { background-color: var(--mist-primary); }
+    .pill-passion { background-color: var(--passion-bg); color: var(--passion-badge); }
+    .pill-passion .pill-dot { background-color: var(--passion-primary); }
+    .pill-breeze { background-color: var(--breeze-bg); color: var(--breeze-badge); }
+    .pill-breeze .pill-dot { background-color: var(--breeze-primary); }
+    .pill-deep { background-color: var(--deep-bg); color: var(--deep-badge); }
+    .pill-deep .pill-dot { background-color: var(--deep-primary); }
 
     .hero-kicker {
       font-size: 0.9rem;
@@ -258,7 +287,7 @@
       border: none;
       border-radius: 12px;
       padding: 14px 28px;
-      font-size: 0.98rem;
+      font-size: 0.96rem;
       font-weight: 800;
       cursor: pointer;
       display: inline-flex;
@@ -286,7 +315,7 @@
       border: 1px solid var(--border-mid);
       border-radius: 12px;
       padding: 11px 18px;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 700;
       cursor: pointer;
       display: inline-flex;
@@ -359,7 +388,7 @@
       background-color: var(--bg-soft);
       color: var(--text-main);
       font-weight: 900;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -396,7 +425,7 @@
       margin-top: 10px;
     }
 
-    /* 참여자 소감 (코드 배열 기반) */
+    /* 참여자 소감 */
     .reviews-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -435,7 +464,7 @@
       margin-bottom: 20px;
     }
 
-    /* 애드센스 대비 안내 아코디언/카드 */
+    /* 서비스 안내 및 정책 */
     .policy-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -465,7 +494,7 @@
       border: 1px solid var(--border-mid);
       background-color: var(--bg-soft);
       color: var(--text-main);
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       font-weight: 700;
       cursor: pointer;
       flex-shrink: 0;
@@ -506,7 +535,7 @@
     }
 
     .question-title {
-      font-size: 1.2rem;
+      font-size: 1.18rem;
       font-weight: 800;
       margin-bottom: 18px;
       line-height: 1.42;
@@ -592,30 +621,41 @@
       border: 1px solid var(--border-light);
     }
 
+    .result-highlight-surface {
+      background-color: #FFFFFF;
+      border: 1px solid rgba(0, 0, 0, 0.06);
+      border-radius: 18px;
+      padding: 20px 16px;
+      max-width: 600px;
+      margin: 0 auto 16px;
+      position: relative;
+      overflow: hidden;
+    }
+
     .result-avatar-wrap {
-      width: 84px;
-      height: 84px;
+      width: 82px;
+      height: 82px;
       border-radius: 50%;
-      background-color: rgba(255, 255, 255, 0.95);
+      background-color: #FAF8F5;
       display: flex;
       align-items: center;
       justify-content: center;
-      margin: 0 auto 12px;
-      border: 1px solid rgba(0, 0, 0, 0.06);
+      margin: 0 auto 10px;
+      border: 1px solid var(--border-light);
     }
 
-    .result-wave-badge {
+    .result-flow-badge {
       display: inline-block;
       padding: 4px 12px;
       border-radius: 999px;
       font-size: 0.78rem;
       font-weight: 800;
-      background-color: #FFFFFF;
-      margin-bottom: 8px;
+      background-color: var(--bg-soft);
+      margin-bottom: 6px;
     }
 
     .result-type-title {
-      font-size: 1.8rem;
+      font-size: 1.75rem;
       font-weight: 900;
       line-height: 1.25;
       margin-bottom: 4px;
@@ -623,21 +663,21 @@
 
     .result-rarity-tag {
       display: inline-block;
-      background-color: rgba(255, 255, 255, 0.88);
+      background-color: rgba(255, 255, 255, 0.9);
       border: 1px solid rgba(0, 0, 0, 0.08);
       border-radius: 999px;
       padding: 4px 12px;
       font-size: 0.78rem;
       font-weight: 700;
-      margin: 8px 0 12px;
+      margin: 6px 0 10px;
     }
 
     .ratio-panel {
-      background-color: rgba(255, 255, 255, 0.88);
+      background-color: rgba(255, 255, 255, 0.9);
       border-radius: 16px;
       padding: 16px;
-      max-width: 520px;
-      margin: 14px auto 0;
+      max-width: 540px;
+      margin: 12px auto 0;
       text-align: left;
     }
 
@@ -706,6 +746,24 @@
       border-color: #FFC9C9;
     }
 
+    .chem-highlight-tag {
+      margin-top: 8px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .good .chem-highlight-tag {
+      background-color: #E6FCF5;
+      color: #087F5B;
+    }
+
+    .caution .chem-highlight-tag {
+      background-color: #FFF5F5;
+      color: #C92A2A;
+    }
+
     .twelve-rel-list {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -734,6 +792,7 @@
 
     .rel-good { background-color: #E6FCF5; color: #087F5B; }
     .rel-caution { background-color: #FFF5F5; color: #C92A2A; }
+    .rel-resonance { background-color: #F3F0FF; color: #5F3DC4; }
     .rel-normal { background-color: var(--bg-soft); color: var(--text-sub); }
 
     .result-actions-row {
@@ -742,6 +801,15 @@
       gap: 10px;
       justify-content: center;
       margin-top: 18px;
+    }
+
+    .share-toast {
+      margin-top: 10px;
+      text-align: center;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--accent-cta);
+      min-height: 20px;
     }
 
     /* 날씨 도감: 대분류 기준 3줄 × 4개 */
@@ -774,6 +842,7 @@
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 12px;
+      align-items: stretch;
     }
 
     .dex-card {
@@ -785,19 +854,21 @@
       flex-direction: column;
       align-items: center;
       text-align: center;
+      height: 100%;
     }
 
     .dex-avatar {
-      width: 66px;
-      height: 66px;
+      width: 64px;
+      height: 64px;
       border-radius: 50%;
       display: flex;
       align-items: center;
       justify-content: center;
       margin-bottom: 8px;
+      flex-shrink: 0;
     }
 
-    .dex-wave-pill {
+    .dex-flow-pill {
       font-size: 0.72rem;
       font-weight: 800;
       padding: 3px 9px;
@@ -806,9 +877,39 @@
     }
 
     .dex-title {
-      font-size: 1.02rem;
+      font-size: 1rem;
       font-weight: 900;
       margin-bottom: 2px;
+    }
+
+    .dex-sub-line {
+      min-height: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .dex-origin-line {
+      min-height: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 4px;
+    }
+
+    .dex-rarity-line {
+      min-height: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 6px;
+    }
+
+    .dex-desc-line {
+      min-height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
     /* 궁합 설명 (12×12) */
@@ -839,11 +940,17 @@
     }
 
     .compat-detail-card {
-      background-color: #FFFFFF;
       border: 1px solid var(--border-light);
       border-radius: 18px;
-      padding: 20px;
+      padding: 18px;
       margin-bottom: 20px;
+    }
+
+    .compat-white-panel {
+      background-color: #FFFFFF;
+      border: 1px solid rgba(0, 0, 0, 0.06);
+      border-radius: 14px;
+      padding: 16px;
     }
 
     .compat-duo-head {
@@ -877,7 +984,7 @@
     footer {
       background-color: #FFFFFF;
       border-top: 1px solid var(--border-light);
-      padding: 22px 18px 30px;
+      padding: 20px 18px 28px;
       text-align: center;
       color: var(--text-muted);
       font-size: 0.82rem;
@@ -966,16 +1073,16 @@
     <section id="panel-home" class="tab-panel active">
       <div id="intro-stage">
         <div class="card hero-card">
-          <div class="wave-pills">
-            <span class="wave-pill pill-sun"><span class="pill-dot"></span><span id="ui-pill-sun">썬파 · 직진·열정</span></span>
-            <span class="wave-pill pill-wind"><span class="pill-dot"></span><span id="ui-pill-wind">윈파 · 유연·자유</span></span>
-            <span class="wave-pill pill-mist"><span class="pill-dot"></span><span id="ui-pill-mist">미파 · 신중·깊이</span></span>
+          <div class="flow-pills">
+            <span class="flow-pill pill-passion"><span class="pill-dot"></span><span id="ui-pill-passion">열정기류 · 직진·열정</span></span>
+            <span class="flow-pill pill-breeze"><span class="pill-dot"></span><span id="ui-pill-breeze">자유기류 · 유연·자유</span></span>
+            <span class="flow-pill pill-deep"><span class="pill-dot"></span><span id="ui-pill-deep">심해기류 · 신중·깊이</span></span>
           </div>
 
           <h1 class="t-title-lg" id="ui-hero-title">내가 몰랐던 나의 연애 기상도를 만나보세요</h1>
           <div class="hero-kicker" id="ui-hero-kicker">기상관측소 · 감정 날씨 12가지 기류 성향</div>
           <p class="t-body hero-desc" id="ui-hero-desc">
-            25가지 일상 상황 질문으로 나의 기류 성향과 12가지 날씨 유형, 내 기준 12유형 궁합과 해법까지 한 번에 확인해 보세요.
+            25가지 일상 상황 질문으로 나의 기류 성향과 12가지 날씨 유형, 내 기준 12유형 궁합과 해법, 144종 궁합 탐색까지 한 번에 확인해 보세요.
           </p>
 
           <button type="button" class="btn-primary hero-cta" id="start-quiz-btn">지금 바로 연애 기류 테스트 시작 →</button>
@@ -1002,7 +1109,7 @@
         <div class="card">
           <div class="section-header">
             <h2 class="t-title-md" id="ui-reviews-title">참여자 테스트 소감 모음</h2>
-            <p class="t-sub" id="ui-reviews-sub">지인·동료 피드백 및 소감 기록 (메일로 받은 후기도 이곳 배열에 추가할 수 있습니다)</p>
+            <p class="t-sub" id="ui-reviews-sub">지인·동료 소감 기록 (메일로 받은 후기도 이곳 배열에 추가해 관리할 수 있습니다)</p>
           </div>
           <div class="reviews-grid" id="reviews-grid"></div>
         </div>
@@ -1016,7 +1123,7 @@
         <div class="card">
           <div class="section-header">
             <h2 class="t-title-md" id="ui-policy-title">서비스 안내 및 정책</h2>
-            <p class="t-sub" id="ui-policy-sub">문의 메일: beaverjh@gamil.com</p>
+            <p class="t-sub" id="ui-policy-sub">문의 메일: beaverjh@gmail.com</p>
           </div>
           <div class="policy-grid" id="policy-grid"></div>
         </div>
@@ -1052,39 +1159,42 @@
       <!-- 결과 스테이지 -->
       <div id="result-stage" style="display: none;">
         <div class="result-banner" id="result-banner-box">
-          <div class="result-avatar-wrap" id="result-avatar-box"></div>
-          <div class="result-wave-badge" id="result-wave-badge"></div>
-          <div class="result-type-title" id="result-type-title"></div>
-          <div class="t-sub" id="result-type-sub"></div>
-          <div class="result-rarity-tag" id="result-rarity-tag"></div>
-          <p class="t-title-sm" style="max-width: 560px; margin: 0 auto;" id="result-quote"></p>
+          <div class="result-highlight-surface">
+            <div class="result-avatar-wrap" id="result-avatar-box"></div>
+            <div class="result-flow-badge" id="result-flow-badge"></div>
+            <div class="result-type-title" id="result-type-title"></div>
+            <div class="t-sub" id="result-type-sub"></div>
+            <div class="t-micro" style="font-weight:700; margin-top:4px;" id="result-origin-line"></div>
+            <div class="result-rarity-tag" id="result-rarity-tag"></div>
+            <p class="t-title-sm" style="max-width: 520px; margin: 0 auto;" id="result-quote"></p>
+          </div>
 
           <div class="ratio-panel">
             <div class="ratio-row">
               <div class="ratio-label-line">
-                <span style="color: var(--sun-badge);" id="ui-ratio-sun">썬파 (직진·열정)</span>
-                <span id="ratio-sun-val">0%</span>
+                <span style="color: var(--passion-badge);" id="ui-ratio-passion">열정기류 (직진·열정)</span>
+                <span id="ratio-passion-val">0%</span>
               </div>
               <div class="ratio-bar-bg">
-                <div class="ratio-bar-fill" id="ratio-sun-bar" style="background-color: var(--sun-primary); width: 0%;"></div>
+                <div class="ratio-bar-fill" id="ratio-passion-bar" style="background-color: var(--passion-primary); width: 0%;"></div>
               </div>
             </div>
             <div class="ratio-row">
               <div class="ratio-label-line">
-                <span style="color: var(--wind-badge);" id="ui-ratio-wind">윈파 (유연·자유)</span>
-                <span id="ratio-wind-val">0%</span>
+                <span style="color: var(--breeze-badge);" id="ui-ratio-breeze">자유기류 (유연·자유)</span>
+                <span id="ratio-breeze-val">0%</span>
               </div>
               <div class="ratio-bar-bg">
-                <div class="ratio-bar-fill" id="ratio-wind-bar" style="background-color: var(--wind-primary); width: 0%;"></div>
+                <div class="ratio-bar-fill" id="ratio-breeze-bar" style="background-color: var(--breeze-primary); width: 0%;"></div>
               </div>
             </div>
             <div class="ratio-row">
               <div class="ratio-label-line">
-                <span style="color: var(--mist-badge);" id="ui-ratio-mist">미파 (신중·깊이)</span>
-                <span id="ratio-mist-val">0%</span>
+                <span style="color: var(--deep-badge);" id="ui-ratio-deep">심해기류 (신중·깊이)</span>
+                <span id="ratio-deep-val">0%</span>
               </div>
               <div class="ratio-bar-bg">
-                <div class="ratio-bar-fill" id="ratio-mist-bar" style="background-color: var(--mist-primary); width: 0%;"></div>
+                <div class="ratio-bar-fill" id="ratio-deep-bar" style="background-color: var(--deep-primary); width: 0%;"></div>
               </div>
             </div>
           </div>
@@ -1101,10 +1211,13 @@
           <div class="twelve-rel-list" id="result-twelve-rel-list"></div>
 
           <div class="result-actions-row">
+            <button type="button" class="btn-secondary" id="kakao-share-btn">카카오톡 공유하기</button>
+            <button type="button" class="btn-secondary" id="copy-link-btn">링크 복사</button>
             <button type="button" class="btn-secondary" id="go-dex-btn">날씨 도감 보기</button>
             <button type="button" class="btn-secondary" id="go-compat-btn">궁합 설명 보기</button>
             <button type="button" class="btn-primary" id="retry-quiz-btn">테스트 다시 하기</button>
           </div>
+          <div class="share-toast" id="share-feedback"></div>
         </div>
       </div>
     </section>
@@ -1152,11 +1265,14 @@
   </main>
 
   <footer>
-    <div id="ui-footer-copy">© 2026 기상관측소 · 나의 연애 기류 · 문의: beaverjh@gamil.com</div>
+    <div id="ui-footer-copy">기상관측소 · 나의 연애 기류 · 문의: beaverjh@gmail.com</div>
   </footer>
 
   <script>
     (function () {
+      const SHARE_URL = "https://beaverjh-glitch.github.io/weather-love-test/";
+      const OG_IMAGE_URL = "https://beaverjh-glitch.github.io/weather-love-test/og-thumbnail.png";
+
       let currentLang = "ko";
       let currentTab = "home";
       let currentDexFilter = "ALL";
@@ -1173,15 +1289,15 @@
         "미듀", "미문", "미레", "미포"
       ];
 
-      /* 추후 메일로 받은 소감이나 지인/동료 평가를 여기에 추가해 관리할 수 있습니다. */
+      /* 메일로 받은 소감이나 지인/동료 평가를 여기에 추가해 관리할 수 있습니다. */
       const SAMPLE_REVIEWS = [
         {
           code: "썬샤",
           name: { ko: "지현 · 동료", en: "Jihyeon · Colleague" },
           stars: "★★★★★",
           text: {
-            ko: "질문 25개가 길지 않으면서도 헷갈리는 선택지가 적어서 금방 끝났어요. 내 기준 궁합 해법이 특히 유용했습니다.",
-            en: "The 25 questions flowed smoothly and the tailored relationship tips made sense right away."
+            ko: "질문 25개가 길지 않으면서도 선택지가 명확해 금방 풀었어요. 내 기준 궁합 해법이 특히 마음에 남았습니다.",
+            en: "The 25 questions flowed smoothly and the tailored pairing tips were easy to apply."
           }
         },
         {
@@ -1189,8 +1305,8 @@
           name: { ko: "민수 · 친구", en: "Minsu · Friend" },
           stars: "★★★★★",
           text: {
-            ko: "도감 캐릭터들이 눈에 잘 들어오고, 주의궁합에서 어떻게 풀어가야 할지 알려 주는 점이 좋았어요.",
-            en: "The weather characters are clear and the practical advice for tricky matches feels helpful."
+            ko: "도감 캐릭터가 3줄×4개로 정돈되어 한눈에 들어오고, 주의궁합을 풀어나가는 해법이 실용적이었습니다.",
+            en: "The 3x4 Weather Dex layout is clean and the guidance for tricky matches feels practical."
           }
         },
         {
@@ -1198,194 +1314,234 @@
           name: { ko: "서연 · 지인", en: "Seoyeon · Acquaintance" },
           stars: "★★★★☆",
           text: {
-            ko: "궁합 설명 탭에서 내 유형과 상대 유형을 골라 바로 비교해 볼 수 있어서 친구들이랑 이야기하기 좋았습니다.",
-            en: "Picking two types in Compatibility to compare pairings directly was fun with friends."
+            ko: "궁합 설명 탭에서 내 유형과 상대 유형을 골라 144종 조합 중 원하는 조합을 바로 비교할 수 있어 좋았어요.",
+            en: "Selecting two types in Compatibility to compare any pairing directly was fun with friends."
           }
         }
       ];
 
       const TYPES = {
         "썬번": {
-          code: "썬번", en: "SUN-BOLT", wave: "SUN", goodMatch: "윈레", cautionMatch: "미포",
-          waveName: { ko: "썬파 · 직진·열정", en: "SUN · Direct & Bold" },
+          code: "썬번", enCode: "Sunbo", flow: "PASSION", goodMatch: "윈레", cautionMatch: "미포",
+          origin: { ko: "썬 + 번 (Sun + Bolt)", en: "Sun + Bolt · Midday Bolt" },
+          flowName: { ko: "열정기류 · 직진·열정", en: "Passion Drift · Direct & Bold" },
           sub: { ko: "한낮의 번개", en: "Midday Bolt" },
-          shortDesc: { ko: "꽂히면 망설임 없이 바로 움직이는 시원한 직진형", en: "Moves fast once attraction sparks" },
-          rarity: { ko: "분포 7.5% · 시원한 직진 행동형", en: "7.5% share · Bold Action Type" },
+          shortDesc: { ko: "꽂히면 망설임 없이 움직이는 직진형", en: "Moves fast once attraction sparks" },
+          rarity: { ko: "분포 7.5% · 직진 행동형", en: "7.5% · Bold Action" },
           quote: { ko: "\"마음이 움직이면 고민보다 행동이 먼저 나가는 기류\"", en: "\"When feelings spark, action moves before doubt.\"" },
           overview: { ko: "에너지가 빠르고 선명해 호감이나 관심사가 생기면 망설임 없이 앞장서서 움직이는 타입입니다.", en: "Fast, clear energy that steps forward decisively once interest sparks." },
           love: { ko: "호감이 생기면 숨기지 않고 바로 다가가며, 애매한 신호보다 분명한 마음을 선호합니다.", en: "Approaches openly with clear interest and prefers certainty over guessing." },
           talk: { ko: "핵심을 빠르게 말하고, 서운한 점도 오래 끌지 않고 그 자리에서 풀려 합니다.", en: "Speaks directly and clears friction right away without holding grudges." },
           tip: { ko: "상대가 마음을 정리할 시간을 잠깐 주면 직진의 매력이 더 안정적으로 전해집니다.", en: "Give your partner brief space to match your pace." },
-          goodReason: { ko: "윈레의 센스와 유쾌함이 직진 에너지를 부드럽게 살려 주고, 서로 지루할 틈 없이 즐거운 호흡을 만듭니다.", en: "WIND-RAINBOW's wit pairs smoothly with bold momentum for lively chemistry." },
-          cautionFix: { ko: "미포는 마음을 여는 데 시간이 걸립니다. 재촉하기보다 속도를 늦춰 기다려 주는 것이 해법입니다.", en: "MIST-FOG opens up slowly; slow down and give steady patience rather than rushing." },
+          goodReason: { ko: "윈레의 센스와 유쾌함이 직진 에너지를 부드럽게 살려 주고, 서로 지루할 틈 없이 즐거운 호흡을 만듭니다.", en: "Windra's wit pairs smoothly with Sunbo's momentum for lively chemistry." },
+          goodSynergy: { ko: "시너지 포인트: 빠른 추진력 + 유쾌한 분위기 전환", en: "Synergy: Bold momentum + lively mood lift" },
+          cautionFix: { ko: "미포는 마음을 여는 데 시간이 걸립니다. 재촉하기보다 속도를 늦춰 기다려 주는 것이 해법입니다.", en: "Mistfo opens up slowly; slow down and give steady patience rather than rushing." },
+          cautionSolution: { ko: "주의·해법: 즉각적 반응 재촉 자제 → 신뢰 쌓을 여유 주기", en: "Caution & Tip: Avoid rushing replies → give steady space to warm up" },
           bg: "#FFF4E6", color: "#D9480F"
         },
         "썬샤": {
-          code: "썬샤", en: "SUN-SHINE", wave: "SUN", goodMatch: "미듀", cautionMatch: "윈클",
-          waveName: { ko: "썬파 · 직진·열정", en: "SUN · Direct & Bold" },
+          code: "썬샤", enCode: "Sunshi", flow: "PASSION", goodMatch: "미듀", cautionMatch: "윈클",
+          origin: { ko: "썬 + 샤 (Sun + Shine)", en: "Sun + Shine · Morning Shine" },
+          flowName: { ko: "열정기류 · 직진·열정", en: "Passion Drift · Direct & Bold" },
           sub: { ko: "아침 햇살", en: "Morning Shine" },
-          shortDesc: { ko: "밝고 따뜻하게 상대를 녹이는 다정 에너지", en: "Warm, bright energy that lifts the mood" },
-          rarity: { ko: "분포 11.5% · 따뜻한 온기의 다정파", en: "11.5% share · Warm Heart Type" },
+          shortDesc: { ko: "밝고 따뜻하게 상대를 녹이는 다정형", en: "Warm, bright energy that lifts moods" },
+          rarity: { ko: "분포 11.5% · 따뜻한 다정파", en: "11.5% · Warm Heart" },
           quote: { ko: "\"곁에 있는 것만으로도 주변 온도를 훈훈하게 만드는 기류\"", en: "\"Brings warm sunlight and easy smiles wherever you go.\"" },
           overview: { ko: "긍정적이고 따뜻한 온기를 품고 있어 주변 사람들의 긴장을 자연스럽게 풀어 주는 타입입니다.", en: "Brings warm, encouraging energy that eases tension naturally." },
           love: { ko: "칭찬과 애정 표현을 아끼지 않으며 상대의 표정과 기분을 밝게 만들어 줍니다.", en: "Generous with warmth and encouragement, brightening a partner's day." },
           talk: { ko: "리액션이 크고 다정해서 대화 분위기를 자연스럽게 살려 줍니다.", en: "Expressive and supportive, keeping conversations lively and welcoming." },
           tip: { ko: "남을 챙기느라 내 에너지를 다 쓰지 않도록 쉬는 시간도 꼭 챙겨 주세요.", en: "Keep rest time for yourself so you don't drain your energy." },
-          goodReason: { ko: "미듀의 세심한 배려가 썬샤의 밝은 열기를 깊고 단단하게 받쳐 주어 오래가기 좋은 균형을 이룹니다.", en: "MIST-DEW's quiet thoughtfulness anchors SUN-SHINE's warmth for lasting balance." },
-          cautionFix: { ko: "윈클은 자유로운 호흡을 중시합니다. 연락 빈도를 맞추려 애쓰기보다 각자의 여유를 존중해 보세요.", en: "WIND-CLOUD values free space; respect natural rhythm rather than forcing frequent check-ins." },
+          goodReason: { ko: "미듀의 세심한 배려가 썬샤의 밝은 열기를 깊고 단단하게 받쳐 주어 오래가기 좋은 균형을 이룹니다.", en: "Mistde's quiet thoughtfulness anchors Sunshi's warmth for lasting balance." },
+          goodSynergy: { ko: "시너지 포인트: 따뜻한 표현력 + 세심한 배려의 균형", en: "Synergy: Warm expression + attentive care" },
+          cautionFix: { ko: "윈클은 자유로운 호흡을 중시합니다. 연락 빈도를 맞추려 애쓰기보다 각자의 여유를 존중해 보세요.", en: "Windcl values free space; respect natural rhythm rather than forcing frequent check-ins." },
+          cautionSolution: { ko: "주의·해법: 연락 빈도 집착 내려놓기 → 각자의 여유 존중", en: "Caution & Tip: Ease reply pressure → respect solo breathing room" },
           bg: "#FFF4E6", color: "#D9480F"
         },
         "썬스": {
-          code: "썬스", en: "SUN-STORM", wave: "SUN", goodMatch: "미레", cautionMatch: "윈스",
-          waveName: { ko: "썬파 · 직진·열정", en: "SUN · Direct & Bold" },
+          code: "썬스", enCode: "Suns", flow: "PASSION", goodMatch: "미레", cautionMatch: "윈스",
+          origin: { ko: "썬 + 스 (Sun + Storm)", en: "Sun + Storm · Tropical Storm" },
+          flowName: { ko: "열정기류 · 직진·열정", en: "Passion Drift · Direct & Bold" },
           sub: { ko: "열대 폭풍", en: "Tropical Storm" },
-          shortDesc: { ko: "감정선도 추진력도 화끈한 몰입 승부사", en: "High-energy all-in romantic with strong drive" },
-          rarity: { ko: "분포 7.0% · 강렬한 몰입 승부형", en: "7.0% share · All-In Storm Type" },
+          shortDesc: { ko: "감정선도 추진력도 화끈한 몰입형", en: "High-focus romantic with strong drive" },
+          rarity: { ko: "분포 7.0% · 강렬한 몰입형", en: "7.0% · All-In Drive" },
           quote: { ko: "\"한 번 빠지면 에너지와 진심을 아낌없이 쏟는 기류\"", en: "\"Pours full heart and intensity in once deeply hooked.\"" },
           overview: { ko: "몰입도가 높고 추진력이 강해 중요한 순간에 에너지를 집중하는 타입입니다.", en: "High-focus energy that commits strongly when something matters." },
           love: { ko: "사랑에도 관계에도 뜨겁게 몰입하며, 결정적인 순간에 확실히 움직입니다.", en: "Commits with high energy and makes decisive moves when it counts." },
           talk: { ko: "감정 표현이 선명해서 상대에게 내 진심을 분명하게 전달합니다.", en: "Clear and honest about feelings so there is little guesswork." },
           tip: { ko: "감정이 격해질 때 한 박자만 숨을 고르면 대화가 훨씬 매끄러워집니다.", en: "Take one calm breath before reacting when emotions run high." },
-          goodReason: { ko: "미레의 차분한 안정감이 몰입할 때 과열되는 온도를 잔잔하게 잡아 주어 신뢰를 쌓기 좋습니다.", en: "MIST-LAKE's calm stability balances intense drive and builds steady trust." },
-          cautionFix: { ko: "윈스는 담백하고 가볍게 넘기는 편입니다. 진지한 몰입을 강요하기보다 핵심만 짧게 전하는 것이 좋습니다.", en: "WIND-SKY keeps things light and candid; share key feelings simply without heavy pressure." },
+          goodReason: { ko: "미레의 차분한 안정감이 몰입할 때 과열되는 온도를 잔잔하게 잡아 주어 신뢰를 쌓기 좋습니다.", en: "Mistla's calm stability balances Suns's intense drive and builds steady trust." },
+          goodSynergy: { ko: "시너지 포인트: 화끈한 추진력 + 차분한 안정감", en: "Synergy: Strong drive + calm grounding" },
+          cautionFix: { ko: "윈스는 담백하고 가볍게 넘기는 편입니다. 진지한 몰입을 강요하기보다 핵심만 짧게 전하는 것이 좋습니다.", en: "Windsk keeps things light and candid; share key feelings simply without heavy pressure." },
+          cautionSolution: { ko: "주의·해법: 무거운 감정 압박 줄이기 → 핵심만 짧고 명확히 전달", en: "Caution & Tip: Avoid heavy pressure → keep key points brief & clear" },
           bg: "#FFF4E6", color: "#D9480F"
         },
         "썬플": {
-          code: "썬플", en: "SUN-FLARE", wave: "SUN", goodMatch: "미문", cautionMatch: "윈레",
-          waveName: { ko: "썬파 · 직진·열정", en: "SUN · Direct & Bold" },
+          code: "썬플", enCode: "Sunfl", flow: "PASSION", goodMatch: "미문", cautionMatch: "윈레",
+          origin: { ko: "썬 + 플 (Sun + Flare)", en: "Sun + Flare · Sunset Flare" },
+          flowName: { ko: "열정기류 · 직진·열정", en: "Passion Drift · Direct & Bold" },
           sub: { ko: "노을 불꽃", en: "Sunset Flare" },
-          shortDesc: { ko: "평소엔 담백하다가 확신이 서면 불타는 반전형", en: "Calm outside, intense once certain" },
-          rarity: { ko: "분포 8.0% · 확신 서면 직진하는 반전형", en: "8.0% share · Decisive Flare Type" },
+          shortDesc: { ko: "평소엔 담백하다 확신 서면 불타는형", en: "Calm outside, bold once certain" },
+          rarity: { ko: "분포 8.0% · 확신 직진 반전형", en: "8.0% · Decisive Flare" },
           quote: { ko: "\"평소엔 담백하지만 확신이 서면 누구보다 뜨거워지는 기류\"", en: "\"Calm on the surface, bold once certainty locks in.\"" },
           overview: { ko: "처음엔 차분하게 거리를 두다가 내 사람이라는 확신이 서면 뜨겁게 반응하는 반전형입니다.", en: "Measured at first, then strongly committed once certainty builds." },
           love: { ko: "쉽게 흔들리지 않다가도 진짜 내 사람이라는 확신이 서면 확실히 표현합니다.", en: "Measured at first, then unmistakable once mutual trust feels real." },
           talk: { ko: "일상 대화는 담백하지만 중요한 순간엔 진심을 담아 말합니다.", en: "Keeps casual chat crisp and speaks firmly on meaningful topics." },
           tip: { ko: "가끔은 속마음의 온도를 조금 더 보여주면 상대가 안심하기 쉽습니다.", en: "Share small signs of warmth so calmness isn't read as distance." },
-          goodReason: { ko: "미문의 한결같은 신뢰와 썬플의 확실한 진심이 만나 조용하지만 단단한 유대를 만듭니다.", en: "MIST-MOON's steady reliability and SUN-FLARE's sincerity form a firm bond." },
-          cautionFix: { ko: "윈레는 장난과 농담으로 분위기를 푸는 편입니다. 진지한 신호를 놓치지 않도록 마음을 말로 확인해 보세요.", en: "WIND-RAINBOW often uses humor; check in plainly so serious feelings aren't missed." },
+          goodReason: { ko: "미문의 한결같은 신뢰와 썬플의 확실한 진심이 만나 조용하지만 단단한 유대를 만듭니다.", en: "Mistmo's steady reliability and Sunfl's sincerity form a firm bond." },
+          goodSynergy: { ko: "시너지 포인트: 확실한 진심 + 흔들림 없는 신뢰", en: "Synergy: Clear sincerity + steady trust" },
+          cautionFix: { ko: "윈레는 장난과 농담으로 분위기를 푸는 편입니다. 진지한 신호를 놓치지 않도록 마음을 말로 확인해 보세요.", en: "Windra often uses humor; check in plainly so serious feelings aren't missed." },
+          cautionSolution: { ko: "주의·해법: 농담 속 헷갈림 방치 금지 → 진심을 말로 확인", en: "Caution & Tip: Don't leave humor ambiguous → confirm feelings plainly" },
           bg: "#FFF4E6", color: "#D9480F"
         },
         "윈브": {
-          code: "윈브", en: "WIND-BREEZE", wave: "WIND", goodMatch: "미문", cautionMatch: "썬스",
-          waveName: { ko: "윈파 · 유연·자유", en: "WIND · Flexible & Free" },
+          code: "윈브", enCode: "Windbr", flow: "BREEZE", goodMatch: "미문", cautionMatch: "썬스",
+          origin: { ko: "윈 + 브 (Wind + Breeze)", en: "Wind + Breeze · Gentle Breeze" },
+          flowName: { ko: "자유기류 · 유연·자유", en: "Breeze Drift · Flexible & Free" },
           sub: { ko: "산들바람", en: "Gentle Breeze" },
-          shortDesc: { ko: "부담 없이 자연스럽게 스며드는 편안한 매력", en: "Easygoing charm that fits in naturally" },
-          rarity: { ko: "분포 11.0% · 편안하게 스며드는 조율형", en: "11.0% share · Effortless Breeze Type" },
+          shortDesc: { ko: "부담 없이 스며드는 편안한 조율형", en: "Easygoing charm that fits in naturally" },
+          rarity: { ko: "분포 11.0% · 자연스러운 조율형", en: "11.0% · Effortless Flow" },
           quote: { ko: "\"억지로 애쓰지 않아도 어느새 곁에 스며들어 있는 기류\"", en: "\"Never forces the mood, yet naturally becomes easy company.\"" },
           overview: { ko: "분위기에 맞춰 자연스럽게 조율하며 상대가 부담 없이 다가오게 만드는 타입입니다.", en: "Adapts smoothly to the room and makes others feel at ease." },
           love: { ko: "상대에게 압박을 주지 않으면서 자연스러운 일상 공유로 가까워집니다.", en: "Builds closeness smoothly through comfortable everyday moments." },
           talk: { ko: "유연한 말투로 상대가 편하게 속마음을 꺼내도록 돕습니다.", en: "Creates a relaxed tone where others can speak freely." },
           tip: { ko: "상대에게 맞추기만 하지 말고 내가 원하는 방향도 분명히 말해 보세요.", en: "State your own preferences clearly alongside adapting to others." },
-          goodReason: { ko: "윈브의 유연한 소통과 미문의 깊은 신뢰가 만나 숨 막힘 없이 편안한 관계를 이어 갑니다.", en: "WIND-BREEZE's ease and MIST-MOON's trust create a relaxed, lasting bond." },
-          cautionFix: { ko: "썬스의 빠른 직진과 열기에 밀릴 수 있습니다. 애매하게 넘기기보다 내 기준과 선을 분명히 말해 보세요.", en: "SUN-STORM moves fast and intensely; state your boundaries clearly instead of glossing over." },
+          goodReason: { ko: "윈브의 유연한 소통과 미문의 깊은 신뢰가 만나 숨 막힘 없이 편안한 관계를 이어 갑니다.", en: "Windbr's ease and Mistmo's trust create a relaxed, lasting bond." },
+          goodSynergy: { ko: "시너지 포인트: 편안한 소통 호흡 + 깊은 신뢰감", en: "Synergy: Easy rapport + deep trust" },
+          cautionFix: { ko: "썬스의 빠른 직진과 열기에 밀릴 수 있습니다. 애매하게 넘기기보다 내 기준과 선을 분명히 말해 보세요.", en: "Suns moves fast and intensely; state your boundaries clearly instead of glossing over." },
+          cautionSolution: { ko: "주의·해법: 애매한 맞장구 자제 → 내 기준과 선을 명확히 공유", en: "Caution & Tip: Avoid vague nodding → share your boundaries clearly" },
           bg: "#E3FAFC", color: "#0B7285"
         },
         "윈클": {
-          code: "윈클", en: "WIND-CLOUD", wave: "WIND", goodMatch: "미레", cautionMatch: "썬샤",
-          waveName: { ko: "윈파 · 유연·자유", en: "WIND · Flexible & Free" },
+          code: "윈클", enCode: "Windcl", flow: "BREEZE", goodMatch: "미레", cautionMatch: "썬샤",
+          origin: { ko: "윈 + 클 (Wind + Cloud)", en: "Wind + Cloud · Drifting Cloud" },
+          flowName: { ko: "자유기류 · 유연·자유", en: "Breeze Drift · Flexible & Free" },
           sub: { ko: "뭉게구름", en: "Drifting Cloud" },
-          shortDesc: { ko: "구속보다 자유로운 호흡을 즐기는 여유파", en: "Values breathing room and relaxed pacing" },
-          rarity: { ko: "분포 8.5% · 자유로운 호흡의 여유형", en: "8.5% share · Free-Paced Cloud Type" },
+          shortDesc: { ko: "구속보다 자유로운 호흡을 즐기는 여유형", en: "Values breathing room and relaxed pacing" },
+          rarity: { ko: "분포 8.5% · 자유로운 여유형", en: "8.5% · Free-Paced" },
           quote: { ko: "\"서로의 공간을 존중할 때 가장 오래 빛나는 기류\"", en: "\"Thrives best when both people keep healthy space.\"" },
           overview: { ko: "각자의 생활 리듬과 여유를 소중히 여기며 편안한 거리감을 유지하는 타입입니다.", en: "Values personal rhythm and healthy breathing room in relationships." },
           love: { ko: "집착이나 과한 간섭 없이 각자의 일상을 존중하며 건강하게 만납니다.", en: "Prefers steady trust and personal space over clinginess." },
           talk: { ko: "무거운 분위기도 가볍게 환기하며 여유 있는 시선을 유지합니다.", en: "Eases heavy tension with calm perspective and lightness." },
           tip: { ko: "여유로운 태도가 무관심으로 비치지 않게 가끔 애정을 표현해 주세요.", en: "Add occasional clear affection so space isn't mistaken for distance." },
-          goodReason: { ko: "미레의 차분한 안정감 속에서 윈클의 자유로운 호흡이 자연스럽게 어우러집니다.", en: "MIST-LAKE's calm grounding pairs naturally with WIND-CLOUD's easy pace." },
-          cautionFix: { ko: "썬샤는 따뜻한 관심과 표현을 자주 원합니다. 혼자 쉬는 시간을 가질 때 미리 알려 주면 오해가 줄어듭니다.", en: "SUN-SHINE likes frequent warmth; let them know ahead when you need quiet solo time." },
+          goodReason: { ko: "미레의 차분한 안정감 속에서 윈클의 자유로운 호흡이 자연스럽게 어우러집니다.", en: "Mistla's calm grounding pairs naturally with Windcl's easy pace." },
+          goodSynergy: { ko: "시너지 포인트: 자유로운 호흡 + 평온한 안정감", en: "Synergy: Relaxed pace + calm grounding" },
+          cautionFix: { ko: "썬샤는 따뜻한 관심과 표현을 자주 원합니다. 혼자 쉬는 시간을 가질 때 미리 알려 주면 오해가 줄어듭니다.", en: "Sunshi likes frequent warmth; let them know ahead when you need quiet solo time." },
+          cautionSolution: { ko: "주의·해법: 잠수처럼 느껴지는 침묵 피하기 → 혼자만의 시간 미리 예고", en: "Caution & Tip: Avoid sudden quiet → share solo time ahead" },
           bg: "#E3FAFC", color: "#0B7285"
         },
         "윈레": {
-          code: "윈레", en: "WIND-RAINBOW", wave: "WIND", goodMatch: "썬번", cautionMatch: "미포",
-          waveName: { ko: "윈파 · 유연·자유", en: "WIND · Flexible & Free" },
+          code: "윈레", enCode: "Windra", flow: "BREEZE", goodMatch: "썬번", cautionMatch: "미포",
+          origin: { ko: "윈 + 레 (Wind + Rainbow)", en: "Wind + Rainbow · Prism Rainbow" },
+          flowName: { ko: "자유기류 · 유연·자유", en: "Breeze Drift · Flexible & Free" },
           sub: { ko: "무지개", en: "Prism Rainbow" },
-          shortDesc: { ko: "센스 있게 분위기를 살리는 티키타카 장인", en: "Lifts the mood with quick wit and banter" },
-          rarity: { ko: "분포 8.5% · 재치 있는 분위기의 센스파", en: "8.5% share · Witty Vibe Maker" },
+          shortDesc: { ko: "센스 있게 분위기를 살리는 센스형", en: "Lifts the mood with quick wit and banter" },
+          rarity: { ko: "분포 8.5% · 분위기 센스형", en: "8.5% · Witty Vibe" },
           quote: { ko: "\"센스 있는 한마디와 티키타카로 설렘을 만드는 기류\"", en: "\"Turns everyday moments into lively chemistry and laughs.\"" },
           overview: { ko: "상황을 읽는 감각과 재치 있는 표현으로 대화에 활기를 불어넣는 타입입니다.", en: "Brings quick wit and lively banter that brighten conversations." },
           love: { ko: "재치 있는 대화와 적당한 거리 감각으로 함께 있을 때 즐거운 에너지를 줍니다.", en: "Keeps connection upbeat through humor and natural pacing." },
           talk: { ko: "상대의 말맛을 잘 살려 받고 어색한 공기도 부드럽게 넘깁니다.", en: "Picks up cues quickly and keeps conversation engaging." },
           tip: { ko: "농담 뒤에 숨은 진지한 진심도 가끔은 담백하게 전해 보세요.", en: "Let genuine feelings show plainly without always using humor." },
-          goodReason: { ko: "썬번의 거침없는 추진력과 윈레의 재치가 만나 활기차고 웃음 많은 관계가 됩니다.", en: "SUN-BOLT's momentum and WIND-RAINBOW's wit create bright, lively energy." },
-          cautionFix: { ko: "미포는 가벼운 농담보다 진중한 신뢰를 먼저 확인하려 합니다. 장난을 줄이고 진심을 차분히 보여 주세요.", en: "MIST-FOG values sincerity over banter; dial back jokes and show steady care." },
+          goodReason: { ko: "썬번의 거침없는 추진력과 윈레의 재치가 만나 활기차고 웃음 많은 관계가 됩니다.", en: "Sunbo's momentum and Windra's wit create bright, lively energy." },
+          goodSynergy: { ko: "시너지 포인트: 재치 있는 대화 + 거침없는 추진력", en: "Synergy: Quick wit + lively momentum" },
+          cautionFix: { ko: "미포는 가벼운 농담보다 진중한 신뢰를 먼저 확인하려 합니다. 장난을 줄이고 진심을 차분히 보여 주세요.", en: "Mistfo values sincerity over banter; dial back jokes and show steady care." },
+          cautionSolution: { ko: "주의·해법: 가벼운 농담으로 넘기기 자제 → 진중한 태도로 신뢰 형성", en: "Caution & Tip: Dial back playful teasing → show steady sincerity" },
           bg: "#E3FAFC", color: "#0B7285"
         },
         "윈스": {
-          code: "윈스", en: "WIND-SKY", wave: "WIND", goodMatch: "미듀", cautionMatch: "썬스",
-          waveName: { ko: "윈파 · 유연·자유", en: "WIND · Flexible & Free" },
+          code: "윈스", enCode: "Windsk", flow: "BREEZE", goodMatch: "미듀", cautionMatch: "썬스",
+          origin: { ko: "윈 + 스 (Wind + Sky)", en: "Wind + Sky · Clear Sky" },
+          flowName: { ko: "자유기류 · 유연·자유", en: "Breeze Drift · Flexible & Free" },
           sub: { ko: "맑은 하늘", en: "Clear Sky" },
-          shortDesc: { ko: "뒤끝 없이 쿨하고 솔직하게 어울리는 관계형", en: "Candid, drama-free communication style" },
-          rarity: { ko: "분포 7.5% · 담백하고 개운한 소통형", en: "7.5% share · Clean Slate Type" },
+          shortDesc: { ko: "뒤끝 없이 쿨하고 솔직한 소통형", en: "Candid, drama-free communication style" },
+          rarity: { ko: "분포 7.5% · 담백한 소통형", en: "7.5% · Clean Slate" },
           quote: { ko: "\"감정 소모나 밀당보다 솔직하고 개운한 소통을 중시하는 기류\"", en: "\"Prefers clear, honest talk over mind games and drama.\"" },
           overview: { ko: "불필요한 감정 소모를 줄이고 솔직하게 소통하며 깔끔하게 정리하는 타입입니다.", en: "Favors straightforward communication and low-drama clarity." },
           love: { ko: "밀당이나 감정 소모보다 솔직하고 개운한 관계를 선호합니다.", en: "Values straightforwardness and low-drama honesty." },
           talk: { ko: "할 말은 담백하게 나누고 불필요한 오해를 오래 쌓지 않습니다.", en: "Communicates openly and moves forward without lingering friction." },
           tip: { ko: "상대가 공감을 원할 때는 해결책보다 짧은 공감 한마디를 먼저 건네 보세요.", en: "Offer brief emotional validation before practical advice." },
-          goodReason: { ko: "미듀의 섬세한 챙김이 윈스의 담백한 소통에 깊이를 더해 주어 믿음직하게 이어집니다.", en: "MIST-DEW's care adds depth to WIND-SKY's clear, honest communication." },
-          cautionFix: { ko: "썬스의 뜨거운 반응이 부담스럽게 느껴질 수 있습니다. 피하기보다 핵심 의사를 짧고 명확하게 전해 보세요.", en: "SUN-STORM's intensity can feel heavy; state your intent briefly rather than pulling away." },
+          goodReason: { ko: "미듀의 섬세한 챙김이 윈스의 담백한 소통에 깊이를 더해 주어 믿음직하게 이어집니다.", en: "Mistde's care adds depth to Windsk's clear, honest communication." },
+          goodSynergy: { ko: "시너지 포인트: 담백한 솔직함 + 섬세한 디테일 챙김", en: "Synergy: Candid clarity + attentive detail" },
+          cautionFix: { ko: "썬스의 뜨거운 반응이 부담스럽게 느껴질 수 있습니다. 피하기보다 핵심 의사를 짧고 명확하게 전해 보세요.", en: "Suns's intensity can feel heavy; state your intent briefly rather than pulling away." },
+          cautionSolution: { ko: "주의·해법: 거리 두며 회피하기보다 → 내 의사를 담백하게 표현", en: "Caution & Tip: Don't pull away silently → state your stance plainly" },
           bg: "#E3FAFC", color: "#0B7285"
         },
         "미듀": {
-          code: "미듀", en: "MIST-DEW", wave: "MIST", goodMatch: "썬샤", cautionMatch: "윈클",
-          waveName: { ko: "미파 · 신중·깊이", en: "MIST · Thoughtful & Deep" },
+          code: "미듀", enCode: "Mistde", flow: "DEEP", goodMatch: "썬샤", cautionMatch: "윈클",
+          origin: { ko: "미 + 듀 (Mist + Dew)", en: "Mist + Dew · Morning Dew" },
+          flowName: { ko: "심해기류 · 신중·깊이", en: "Deep Current · Thoughtful & Deep" },
           sub: { ko: "새벽 이슬", en: "Morning Dew" },
-          shortDesc: { ko: "조용히 기억했다가 세심하게 챙기는 배려파", en: "Remembers small details and cares quietly" },
-          rarity: { ko: "분포 8.5% · 디테일을 챙기는 섬세형", en: "8.5% share · Attentive Dew Type" },
+          shortDesc: { ko: "조용히 기억해 세심하게 챙기는 배려형", en: "Remembers small details and cares quietly" },
+          rarity: { ko: "분포 8.5% · 섬세한 배려형", en: "8.5% · Attentive Dew" },
           quote: { ko: "\"상대가 스치듯 한 말까지 기억했다가 조용히 챙겨주는 기류\"", en: "\"Notices small details and shows quiet, thoughtful care.\"" },
           overview: { ko: "작은 디테일과 감정의 결을 놓치지 않고 세심하게 배려하는 타입입니다.", en: "Notices subtle details and shows quiet, thoughtful care." },
           love: { ko: "요란한 표현보다 일상의 작은 필요를 챙기는 세심함으로 마음을 전합니다.", en: "Expresses care through attentive everyday gestures." },
           talk: { ko: "상대의 말투와 컨디션을 세심히 살피며 차분히 듣습니다.", en: "Listens closely and notices subtle shifts in mood." },
           tip: { ko: "말하지 않아도 알아주길 기다리기보다 내 바람도 조금씩 말해 보세요.", en: "Share your own needs openly instead of waiting for hints." },
-          goodReason: { ko: "썬샤의 따뜻한 표현력과 미듀의 세심한 배려가 서로의 빈틈을 채워 줍니다.", en: "SUN-SHINE's warmth and MIST-DEW's thoughtfulness complement each other naturally." },
-          cautionFix: { ko: "윈클의 느슨한 호흡 때문에 서운함을 혼자 삼키기 쉽습니다. 원하는 바를 짧게 말로 꺼내 보세요.", en: "WIND-CLOUD's loose pace can cause quiet hurt; voice what you need plainly." },
+          goodReason: { ko: "썬샤의 따뜻한 표현력과 미듀의 세심한 배려가 서로의 빈틈을 채워 줍니다.", en: "Sunshi's warmth and Mistde's thoughtfulness complement each other naturally." },
+          goodSynergy: { ko: "시너지 포인트: 세심한 관찰력 + 밝은 에너지 전달", en: "Synergy: Careful attention + warm energy" },
+          cautionFix: { ko: "윈클의 느슨한 호흡 때문에 서운함을 혼자 삼키기 쉽습니다. 원하는 바를 짧게 말로 꺼내 보세요.", en: "Windcl's loose pace can cause quiet hurt; voice what you need plainly." },
+          cautionSolution: { ko: "주의·해법: 혼자 서운함 삭이지 않기 → 원하는 바를 짧게 표현", en: "Caution & Tip: Don't hold hurt inside → state what you want briefly" },
           bg: "#EDF2FF", color: "#364FC7"
         },
         "미문": {
-          code: "미문", en: "MIST-MOON", wave: "MIST", goodMatch: "윈브", cautionMatch: "썬번",
-          waveName: { ko: "미파 · 신중·깊이", en: "MIST · Thoughtful & Deep" },
+          code: "미문", enCode: "Mistmo", flow: "DEEP", goodMatch: "윈브", cautionMatch: "썬번",
+          origin: { ko: "미 + 문 (Mist + Moon)", en: "Mist + Moon · Soft Moonlight" },
+          flowName: { ko: "심해기류 · 신중·깊이", en: "Deep Current · Thoughtful & Deep" },
           sub: { ko: "은은한 달빛", en: "Soft Moonlight" },
-          shortDesc: { ko: "묵묵히 곁을 지키며 깊은 신뢰를 주는 타입", en: "Steady presence that builds deep trust" },
-          rarity: { ko: "분포 9.5% · 한결같이 곁을 지키는 신뢰형", en: "9.5% share · Steady Moon Type" },
+          shortDesc: { ko: "묵묵히 곁을 지키며 신뢰를 주는 타입", en: "Steady presence that builds deep trust" },
+          rarity: { ko: "분포 9.5% · 한결같은 신뢰형", en: "9.5% · Steady Moon" },
           quote: { ko: "\"화려하지 않아도 늘 같은 자리에서 은은하게 비춰주는 기류\"", en: "\"Quietly consistent and deeply dependable over time.\"" },
           overview: { ko: "시간이 갈수록 깊어지는 믿음과 일관된 태도로 곁을 지키는 타입입니다.", en: "Builds enduring trust through calm consistency over time." },
           love: { ko: "시간이 흐를수록 믿음이 깊어지며 한결같은 태도로 상대를 대합니다.", en: "Builds enduring trust through calm consistency." },
           talk: { ko: "가벼운 빈말 대신 진심을 담아 신중하게 말합니다.", en: "Chooses words thoughtfully with genuine sincerity." },
           tip: { ko: "믿는 사람에게는 고민을 혼자 삭이지 말고 나누어 보세요.", en: "Let trusted people share your worries instead of holding them alone." },
-          goodReason: { ko: "윈브의 편안한 호흡이 미문의 신중함을 부드럽게 풀어 주어 오래 믿고 함께할 수 있습니다.", en: "WIND-BREEZE's ease softens MIST-MOON's caution for steady companionship." },
-          cautionFix: { ko: "썬번의 빠른 결정과 직진에 압도될 수 있습니다. 고민 중이라면 지금 생각하는 시간을 갖고 있다고 알려 주세요.", en: "SUN-BOLT's fast pace can feel overwhelming; share that you're thinking it through." },
+          goodReason: { ko: "윈브의 편안한 호흡이 미문의 신중함을 부드럽게 풀어 주어 오래 믿고 함께할 수 있습니다.", en: "Windbr's ease softens Mistmo's caution for steady companionship." },
+          goodSynergy: { ko: "시너지 포인트: 단단한 신뢰감 + 부담 없는 소통", en: "Synergy: Lasting trust + relaxed flow" },
+          cautionFix: { ko: "썬번의 빠른 결정과 직진에 압도될 수 있습니다. 고민 중이라면 지금 생각하는 시간을 갖고 있다고 알려 주세요.", en: "Sunbo's fast pace can feel overwhelming; share that you're thinking it through." },
+          cautionSolution: { ko: "주의·해법: 갑작스러운 속도 부담 혼자 안기 금지 → 생각할 시간 공유", en: "Caution & Tip: Don't carry pace stress alone → share thinking time" },
           bg: "#EDF2FF", color: "#364FC7"
         },
         "미레": {
-          code: "미레", en: "MIST-LAKE", wave: "MIST", goodMatch: "윈클", cautionMatch: "썬스",
-          waveName: { ko: "미파 · 신중·깊이", en: "MIST · Thoughtful & Deep" },
+          code: "미레", enCode: "Mistla", flow: "DEEP", goodMatch: "윈클", cautionMatch: "썬스",
+          origin: { ko: "미 + 레 (Mist + Lake)", en: "Mist + Lake · Still Lake" },
+          flowName: { ko: "심해기류 · 신중·깊이", en: "Deep Current · Thoughtful & Deep" },
           sub: { ko: "잔잔한 호수", en: "Still Lake" },
-          shortDesc: { ko: "감정 기복이 적고 안정감을 주는 버팀목형", en: "Calm, grounded presence that brings stability" },
-          rarity: { ko: "분포 7.5% · 차분한 안정감의 버팀목형", en: "7.5% share · Calm Lake Type" },
+          shortDesc: { ko: "감정 기복이 적고 안정감을 주는 타입", en: "Calm, grounded presence that brings stability" },
+          rarity: { ko: "분포 7.5% · 차분한 안정형", en: "7.5% · Calm Lake" },
           quote: { ko: "\"어떤 상황에서도 평온한 온도로 상대의 마음을 쉬게 하는 기류\"", en: "\"Offers calm emotional balance where others can breathe.\"" },
           overview: { ko: "흔들림이 적고 차분한 시선으로 상황을 정리하며 정서적 안정을 주는 타입입니다.", en: "Brings steady calm and grounded perspective to relationships." },
           love: { ko: "감정 기복이 크지 않아 상대가 편하게 기댈 수 있는 안정감을 줍니다.", en: "Brings steady calm and low-volatility support." },
           talk: { ko: "흥분하기보다 차분히 생각을 정리해 전달합니다.", en: "Organizes thoughts calmly and speaks with steady clarity." },
           tip: { ko: "기쁠 때나 반가울 때는 표정과 말을 조금 더 크게 표현해 보세요.", en: "Show joy a bit more openly so calmness feels warm." },
-          goodReason: { ko: "미레의 평온한 기준과 윈클의 자유로움이 만나 서로에게 부담 없는 안식처가 됩니다.", en: "MIST-LAKE's calm and WIND-CLOUD's freedom create an easy, low-stress space." },
-          cautionFix: { ko: "썬스의 몰아치는 감정 표현에 지칠 수 있습니다. 차분히 듣되 내 감정의 한계도 분명히 말해 주세요.", en: "SUN-STORM's high intensity can tire you; listen calmly while stating your limits." },
+          goodReason: { ko: "미레의 평온한 기준과 윈클의 자유로움이 만나 서로에게 부담 없는 안식처가 됩니다.", en: "Mistla's calm and Windcl's freedom create an easy, low-stress space." },
+          goodSynergy: { ko: "시너지 포인트: 흔들림 없는 평온함 + 자유로운 공간 존중", en: "Synergy: Calm balance + mutual freedom" },
+          cautionFix: { ko: "썬스의 몰아치는 감정 표현에 지칠 수 있습니다. 차분히 듣되 내 감정의 한계도 분명히 말해 주세요.", en: "Suns's high intensity can tire you; listen calmly while stating your limits." },
+          cautionSolution: { ko: "주의·해법: 감정 소모 과부하 참지 않기 → 차분히 내 한계 말하기", en: "Caution & Tip: Don't over-drain emotions → state limits calmly" },
           bg: "#EDF2FF", color: "#364FC7"
         },
         "미포": {
-          code: "미포", en: "MIST-FOG", wave: "MIST", goodMatch: "썬플", cautionMatch: "썬번",
-          waveName: { ko: "미파 · 신중·깊이", en: "MIST · Thoughtful & Deep" },
+          code: "미포", enCode: "Mistfo", flow: "DEEP", goodMatch: "썬플", cautionMatch: "썬번",
+          origin: { ko: "미 + 포 (Mist + Fog)", en: "Mist + Fog · Dawn Fog" },
+          flowName: { ko: "심해기류 · 신중·깊이", en: "Deep Current · Thoughtful & Deep" },
           sub: { ko: "새벽 안개", en: "Dawn Fog" },
-          shortDesc: { ko: "천천히 마음을 열지만 한 번 열면 깊은 진국", en: "Slow to open up, deeply devoted once close" },
-          rarity: { ko: "분포 5.5% · 희소도 높은 깊은 진국형", en: "5.5% share · Rare Deep-Bond Type" },
+          shortDesc: { ko: "천천히 마음을 열지만 깊은 진국형", en: "Slow to open up, deeply devoted once close" },
+          rarity: { ko: "분포 5.5% · 희소도 높은 진국형", en: "5.5% · Rare Deep Bond" },
           quote: { ko: "\"천천히 마음을 열지만 한 번 열면 누구보다 깊은 진국\"", en: "\"Opens slowly, yet holds deep loyalty once trust is earned.\"" },
           overview: { ko: "신중하게 신뢰를 쌓아 가는 만큼 마음이 열리면 깊고 진중한 유대를 만드는 타입입니다.", en: "Builds trust gradually and forms deep loyalty once close." },
           love: { ko: "신뢰가 쌓이기까지 시간이 걸리지만 한 번 마음을 열면 깊게 아낍니다.", en: "Takes time to open up, then cares deeply and loyally." },
           talk: { ko: "가벼운 대화보다 진심이 담긴 깊은 대화를 선호합니다.", en: "Prefers meaningful depth over surface chatter." },
           tip: { ko: "내 속도를 존중해 주는 사람과 천천히 신뢰를 쌓아 가세요.", en: "Build trust gradually with people who respect your pace." },
-          goodReason: { ko: "썬플의 진중한 확신과 미포의 깊은 진심이 맞물리면 시간이 갈수록 깊어지는 관계가 됩니다.", en: "SUN-FLARE's certainty and MIST-FOG's depth grow stronger over time." },
-          cautionFix: { ko: "썬번의 즉각적인 반응 요구가 부담스러울 수 있습니다. 천천히 마음을 여는 과정임을 솔직하게 말해 보세요.", en: "SUN-BOLT's immediate pace can feel fast; say openly that you warm up gradually." },
+          goodReason: { ko: "썬플의 진중한 확신과 미포의 깊은 진심이 맞물리면 시간이 갈수록 깊어지는 관계가 됩니다.", en: "Sunfl's certainty and Mistfo's depth grow stronger over time." },
+          goodSynergy: { ko: "시너지 포인트: 깊은 진정성 + 단단한 확신", en: "Synergy: Deep sincerity + clear conviction" },
+          cautionFix: { ko: "썬번의 즉각적인 반응 요구가 부담스러울 수 있습니다. 천천히 마음을 여는 과정임을 솔직하게 말해 보세요.", en: "Sunbo's immediate pace can feel fast; say openly that you warm up gradually." },
+          cautionSolution: { ko: "주의·해법: 급한 속도 압박에 조급해하지 않기 → 천천히 열리는 과정 공유", en: "Caution & Tip: Don't rush your pace → share that trust takes time" },
           bg: "#EDF2FF", color: "#364FC7"
         }
       };
+
+      function displayCode(item) {
+        return currentLang === "ko" ? item.code : item.enCode;
+      }
 
       function getAvatarSVG(code, size = 48) {
         const map = {
@@ -1405,132 +1561,132 @@
         return map[code] || map["썬샤"];
       }
 
-      /* 겹받침(풂, 엶 등) 없이 자연스러운 외받침·동사 표현으로 정리된 25문항 */
+      /* 겹받침 없이 자연스러운 표현으로 다듬은 25문항 */
       const QUESTIONS = [
         { q: { ko: "여럿이 모인 자리에서 내 포지션에 가까운 쪽은?", en: "What is your usual role in a group gathering?" }, opts: [
-          { t: { ko: "분위기를 이끌고 리액션을 크게 주도한다.", en: "Lead the vibe and react boldly" }, w: "SUN", s: "썬번" },
-          { t: { ko: "이리저리 오가며 웃음 포인트를 만든다.", en: "Move around and spark fun moments" }, w: "WIND", s: "윈레" },
-          { t: { ko: "말수는 적어도 한두 사람과 깊게 이야기한다.", en: "Talk quietly with one or two close people" }, w: "MIST", s: "미포" }
+          { t: { ko: "분위기를 이끌고 리액션을 크게 주도한다.", en: "Lead the vibe and react boldly" }, f: "PASSION", s: "썬번" },
+          { t: { ko: "이리저리 오가며 웃음 포인트를 만든다.", en: "Move around and spark fun moments" }, f: "BREEZE", s: "윈레" },
+          { t: { ko: "말수는 적어도 한두 사람과 깊게 이야기한다.", en: "Talk quietly with one or two close people" }, f: "DEEP", s: "미포" }
         ]},
         { q: { ko: "상대방의 답장이 평소보다 반나절 이상 늦을 때?", en: "When someone takes half a day or more to reply?" }, opts: [
-          { t: { ko: "무슨 일 있나 궁금해서 마음이 먼저 앞선다.", en: "Feel curious right away about what happened" }, w: "SUN", s: "썬스" },
-          { t: { ko: "바쁘겠지 하고 내 할 일을 하며 편하게 기다린다.", en: "Assume they're busy and focus on my own day" }, w: "WIND", s: "윈클" },
-          { t: { ko: "혹시 내가 실수했나 혼자 속으로 생각을 정리한다.", en: "Quietly check if I said something off" }, w: "MIST", s: "미듀" }
+          { t: { ko: "무슨 일 있나 궁금해서 마음이 먼저 앞선다.", en: "Feel curious right away about what happened" }, f: "PASSION", s: "썬스" },
+          { t: { ko: "바쁘겠지 하고 내 할 일을 하며 편하게 기다린다.", en: "Assume they're busy and focus on my own day" }, f: "BREEZE", s: "윈클" },
+          { t: { ko: "혹시 내가 실수했나 혼자 속으로 생각을 정리한다.", en: "Quietly check if I said something off" }, f: "DEEP", s: "미듀" }
         ]},
         { q: { ko: "마음이 식을 때 나타나는 내 반응은?", en: "How do you react when feelings start cooling down?" }, opts: [
-          { t: { ko: "표현과 온도가 확 식으며 태도가 금방 달라진다.", en: "My warmth drops fast and attitude shifts" }, w: "SUN", s: "썬플" },
-          { t: { ko: "연락 간격이 길어지며 자연스럽게 멀어진다.", en: "Replies space out and distance grows naturally" }, w: "WIND", s: "윈스" },
-          { t: { ko: "겉으로 티 안 내도 속으로 마음을 접으며 선을 긋는다.", en: "Stay polite outside while quietly closing inside" }, w: "MIST", s: "미문" }
+          { t: { ko: "표현과 온도가 확 식으며 태도가 금방 달라진다.", en: "My warmth drops fast and attitude shifts" }, f: "PASSION", s: "썬플" },
+          { t: { ko: "연락 간격이 길어지며 자연스럽게 멀어진다.", en: "Replies space out and distance grows naturally" }, f: "BREEZE", s: "윈스" },
+          { t: { ko: "겉으로 티 안 내도 속으로 마음을 접으며 선을 긋는다.", en: "Stay polite outside while quietly closing inside" }, f: "DEEP", s: "미문" }
         ]},
         { q: { ko: "호감 가는 사람이 생겼을 때?", en: "When you start liking someone new?" }, opts: [
-          { t: { ko: "망설임 없이 먼저 다가가고 호감을 표현한다.", en: "Step forward first and show clear interest" }, w: "SUN", s: "썬번" },
-          { t: { ko: "가벼운 대화와 센스 있는 티키타카로 가까워진다.", en: "Build rapport through easygoing banter" }, w: "WIND", s: "윈브" },
-          { t: { ko: "천천히 지켜보며 마음이 확신될 때 다가간다.", en: "Observe calmly until feelings feel sure" }, w: "MIST", s: "미포" }
+          { t: { ko: "망설임 없이 먼저 다가가고 호감을 표현한다.", en: "Step forward first and show clear interest" }, f: "PASSION", s: "썬번" },
+          { t: { ko: "가벼운 대화와 센스 있는 티키타카로 가까워진다.", en: "Build rapport through easygoing banter" }, f: "BREEZE", s: "윈브" },
+          { t: { ko: "천천히 지켜보며 마음이 확신될 때 다가간다.", en: "Observe calmly until feelings feel sure" }, f: "DEEP", s: "미포" }
         ]},
         { q: { ko: "친구가 고민을 털어놓을 때?", en: "When a friend shares a worry?" }, opts: [
-          { t: { ko: "같이 움직여 주며 현실적인 해결책을 함께 찾는다.", en: "Jump in to help and find practical answers" }, w: "SUN", s: "썬샤" },
-          { t: { ko: "유쾌하게 기분을 환기하며 무거운 공기를 덜어준다.", en: "Lighten the mood and ease heavy tension" }, w: "WIND", s: "윈레" },
-          { t: { ko: "끝까지 조용히 들어주며 세심하게 공감한다.", en: "Listen patiently and empathize with care" }, w: "MIST", s: "미듀" }
+          { t: { ko: "같이 움직여 주며 현실적인 해결책을 함께 찾는다.", en: "Jump in to help and find practical answers" }, f: "PASSION", s: "썬샤" },
+          { t: { ko: "유쾌하게 기분을 환기하며 무거운 공기를 덜어준다.", en: "Lighten the mood and ease heavy tension" }, f: "BREEZE", s: "윈레" },
+          { t: { ko: "끝까지 조용히 들어주며 세심하게 공감한다.", en: "Listen patiently and empathize with care" }, f: "DEEP", s: "미듀" }
         ]},
         { q: { ko: "관계에서 서운한 점이 생겼을 때?", en: "When you feel hurt in a relationship?" }, opts: [
-          { t: { ko: "그 자리에서 솔직하게 말해야 속이 후련하다.", en: "Speak honestly right away so it clears up" }, w: "SUN", s: "썬번" },
-          { t: { ko: "모나지 않게 넘기려 하며 부담 없이 푼다.", en: "Keep things smooth and resolve it lightly" }, w: "WIND", s: "윈브" },
-          { t: { ko: "감정이 가라앉은 뒤 조심스럽게 꺼낸다.", en: "Bring it up thoughtfully after cooling down" }, w: "MIST", s: "미레" }
+          { t: { ko: "그 자리에서 솔직하게 말해야 속이 후련하다.", en: "Speak honestly right away so it clears up" }, f: "PASSION", s: "썬번" },
+          { t: { ko: "모나지 않게 넘기려 하며 부담 없이 푼다.", en: "Keep things smooth and resolve it lightly" }, f: "BREEZE", s: "윈브" },
+          { t: { ko: "감정이 가라앉은 뒤 조심스럽게 꺼낸다.", en: "Bring it up thoughtfully after cooling down" }, f: "DEEP", s: "미레" }
         ]},
         { q: { ko: "낯선 사람이 많은 자리에선?", en: "In a room full of unfamiliar people?" }, opts: [
-          { t: { ko: "먼저 말을 걸고 에너지를 띄우며 어울린다.", en: "Start conversations first and energize the room" }, w: "SUN", s: "썬샤" },
-          { t: { ko: "편한 사람들과 자연스럽게 호흡을 맞춘다.", en: "Match the flow comfortably with relaxed people" }, w: "WIND", s: "윈브" },
-          { t: { ko: "조용히 관찰하다가 마음이 맞는 이와 깊어진다.", en: "Observe quietly and connect deeply with a few" }, w: "MIST", s: "미포" }
+          { t: { ko: "먼저 말을 걸고 에너지를 띄우며 어울린다.", en: "Start conversations first and energize the room" }, f: "PASSION", s: "썬샤" },
+          { t: { ko: "편한 사람들과 자연스럽게 호흡을 맞춘다.", en: "Match the flow comfortably with relaxed people" }, f: "BREEZE", s: "윈브" },
+          { t: { ko: "조용히 관찰하다가 마음이 맞는 이와 깊어진다.", en: "Observe quietly and connect deeply with a few" }, f: "DEEP", s: "미포" }
         ]},
         { q: { ko: "썸 단계에서 내가 선호하는 흐름은?", en: "What pacing do you prefer in early romance?" }, opts: [
-          { t: { ko: "확실한 호감 표현과 빠른 진전", en: "Clear signals and straightforward momentum" }, w: "SUN", s: "썬스" },
-          { t: { ko: "설렘과 유쾌함이 오가는 자연스러운 대화", en: "Playful chemistry and relaxed back-and-forth" }, w: "WIND", s: "윈레" },
-          { t: { ko: "서로의 진심을 확인하며 천천히 깊어지는 시간", en: "Gradual trust built on genuine sincerity" }, w: "MIST", s: "미문" }
+          { t: { ko: "확실한 호감 표현과 빠른 진전", en: "Clear signals and straightforward momentum" }, f: "PASSION", s: "썬스" },
+          { t: { ko: "설렘과 유쾌함이 오가는 자연스러운 대화", en: "Playful chemistry and relaxed back-and-forth" }, f: "BREEZE", s: "윈레" },
+          { t: { ko: "서로의 진심을 확인하며 천천히 깊어지는 시간", en: "Gradual trust built on genuine sincerity" }, f: "DEEP", s: "미문" }
         ]},
         { q: { ko: "주변에서 나에게 자주 하는 말과 가까운 쪽은?", en: "Which phrase sounds closest to what friends say?" }, opts: [
-          { t: { ko: "추진력이 빠르고 마음이 가는 대로 행동한다.", en: "Fast-moving and decisive when motivated" }, w: "SUN", s: "썬번" },
-          { t: { ko: "어디서든 잘 어울리고 센스가 있다.", en: "Adaptable everywhere with quick wit" }, w: "WIND", s: "윈레" },
-          { t: { ko: "속이 깊고 한결같이 믿음직하다.", en: "Thoughtful inside and steady over time" }, w: "MIST", s: "미문" }
+          { t: { ko: "추진력이 빠르고 마음이 가는 대로 행동한다.", en: "Fast-moving and decisive when motivated" }, f: "PASSION", s: "썬번" },
+          { t: { ko: "어디서든 잘 어울리고 센스가 있다.", en: "Adaptable everywhere with quick wit" }, f: "BREEZE", s: "윈레" },
+          { t: { ko: "속이 깊고 한결같이 믿음직하다.", en: "Thoughtful inside and steady over time" }, f: "DEEP", s: "미문" }
         ]},
         { q: { ko: "상대가 갑자기 거리를 두는 것 같을 때?", en: "When someone seems to pull away suddenly?" }, opts: [
-          { t: { ko: "이유를 묻거나 솔직하게 확인해 본다.", en: "Ask directly to clear up what is happening" }, w: "SUN", s: "썬스" },
-          { t: { ko: "한 발 물러서서 흐름을 지켜보며 여유를 둔다.", en: "Step back calmly and give natural space" }, w: "WIND", s: "윈클" },
-          { t: { ko: "혼자만의 시간을 가지며 마음을 정리한다.", en: "Spend quiet time alone to sort my feelings" }, w: "MIST", s: "미레" }
+          { t: { ko: "이유를 묻거나 솔직하게 확인해 본다.", en: "Ask directly to clear up what is happening" }, f: "PASSION", s: "썬스" },
+          { t: { ko: "한 발 물러서서 흐름을 지켜보며 여유를 둔다.", en: "Step back calmly and give natural space" }, f: "BREEZE", s: "윈클" },
+          { t: { ko: "혼자만의 시간을 가지며 마음을 정리한다.", en: "Spend quiet time alone to sort my feelings" }, f: "DEEP", s: "미레" }
         ]},
         { q: { ko: "선물이나 챙김의 스타일은?", en: "What fits your style of gift-giving or care?" }, opts: [
-          { t: { ko: "확실하고 기분 좋게 놀라게 해주는 쪽", en: "Bold, cheerful gestures that brighten the day" }, w: "SUN", s: "썬샤" },
-          { t: { ko: "센스 있는 한마디나 취향에 맞는 가벼운 선물", en: "Clever notes or casual treats they enjoy" }, w: "WIND", s: "윈레" },
-          { t: { ko: "흘린 말까지 기억했다가 꼭 맞는 걸 챙기는 쪽", en: "Remembering a passing note and caring quietly" }, w: "MIST", s: "미듀" }
+          { t: { ko: "확실하고 기분 좋게 놀라게 해주는 쪽", en: "Bold, cheerful gestures that brighten the day" }, f: "PASSION", s: "썬샤" },
+          { t: { ko: "센스 있는 한마디나 취향에 맞는 가벼운 선물", en: "Clever notes or casual treats they enjoy" }, f: "BREEZE", s: "윈레" },
+          { t: { ko: "흘린 말까지 기억했다가 꼭 맞는 걸 챙기는 쪽", en: "Remembering a passing note and caring quietly" }, f: "DEEP", s: "미듀" }
         ]},
         { q: { ko: "연애에서 가장 소중한 분위기는?", en: "What atmosphere matters most in a relationship?" }, opts: [
-          { t: { ko: "뜨겁고 확실하게 부딪히는 열정", en: "Warm, unmistakable spark and devotion" }, w: "SUN", s: "썬스" },
-          { t: { ko: "구속 없이 편안하고 자유로운 호흡", en: "Easy breathing room without pressure" }, w: "WIND", s: "윈클" },
-          { t: { ko: "차분하게 깊어지는 신뢰와 안정", en: "Calm trust that deepens over time" }, w: "MIST", s: "미레" }
+          { t: { ko: "뜨겁고 확실하게 부딪히는 열정", en: "Warm, unmistakable spark and devotion" }, f: "PASSION", s: "썬스" },
+          { t: { ko: "구속 없이 편안하고 자유로운 호흡", en: "Easy breathing room without pressure" }, f: "BREEZE", s: "윈클" },
+          { t: { ko: "차분하게 깊어지는 신뢰와 안정", en: "Calm trust that deepens over time" }, f: "DEEP", s: "미레" }
         ]},
         { q: { ko: "갈등이 생겼을 때 내 해결 방식은?", en: "How do you usually handle disagreements?" }, opts: [
-          { t: { ko: "빨리 이야기하고 털어내는 편", en: "Talk it out promptly and clear the air" }, w: "SUN", s: "썬번" },
-          { t: { ko: "부담 없이 넘기며 자연스럽게 푸는 편", en: "Keep it light and let tension ease naturally" }, w: "WIND", s: "윈스" },
-          { t: { ko: "감정이 가라앉을 시간을 가진 뒤 차분히 대화하는 편", en: "Cool down first, then speak calmly" }, w: "MIST", s: "미레" }
+          { t: { ko: "빨리 이야기하고 털어내는 편", en: "Talk it out promptly and clear the air" }, f: "PASSION", s: "썬번" },
+          { t: { ko: "부담 없이 넘기며 자연스럽게 푸는 편", en: "Keep it light and let tension ease naturally" }, f: "BREEZE", s: "윈스" },
+          { t: { ko: "감정이 가라앉을 시간을 가진 뒤 차분히 대화하는 편", en: "Cool down first, then speak calmly" }, f: "DEEP", s: "미레" }
         ]},
         { q: { ko: "단둘이 대화할 때 내 모습은?", en: "How are you in a one-on-one conversation?" }, opts: [
-          { t: { ko: "화제를 꺼내며 대화를 주도한다.", en: "Bring topics forward and keep things moving" }, w: "SUN", s: "썬샤" },
-          { t: { ko: "맞장구를 치며 즐거운 흐름을 이어간다.", en: "Bounce ideas back and keep the chat light" }, w: "WIND", s: "윈레" },
-          { t: { ko: "듣는 비중이 높고 핵심을 차분히 말한다.", en: "Listen attentively and share thoughtful points" }, w: "MIST", s: "미문" }
+          { t: { ko: "화제를 꺼내며 대화를 주도한다.", en: "Bring topics forward and keep things moving" }, f: "PASSION", s: "썬샤" },
+          { t: { ko: "맞장구를 치며 즐거운 흐름을 이어간다.", en: "Bounce ideas back and keep the chat light" }, f: "BREEZE", s: "윈레" },
+          { t: { ko: "듣는 비중이 높고 핵심을 차분히 말한다.", en: "Listen attentively and share thoughtful points" }, f: "DEEP", s: "미문" }
         ]},
         { q: { ko: "관계에서 가장 피곤함을 느끼는 순간은?", en: "What feels most draining in relationships?" }, opts: [
-          { t: { ko: "답답하게 질질 끌며 속마음을 감출 때", en: "Dragging things out without clear honesty" }, w: "SUN", s: "썬플" },
-          { t: { ko: "과한 간섭과 무거운 감정 압박이 이어질 때", en: "Heavy clinginess and constant pressure" }, w: "WIND", s: "윈클" },
-          { t: { ko: "겉돌며 진정성 없이 말만 앞설 때", en: "Surface-level talk lacking real sincerity" }, w: "MIST", s: "미포" }
+          { t: { ko: "답답하게 질질 끌며 속마음을 감출 때", en: "Dragging things out without clear honesty" }, f: "PASSION", s: "썬플" },
+          { t: { ko: "과한 간섭과 무거운 감정 압박이 이어질 때", en: "Heavy clinginess and constant pressure" }, f: "BREEZE", s: "윈클" },
+          { t: { ko: "겉돌며 진정성 없이 말만 앞설 때", en: "Surface-level talk lacking real sincerity" }, f: "DEEP", s: "미포" }
         ]},
         { q: { ko: "상대의 호감 표현 중 가장 와닿는 건?", en: "Which sign of interest resonates most with you?" }, opts: [
-          { t: { ko: "망설임 없는 직진과 분명한 행동", en: "Clear, direct action without hesitation" }, w: "SUN", s: "썬플" },
-          { t: { ko: "센스 있는 칭찬과 편한 호흡", en: "Witty warmth and effortless rapport" }, w: "WIND", s: "윈브" },
-          { t: { ko: "말없이 챙겨주는 세심하고 일관된 배려", en: "Quiet, steady thoughtfulness in small details" }, w: "MIST", s: "미듀" }
+          { t: { ko: "망설임 없는 직진과 분명한 행동", en: "Clear, direct action without hesitation" }, f: "PASSION", s: "썬플" },
+          { t: { ko: "센스 있는 칭찬과 편한 호흡", en: "Witty warmth and effortless rapport" }, f: "BREEZE", s: "윈브" },
+          { t: { ko: "말없이 챙겨주는 세심하고 일관된 배려", en: "Quiet, steady thoughtfulness in small details" }, f: "DEEP", s: "미듀" }
         ]},
         { q: { ko: "약속을 잡을 때 내 스타일은?", en: "How do you usually plan meetups?" }, opts: [
-          { t: { ko: "날짜와 장소를 바로 정하며 시원하게 잡는다.", en: "Decide time and place clearly and move fast" }, w: "SUN", s: "썬번" },
-          { t: { ko: "그때 기분과 흐름에 맞춰 유연하게 정한다.", en: "Stay flexible and adjust to the flow" }, w: "WIND", s: "윈클" },
-          { t: { ko: "상대 일정과 컨디션을 먼저 살핀다.", en: "Check the other person's schedule and energy first" }, w: "MIST", s: "미듀" }
+          { t: { ko: "날짜와 장소를 바로 정하며 시원하게 잡는다.", en: "Decide time and place clearly and move fast" }, f: "PASSION", s: "썬번" },
+          { t: { ko: "그때 기분과 흐름에 맞춰 유연하게 정한다.", en: "Stay flexible and adjust to the flow" }, f: "BREEZE", s: "윈클" },
+          { t: { ko: "상대 일정과 컨디션을 먼저 살핀다.", en: "Check the other person's schedule and energy first" }, f: "DEEP", s: "미듀" }
         ]},
         { q: { ko: "관계에서 선을 긋게 되는 계기는?", en: "What makes you draw a clear boundary?" }, opts: [
-          { t: { ko: "태도나 행동이 선을 넘을 때 바로", en: "When attitude or actions cross a line right away" }, w: "SUN", s: "썬플" },
-          { t: { ko: "대화 결이 안 맞고 피곤할 때", en: "When the rhythm feels draining and off" }, w: "WIND", s: "윈스" },
-          { t: { ko: "신뢰가 깨지거나 속내를 감출 때", en: "When trust breaks or true feelings are hidden" }, w: "MIST", s: "미포" }
+          { t: { ko: "태도나 행동이 선을 넘을 때 바로", en: "When attitude or actions cross a line right away" }, f: "PASSION", s: "썬플" },
+          { t: { ko: "대화 결이 안 맞고 피곤할 때", en: "When the rhythm feels draining and off" }, f: "BREEZE", s: "윈스" },
+          { t: { ko: "신뢰가 깨지거나 속내를 감출 때", en: "When trust breaks or true feelings are hidden" }, f: "DEEP", s: "미포" }
         ]},
         { q: { ko: "친해지는 속도를 돌아보면 나는?", en: "How fast do you warm up to new people?" }, opts: [
-          { t: { ko: "결이 맞으면 순식간에 가까워진다.", en: "Click fast when the energy matches" }, w: "SUN", s: "썬샤" },
-          { t: { ko: "가볍게 웃으며 빠르게 친해지되 선은 편하다.", en: "Warm up easily with friendly, relaxed boundaries" }, w: "WIND", s: "윈스" },
-          { t: { ko: "천천히 시간을 들이며 믿음이 쌓여야 열린다.", en: "Open up gradually as trust builds" }, w: "MIST", s: "미포" }
+          { t: { ko: "결이 맞으면 순식간에 가까워진다.", en: "Click fast when the energy matches" }, f: "PASSION", s: "썬샤" },
+          { t: { ko: "가볍게 웃으며 빠르게 친해지되 선은 편하다.", en: "Warm up easily with friendly, relaxed boundaries" }, f: "BREEZE", s: "윈스" },
+          { t: { ko: "천천히 시간을 들이며 믿음이 쌓여야 열린다.", en: "Open up gradually as trust builds" }, f: "DEEP", s: "미포" }
         ]},
         { q: { ko: "관계가 오래가기 위해 가장 중요한 것은?", en: "What matters most for lasting relationships?" }, opts: [
-          { t: { ko: "솔직한 표현과 변치 않는 열정", en: "Honest expression and steady enthusiasm" }, w: "SUN", s: "썬스" },
-          { t: { ko: "서로 숨 막히지 않는 여유와 즐거운 소통", en: "Easy breathing room and enjoyable talk" }, w: "WIND", s: "윈브" },
-          { t: { ko: "깊은 신뢰와 서로를 아끼는 진심", en: "Deep trust and mutual care" }, w: "MIST", s: "미문" }
+          { t: { ko: "솔직한 표현과 변치 않는 열정", en: "Honest expression and steady enthusiasm" }, f: "PASSION", s: "썬스" },
+          { t: { ko: "서로 숨 막히지 않는 여유와 즐거운 소통", en: "Easy breathing room and enjoyable talk" }, f: "BREEZE", s: "윈브" },
+          { t: { ko: "깊은 신뢰와 서로를 아끼는 진심", en: "Deep trust and mutual care" }, f: "DEEP", s: "미문" }
         ]},
         { q: { ko: "데이트 코스를 짤 때 내 성향은?", en: "How do you plan a date?" }, opts: [
-          { t: { ko: "가 보고 싶은 곳을 골라 먼저 제안한다.", en: "Pick a fun spot I want and suggest it directly" }, w: "SUN", s: "썬번" },
-          { t: { ko: "분위기 좋은 곳 위주로 가볍게 골라 본다.", en: "Choose easygoing spots that fit the mood" }, w: "WIND", s: "윈브" },
-          { t: { ko: "상대가 좋아할 만한 취향과 동선을 떠올린다.", en: "Think of places and routes suited to them" }, w: "MIST", s: "미듀" }
+          { t: { ko: "가 보고 싶은 곳을 골라 먼저 제안한다.", en: "Pick a fun spot I want and suggest it directly" }, f: "PASSION", s: "썬번" },
+          { t: { ko: "분위기 좋은 곳 위주로 가볍게 골라 본다.", en: "Choose easygoing spots that fit the mood" }, f: "BREEZE", s: "윈브" },
+          { t: { ko: "상대가 좋아할 만한 취향과 동선을 떠올린다.", en: "Think of places and routes suited to them" }, f: "DEEP", s: "미듀" }
         ]},
         { q: { ko: "연락 빈도에 대한 내 생각은?", en: "How do you feel about messaging frequency?" }, opts: [
-          { t: { ko: "보고 싶을 때 자주 나누는 편이 좋다.", en: "Frequent messages feel natural when I miss them" }, w: "SUN", s: "썬스" },
-          { t: { ko: "서로 부담 없는 리듬이면 충분하다.", en: "Any comfortable, low-pressure rhythm works" }, w: "WIND", s: "윈클" },
-          { t: { ko: "짧아도 진심이 담긴 대화가 더 중요하다.", en: "Sincere talks matter more than constant pings" }, w: "MIST", s: "미문" }
+          { t: { ko: "보고 싶을 때 자주 나누는 편이 좋다.", en: "Frequent messages feel natural when I miss them" }, f: "PASSION", s: "썬스" },
+          { t: { ko: "서로 부담 없는 리듬이면 충분하다.", en: "Any comfortable, low-pressure rhythm works" }, f: "BREEZE", s: "윈클" },
+          { t: { ko: "짧아도 진심이 담긴 대화가 더 중요하다.", en: "Sincere talks matter more than constant pings" }, f: "DEEP", s: "미문" }
         ]},
         { q: { ko: "오해가 생겼을 때 내 태도는?", en: "What is your attitude when a misunderstanding happens?" }, opts: [
-          { t: { ko: "오래 끌지 않고 바로 짚고 넘어가려 한다.", en: "Clear it up promptly without letting it linger" }, w: "SUN", s: "썬플" },
-          { t: { ko: "부드럽게 웃으며 풀고 분위기를 가볍게 만든다.", en: "Smooth things over gently and keep it light" }, w: "WIND", s: "윈스" },
-          { t: { ko: "상대 입장을 한 번 더 헤아린 뒤 말한다.", en: "Consider their side first before speaking" }, w: "MIST", s: "미레" }
+          { t: { ko: "오래 끌지 않고 바로 짚고 넘어가려 한다.", en: "Clear it up promptly without letting it linger" }, f: "PASSION", s: "썬플" },
+          { t: { ko: "부드럽게 웃으며 풀고 분위기를 가볍게 만든다.", en: "Smooth things over gently and keep it light" }, f: "BREEZE", s: "윈스" },
+          { t: { ko: "상대 입장을 한 번 더 헤아린 뒤 말한다.", en: "Consider their side first before speaking" }, f: "DEEP", s: "미레" }
         ]},
         { q: { ko: "내가 진심을 다해 마음을 열 때는?", en: "When do you truly open your heart?" }, opts: [
-          { t: { ko: "마음이 닿았다고 느꼈을 때 망설이지 않는다.", en: "Once I feel the connection, I don't hold back" }, w: "SUN", s: "썬샤" },
-          { t: { ko: "함께 있을 때 꾸밈없이 편하다고 느낄 때다.", en: "When I can be completely relaxed and myself" }, w: "WIND", s: "윈브" },
-          { t: { ko: "시간을 거치며 믿음이 확실해졌을 때다.", en: "After trust becomes clear over time" }, w: "MIST", s: "미포" }
+          { t: { ko: "마음이 닿았다고 느꼈을 때 망설이지 않는다.", en: "Once I feel the connection, I don't hold back" }, f: "PASSION", s: "썬샤" },
+          { t: { ko: "함께 있을 때 꾸밈없이 편하다고 느낄 때다.", en: "When I can be completely relaxed and myself" }, f: "BREEZE", s: "윈브" },
+          { t: { ko: "시간을 거치며 믿음이 확실해졌을 때다.", en: "After trust becomes clear over time" }, f: "DEEP", s: "미포" }
         ]},
         { q: { ko: "나를 가장 잘 설명하는 관계 키워드는?", en: "Which keyword best describes your relationship style?" }, opts: [
-          { t: { ko: "선명한 열정과 빠른 실행력", en: "Clear passion and fast action" }, w: "SUN", s: "썬스" },
-          { t: { ko: "유연한 호흡과 자연스러운 여유", en: "Flexible flow and easy breathing room" }, w: "WIND", s: "윈클" },
-          { t: { ko: "차분한 신뢰와 깊은 진심", en: "Calm trust and genuine depth" }, w: "MIST", s: "미레" }
+          { t: { ko: "선명한 열정과 빠른 실행력", en: "Clear passion and fast action" }, f: "PASSION", s: "썬스" },
+          { t: { ko: "유연한 호흡과 자연스러운 여유", en: "Flexible flow and easy breathing room" }, f: "BREEZE", s: "윈클" },
+          { t: { ko: "차분한 신뢰와 깊은 진심", en: "Calm trust and genuine depth" }, f: "DEEP", s: "미레" }
         ]}
       ];
 
@@ -1538,17 +1694,17 @@
         ko: {
           brand: "기상관측소 · 나의 연애 기류",
           tabs: { home: "홈", dex: "날씨 도감", compat: "궁합 설명" },
-          pillSun: "썬파 · 직진·열정",
-          pillWind: "윈파 · 유연·자유",
-          pillMist: "미파 · 신중·깊이",
+          pillPassion: "열정기류 · 직진·열정",
+          pillBreeze: "자유기류 · 유연·자유",
+          pillDeep: "심해기류 · 신중·깊이",
           heroTitle: "내가 몰랐던 나의 연애 기상도를 만나보세요",
           heroKicker: "기상관측소 · 감정 날씨 12가지 기류 성향",
-          heroDesc: "25가지 일상 상황 질문으로 나의 기류 성향과 12가지 날씨 유형, 내 기준 12유형 궁합과 해법까지 한 번에 확인해 보세요.",
+          heroDesc: "25가지 일상 상황 질문으로 나의 기류 성향과 12가지 날씨 유형, 내 기준 12유형 궁합과 해법, 144종 궁합 탐색까지 한 번에 확인해 보세요.",
           startBtn: "지금 바로 연애 기류 테스트 시작 →",
           majorCards: [
-            { code: "썬번", label: "썬파 기류", desc: "직진과 열정의 기류" },
-            { code: "윈레", label: "윈파 기류", desc: "유연과 자유의 기류" },
-            { code: "미문", label: "미파 기류", desc: "신중과 깊이의 기류" }
+            { code: "썬번", label: "열정기류", desc: "직진과 열정의 기류" },
+            { code: "윈레", label: "자유기류", desc: "유연과 자유의 기류" },
+            { code: "미문", label: "심해기류", desc: "신중과 깊이의 기류" }
           ],
           insightsTitle: "나의 관계 패턴을 선명하게 이해할 수 있을까요?",
           insightsSub: "연애와 인간관계를 풀어주는 4가지 핵심 관점",
@@ -1556,7 +1712,7 @@
             { n: "01", title: "자기 이해", body: "호감이 생길 때와 마음이 식을 때 나타나는 나만의 감정 속도와 표현 방식을 돌아봅니다." },
             { n: "02", title: "더 나은 연애·썸", body: "상대와의 호흡 차이로 생기는 오해를 줄이고, 내 기류에 맞는 소통 방식을 확인합니다." },
             { n: "03", title: "모임 포지션 파악", body: "여럿이 모인 자리에서 내가 자연스럽게 맡는 역할과 에너지가 소모되는 지점을 짚어 줍니다." },
-            { n: "04", title: "내 기준 궁합 해법", body: "잘 맞는 상대와의 강점과 주의할 상대와의 조율 해법을 내 유형 기준으로 안내합니다." }
+            { n: "04", title: "내 기준 궁합 해법", body: "잘 맞는 상대와의 시너지와 주의할 상대와의 조율 해법을 내 유형 기준으로 안내합니다." }
           ],
           compareTitle: "기상관측소 · 나의 연애 기류만의 차별점",
           compareSub: "내 성향 기준 궁합 설명과 실전 해법까지 담았습니다",
@@ -1569,62 +1725,64 @@
           labTitle: "기상관측소 · 나의 연애 기류",
           labItems: [
             "✓ 기류 비율(%) + 12가지 날씨 유형 정밀 매칭",
-            "✓ 내 기준 찰떡궁합·주의궁합 해법 및 12유형 궁합 제공",
+            "✓ 내 기준 찰떡궁합 시너지·주의궁합 해법 및 12유형 궁합 제공",
             "✓ 궁합 설명 탭에서 144종(12×12) 전체 조합 탐색 가능"
           ],
           reviewsTitle: "참여자 테스트 소감 모음",
-          reviewsSub: "지인·동료 소감 기록 (메일로 받은 후기도 이곳 배열에 추가할 수 있습니다)",
+          reviewsSub: "지인·동료 소감 기록 (메일로 받은 후기도 이곳 배열에 추가해 관리할 수 있습니다)",
           bottomCtaTitle: "나의 연애 기류 성향, 지금 확인해 볼까요?",
           bottomCtaSub: "25문항으로 내 기류와 12유형 궁합 해법을 빠르게 만나보세요.",
           bottomCtaBtn: "연애 기류 테스트 시작하기 →",
           policyTitle: "서비스 안내 및 정책",
-          policySub: "문의 메일: beaverjh@gamil.com",
+          policySub: "문의 메일: beaverjh@gmail.com",
           policies: [
             { title: "서비스 소개", body: "기상관측소 · 나의 연애 기류는 일상 속 소통과 연애 흐름을 날씨 기류로 풀어보는 자기이해 콘텐츠입니다." },
             { title: "면책 조항", body: "본 테스트와 도감·궁합 설명은 참고용 자기이해 콘텐츠이며, 의학적·심리학적 전문 진단을 대체하지 않습니다." },
-            { title: "개인정보 안내", body: "문항 응답은 브라우저 내에서만 계산되며 별도 서버에 개인정보를 저장하지 않습니다. 문의: beaverjh@gamil.com" }
+            { title: "개인정보 안내", body: "문항 응답은 브라우저 내에서만 계산되며 별도 서버에 개인정보를 저장하지 않습니다. 문의: beaverjh@gmail.com" }
           ],
           qLabel: (c, t) => `질문 ${c} / ${t}`,
           prevBtn: "이전",
           nextBtn: "다음",
           finishBtn: "결과 확인하기",
-          ratioSun: "썬파 (직진·열정)",
-          ratioWind: "윈파 (유연·자유)",
-          ratioMist: "미파 (신중·깊이)",
+          ratioPassion: "열정기류 (직진·열정)",
+          ratioBreeze: "자유기류 (유연·자유)",
+          ratioDeep: "심해기류 (신중·깊이)",
           deepHeaders: ["성향 총평", "연애 · 호감 시그널", "대화 · 갈등 습관", "관계 편안 팁"],
           chemTitle: "내 유형 기준 찰떡궁합 & 주의궁합 해법",
           goodLabel: "찰떡궁합",
           cautionLabel: "주의궁합 · 풀어나가는 해법",
           twelveRelTitle: "내 성향 기준 12가지 유형과의 궁합 설명",
           twelveRelSub: "나를 포함한 12가지 날씨 유형과 만났을 때의 흐름과 포인트를 정리했습니다.",
+          kakaoShareBtn: "카카오톡 공유하기",
+          copyLinkBtn: "링크 복사",
           goDexBtn: "날씨 도감 보기",
           goCompatBtn: "궁합 설명 보기",
           retryBtn: "테스트 다시 하기",
           dexTitle: "기상관측소 · 날씨 도감",
           dexSub: "12가지 날씨 유형을 대분류 순서(3줄 × 4개)로 살펴보세요.",
-          filters: [["ALL", "전체 (12종)"], ["SUN", "썬파 (4종)"], ["WIND", "윈파 (4종)"], ["MIST", "미파 (4종)"]],
+          filters: [["ALL", "전체 (12종)"], ["PASSION", "열정기류 (4종)"], ["BREEZE", "자유기류 (4종)"], ["DEEP", "심해기류 (4종)"]],
           compatTitle: "기상관측소 · 궁합 설명 (12×12)",
           compatSub: "내 유형과 상대 유형을 골라 144종 궁합 중 원하는 조합을 바로 확인하세요.",
           pickerLabel: "내 유형과 상대 유형 선택",
           myTypeLabel: "내 유형",
           partnerTypeLabel: "상대 유형",
           compatAllTitle: (myCode) => `${myCode} 기준 12가지 상대 조합 전체 보기`,
-          footerCopy: "© 2026 기상관측소 · 나의 연애 기류 · 문의: beaverjh@gamil.com"
+          footerCopy: "기상관측소 · 나의 연애 기류 · 문의: beaverjh@gmail.com"
         },
         en: {
           brand: "Weather Observatory · My Love Flow",
           tabs: { home: "Home", dex: "Weather Dex", compat: "Compatibility" },
-          pillSun: "SUN · Direct & Bold",
-          pillWind: "WIND · Flexible & Free",
-          pillMist: "MIST · Thoughtful & Deep",
+          pillPassion: "Passion Drift · Direct & Bold",
+          pillBreeze: "Breeze Drift · Flexible & Free",
+          pillDeep: "Deep Current · Thoughtful & Deep",
           heroTitle: "Discover Your Hidden Love Weather Map",
           heroKicker: "Weather Observatory · 12 Emotional Weather Flows",
-          heroDesc: "Explore your flow balance, 12 weather types, tailored compatibility and tips from your type, and all 144 pairings across 25 scenarios.",
+          heroDesc: "Explore your flow balance, 12 weather types, tailored compatibility and solutions from your type, and all 144 pairings across 25 scenarios.",
           startBtn: "Start Love Flow Test →",
           majorCards: [
-            { code: "썬번", label: "SUN Flow", desc: "Direct & bold energy" },
-            { code: "윈레", label: "WIND Flow", desc: "Flexible & free energy" },
-            { code: "미문", label: "MIST Flow", desc: "Thoughtful & deep energy" }
+            { code: "썬번", label: "Passion Drift", desc: "Direct & bold flow" },
+            { code: "윈레", label: "Breeze Drift", desc: "Flexible & free flow" },
+            { code: "미문", label: "Deep Current", desc: "Thoughtful & deep flow" }
           ],
           insightsTitle: "Can You Clearly Understand Your Relationship Pattern?",
           insightsSub: "Four core lenses for love and everyday connection",
@@ -1632,7 +1790,7 @@
             { n: "01", title: "Self-Awareness", body: "Notice how your warmth rises or cools down and how you naturally express feelings." },
             { n: "02", title: "Better Romance", body: "Reduce friction from different pacing and find communication habits that fit your flow." },
             { n: "03", title: "Group Dynamics", body: "See the role you naturally take in groups and where your energy gets drained." },
-            { n: "04", title: "Tailored Match Tips", body: "Read strengths with best matches and practical ways to work through tricky pairings." }
+            { n: "04", title: "Tailored Match Tips", body: "Read synergy with best matches and practical ways to work through tricky pairings." }
           ],
           compareTitle: "What Makes My Love Flow Different?",
           compareSub: "Compatibility guidance and practical tips from your perspective",
@@ -1645,7 +1803,7 @@
           labTitle: "Weather Observatory · My Love Flow",
           labItems: [
             "✓ Flow balance (%) + 12 distinct weather types",
-            "✓ Best match, caution + solution & 12-type guide from your view",
+            "✓ Best match synergy, caution + tip & 12-type guide from your view",
             "✓ Explore all 144 (12×12) combinations in Compatibility"
           ],
           reviewsTitle: "Participant Notes & Feedback",
@@ -1654,38 +1812,40 @@
           bottomCtaSub: "Take the 25-question test and explore your 12-type compatibility guide.",
           bottomCtaBtn: "Start Love Flow Test →",
           policyTitle: "Service Info & Policies",
-          policySub: "Contact: beaverjh@gamil.com",
+          policySub: "Contact: beaverjh@gmail.com",
           policies: [
             { title: "About Service", body: "Weather Observatory · My Love Flow is a self-reflection guide exploring romance and communication through weather flows." },
             { title: "Disclaimer", body: "Results are for entertainment and self-reflection only and do not replace medical or psychological advice." },
-            { title: "Privacy Notice", body: "Answers are calculated locally in your browser without storing personal data on a server. Contact: beaverjh@gamil.com" }
+            { title: "Privacy Notice", body: "Answers are calculated locally in your browser without storing personal data on a server. Contact: beaverjh@gmail.com" }
           ],
           qLabel: (c, t) => `Question ${c} / ${t}`,
           prevBtn: "Back",
           nextBtn: "Next",
           finishBtn: "View Result",
-          ratioSun: "SUN (Direct & Bold)",
-          ratioWind: "WIND (Flexible & Free)",
-          ratioMist: "MIST (Thoughtful & Deep)",
+          ratioPassion: "Passion Drift (Direct & Bold)",
+          ratioBreeze: "Breeze Drift (Flexible & Free)",
+          ratioDeep: "Deep Current (Thoughtful & Deep)",
           deepHeaders: ["Overall Flow", "Love & Attraction", "Texting & Conflict", "Relationship Tip"],
           chemTitle: "Best Match & Caution Solution From My Type",
           goodLabel: "Best Match",
           cautionLabel: "Caution & How to Work Through It",
           twelveRelTitle: "12-Type Compatibility Guide From My Perspective",
           twelveRelSub: "How your type flows with all 12 weather personas and what to keep in mind.",
+          kakaoShareBtn: "Share on KakaoTalk",
+          copyLinkBtn: "Copy Link",
           goDexBtn: "Open Weather Dex",
           goCompatBtn: "Open Compatibility",
           retryBtn: "Retake Test",
           dexTitle: "Weather Observatory · Weather Dex",
           dexSub: "Browse all 12 weather types in group order (3 rows × 4 cards).",
-          filters: [["ALL", "All (12)"], ["SUN", "SUN (4)"], ["WIND", "WIND (4)"], ["MIST", "MIST (4)"]],
+          filters: [["ALL", "All (12)"], ["PASSION", "Passion Drift (4)"], ["BREEZE", "Breeze Drift (4)"], ["DEEP", "Deep Current (4)"]],
           compatTitle: "Weather Observatory · Compatibility (12×12)",
           compatSub: "Choose your type and a partner type to inspect any of the 144 pairings.",
           pickerLabel: "Select Your Type & Partner Type",
           myTypeLabel: "My Type",
           partnerTypeLabel: "Partner Type",
-          compatAllTitle: (myCode) => `All 12 Pairings From ${myCode}`,
-          footerCopy: "© 2026 Weather Observatory · My Love Flow · Contact: beaverjh@gamil.com"
+          compatAllTitle: (myName) => `All 12 Pairings From ${myName}`,
+          footerCopy: "Weather Observatory · My Love Flow · Contact: beaverjh@gmail.com"
         }
       };
 
@@ -1710,16 +1870,24 @@
         return copy;
       }
 
+      function getFlowMotionClass(flowKey) {
+        if (flowKey === "BREEZE") return "flow-motion-breeze";
+        return "flow-motion-pulse";
+      }
+
       function getPairingExplanation(myCode, partnerCode) {
         const me = TYPES[myCode] || TYPES["썬샤"];
         const pt = TYPES[partnerCode] || TYPES["미듀"];
+        const myLabel = displayCode(me);
+        const ptLabel = displayCode(pt);
+
         if (myCode === partnerCode) {
           return {
-            tag: currentLang === "ko" ? "동일 기류 공명" : "Same-Type Mirror",
-            cls: "rel-normal",
+            tag: currentLang === "ko" ? "동일 기류 공명" : "Same-Flow Resonance",
+            cls: "rel-resonance",
             text: currentLang === "ko"
-              ? `${me.code}끼리 만나 서로의 마음을 누구보다 빠르게 이해하지만, 같은 습관이 겹칠 때는 한 발 물러서 조율하는 호흡이 필요합니다.`
-              : `Two ${me.code} types understand each other quickly; when shared habits overlap, stepping back to align helps.`
+              ? `${myLabel}끼리 만나 서로의 마음을 누구보다 빠르게 이해하지만, 같은 습관이 겹칠 때는 한 발 물러서 조율하는 호흡이 필요합니다.`
+              : `Two ${myLabel} types understand each other quickly; when shared habits overlap, stepping back to align helps.`
           };
         }
         if (me.goodMatch === partnerCode) {
@@ -1740,8 +1908,8 @@
           tag: currentLang === "ko" ? "조율 케미" : "Balanced Flow",
           cls: "rel-normal",
           text: currentLang === "ko"
-            ? `${me.code}(${me.sub.ko})와 ${pt.code}(${pt.sub.ko})가 만나면 ${pt.shortDesc.ko.toLowerCase()} 성향이 더해져 서로 다른 매력을 채워 줄 수 있습니다.`
-            : `${me.code} and ${pt.code} bring distinct strengths—${pt.shortDesc.en.toLowerCase()}—that add fresh balance when communicated clearly.`
+            ? `${myLabel}(${me.sub.ko})와 ${ptLabel}(${pt.sub.ko})가 만나면 ${pt.shortDesc.ko} 성향이 더해져 서로 다른 매력을 채워 줄 수 있습니다.`
+            : `${myLabel} (${me.sub.en}) and ${ptLabel} (${pt.sub.en}) bring distinct strengths—${pt.shortDesc.en.toLowerCase()}—that add fresh balance when communicated clearly.`
         };
       }
 
@@ -1754,10 +1922,10 @@
           .map(mc => {
             const item = TYPES[mc.code];
             return `
-              <div class="major-card" data-wave="${item.wave}">
+              <div class="major-card" data-flow="${item.flow}">
                 <span class="t-micro" style="font-weight:800; color:${item.color}; margin-bottom:6px;">${mc.label}</span>
                 <div class="major-avatar" style="background-color:${item.bg};">${getAvatarSVG(item.code, 40)}</div>
-                <div class="t-title-sm" style="margin-bottom:2px;">${item.code} · ${item.sub[currentLang]}</div>
+                <div class="t-title-sm" style="margin-bottom:2px;">${displayCode(item)} · ${item.sub[currentLang]}</div>
                 <p class="t-micro">${mc.desc}</p>
               </div>`;
           })
@@ -1765,9 +1933,9 @@
 
         grid.querySelectorAll(".major-card").forEach(el => {
           el.addEventListener("click", () => {
-            const w = el.getAttribute("data-wave") || "ALL";
+            const f = el.getAttribute("data-flow") || "ALL";
             switchTab("dex");
-            renderDex(w);
+            renderDex(f);
           });
         });
       }
@@ -1785,7 +1953,7 @@
                     ${getAvatarSVG(item.code, 32)}
                     <div>
                       <div class="t-small" style="font-weight:800; color:var(--text-main);">${rev.name[currentLang]}</div>
-                      <div class="t-micro" style="color:${item.color}; font-weight:700;">${item.code} · ${item.sub[currentLang]}</div>
+                      <div class="t-micro" style="color:${item.color}; font-weight:700;">${displayCode(item)} · ${item.sub[currentLang]}</div>
                     </div>
                   </div>
                   <span class="t-micro" style="color:var(--accent-cta); font-weight:800;">${rev.stars}</span>
@@ -1807,9 +1975,9 @@
         setText("tab-dex", t.tabs.dex);
         setText("tab-compat", t.tabs.compat);
 
-        setText("ui-pill-sun", t.pillSun);
-        setText("ui-pill-wind", t.pillWind);
-        setText("ui-pill-mist", t.pillMist);
+        setText("ui-pill-passion", t.pillPassion);
+        setText("ui-pill-breeze", t.pillBreeze);
+        setText("ui-pill-deep", t.pillDeep);
         setText("ui-hero-title", t.heroTitle);
         setText("ui-hero-kicker", t.heroKicker);
         setText("ui-hero-desc", t.heroDesc);
@@ -1841,7 +2009,7 @@
               <ul class="compare-list">${t.basicItems.map(li => `<li class="t-small">${li}</li>`).join("")}</ul>
             </div>
             <div class="compare-box lab">
-              <div class="t-title-sm" style="color:var(--sun-badge); text-align:center;">${t.labTitle}</div>
+              <div class="t-title-sm" style="color:var(--passion-badge); text-align:center;">${t.labTitle}</div>
               <ul class="compare-list">${t.labItems.map(li => `<li class="t-small">${li}</li>`).join("")}</ul>
             </div>`
         );
@@ -1867,12 +2035,14 @@
             .join("")
         );
 
-        setText("ui-ratio-sun", t.ratioSun);
-        setText("ui-ratio-wind", t.ratioWind);
-        setText("ui-ratio-mist", t.ratioMist);
+        setText("ui-ratio-passion", t.ratioPassion);
+        setText("ui-ratio-breeze", t.ratioBreeze);
+        setText("ui-ratio-deep", t.ratioDeep);
         setText("ui-chem-highlight-title", t.chemTitle);
         setText("ui-twelve-rel-title", t.twelveRelTitle);
         setText("ui-twelve-rel-sub", t.twelveRelSub);
+        setText("kakao-share-btn", t.kakaoShareBtn);
+        setText("copy-link-btn", t.copyLinkBtn);
         setText("go-dex-btn", t.goDexBtn);
         setText("go-compat-btn", t.goCompatBtn);
         setText("retry-quiz-btn", t.retryBtn);
@@ -1911,16 +2081,17 @@
         const grid = document.getElementById("dex-cards-grid");
         if (!grid) return;
 
-        const items = TYPE_ORDER.map(k => TYPES[k]).filter(item => filter === "ALL" || item.wave === filter);
+        const items = TYPE_ORDER.map(k => TYPES[k]).filter(item => filter === "ALL" || item.flow === filter);
         grid.innerHTML = items
           .map(item => `
             <div class="dex-card">
-              <div class="dex-avatar" style="background-color:${item.bg};">${getAvatarSVG(item.code, 46)}</div>
-              <span class="dex-wave-pill" style="background-color:${item.bg}; color:${item.color};">${item.waveName[currentLang]}</span>
-              <div class="dex-title" style="color:${item.color};">${item.code}</div>
-              <div class="t-small" style="font-weight:700; margin-bottom:4px;">${item.sub[currentLang]}</div>
-              <div class="t-micro" style="margin-bottom:6px;">${item.rarity[currentLang]}</div>
-              <p class="t-micro">${item.shortDesc[currentLang]}</p>
+              <div class="dex-avatar" style="background-color:${item.bg};">${getAvatarSVG(item.code, 44)}</div>
+              <span class="dex-flow-pill" style="background-color:${item.bg}; color:${item.color};">${item.flowName[currentLang]}</span>
+              <div class="dex-title" style="color:${item.color};">${displayCode(item)}</div>
+              <div class="dex-sub-line"><span class="t-small" style="font-weight:700; color:var(--text-main);">${item.sub[currentLang]}</span></div>
+              <div class="dex-origin-line"><span class="t-micro" style="font-weight:700;">${item.origin[currentLang]}</span></div>
+              <div class="dex-rarity-line"><span class="t-micro">${item.rarity[currentLang]}</span></div>
+              <div class="dex-desc-line"><p class="t-micro">${item.shortDesc[currentLang]}</p></div>
             </div>`)
           .join("");
       }
@@ -1959,6 +2130,7 @@
         }));
         currentQIdx = 0;
         answers = new Array(shuffledQuestions.length).fill(null);
+        setText("share-feedback", "");
         switchTab("home");
         showStage("quiz");
         renderQuestion();
@@ -2010,27 +2182,27 @@
       }
 
       function showResult() {
-        const waveScores = { SUN: 0, WIND: 0, MIST: 0 };
+        const flowScores = { PASSION: 0, BREEZE: 0, DEEP: 0 };
         const subScores = {};
         TYPE_ORDER.forEach(k => (subScores[k] = 0));
 
         shuffledQuestions.forEach((qItem, idx) => {
           const picked = qItem.opts[answers[idx]];
           if (!picked) return;
-          waveScores[picked.w] += 1;
+          flowScores[picked.f] += 1;
           if (subScores[picked.s] !== undefined) subScores[picked.s] += 1;
         });
 
         const total = shuffledQuestions.length || 1;
-        const sunPct = Math.round((waveScores.SUN / total) * 100);
-        const windPct = Math.round((waveScores.WIND / total) * 100);
-        const mistPct = Math.max(0, 100 - sunPct - windPct);
+        const passionPct = Math.round((flowScores.PASSION / total) * 100);
+        const breezePct = Math.round((flowScores.BREEZE / total) * 100);
+        const deepPct = Math.max(0, 100 - passionPct - breezePct);
 
-        let topWave = "SUN";
-        if (waveScores.WIND > waveScores[topWave]) topWave = "WIND";
-        if (waveScores.MIST > waveScores[topWave]) topWave = "MIST";
+        let topFlow = "PASSION";
+        if (flowScores.BREEZE > flowScores[topFlow]) topFlow = "BREEZE";
+        if (flowScores.DEEP > flowScores[topFlow]) topFlow = "DEEP";
 
-        const pool = TYPE_ORDER.map(k => TYPES[k]).filter(item => item.wave === topWave);
+        const pool = TYPE_ORDER.map(k => TYPES[k]).filter(item => item.flow === topFlow);
         let winner = pool[0];
         pool.forEach(item => {
           if (subScores[item.code] > subScores[winner.code]) winner = item;
@@ -2039,16 +2211,16 @@
         latestCode = winner.code;
         selectedMyCompat = winner.code;
 
-        setText("ratio-sun-val", `${sunPct}%`);
-        setText("ratio-wind-val", `${windPct}%`);
-        setText("ratio-mist-val", `${mistPct}%`);
+        setText("ratio-passion-val", `${passionPct}%`);
+        setText("ratio-breeze-val", `${breezePct}%`);
+        setText("ratio-deep-val", `${deepPct}%`);
 
-        const sBar = document.getElementById("ratio-sun-bar");
-        const wBar = document.getElementById("ratio-wind-bar");
-        const mBar = document.getElementById("ratio-mist-bar");
-        if (sBar) sBar.style.width = `${sunPct}%`;
-        if (wBar) wBar.style.width = `${windPct}%`;
-        if (mBar) mBar.style.width = `${mistPct}%`;
+        const pBar = document.getElementById("ratio-passion-bar");
+        const bBar = document.getElementById("ratio-breeze-bar");
+        const dBar = document.getElementById("ratio-deep-bar");
+        if (pBar) pBar.style.width = `${passionPct}%`;
+        if (bBar) bBar.style.width = `${breezePct}%`;
+        if (dBar) dBar.style.width = `${deepPct}%`;
 
         renderResultDetails(winner.code);
         showStage("result");
@@ -2060,14 +2232,16 @@
         const t = I18N[currentLang];
         const goodPartner = TYPES[item.goodMatch];
         const cautionPartner = TYPES[item.cautionMatch];
+        const motionClass = getFlowMotionClass(item.flow);
 
         const banner = document.getElementById("result-banner-box");
         if (banner) banner.style.backgroundColor = item.bg;
 
-        setHTML("result-avatar-box", getAvatarSVG(item.code, 54));
-        setText("result-wave-badge", item.waveName[currentLang]);
-        setText("result-type-title", currentLang === "ko" ? item.code : `${item.code} · ${item.en}`);
+        setHTML("result-avatar-box", `<div class="${motionClass}">${getAvatarSVG(item.code, 54)}</div>`);
+        setText("result-flow-badge", item.flowName[currentLang]);
+        setText("result-type-title", displayCode(item));
         setText("result-type-sub", item.sub[currentLang]);
+        setText("result-origin-line", item.origin[currentLang]);
         setText("result-rarity-tag", item.rarity[currentLang]);
         setText("result-quote", item.quote[currentLang]);
 
@@ -2096,12 +2270,14 @@
           "result-chem-pair-grid",
           `
             <div class="chem-box good">
-              <div class="t-title-sm" style="color:#087F5B; margin-bottom:6px;">${t.goodLabel} · ${item.code} × ${goodPartner.code} (${goodPartner.sub[currentLang]})</div>
+              <div class="t-title-sm" style="color:#087F5B; margin-bottom:6px;">${t.goodLabel} · ${displayCode(item)} × ${displayCode(goodPartner)} (${goodPartner.sub[currentLang]})</div>
               <p class="t-small">${item.goodReason[currentLang]}</p>
+              <div class="chem-highlight-tag">${item.goodSynergy[currentLang]}</div>
             </div>
             <div class="chem-box caution">
-              <div class="t-title-sm" style="color:#C92A2A; margin-bottom:6px;">${t.cautionLabel} · ${item.code} × ${cautionPartner.code} (${cautionPartner.sub[currentLang]})</div>
+              <div class="t-title-sm" style="color:#C92A2A; margin-bottom:6px;">${t.cautionLabel} · ${displayCode(item)} × ${displayCode(cautionPartner)} (${cautionPartner.sub[currentLang]})</div>
               <p class="t-small">${item.cautionFix[currentLang]}</p>
+              <div class="chem-highlight-tag">${item.cautionSolution[currentLang]}</div>
             </div>`
         );
 
@@ -2115,7 +2291,7 @@
                 <div style="flex-shrink:0; margin-top:2px;">${getAvatarSVG(other.code, 34)}</div>
                 <div>
                   <span class="rel-badge ${info.cls}">${info.tag}</span>
-                  <div class="t-small" style="font-weight:800; color:var(--text-main); margin-bottom:2px;">${item.code} × ${other.code} (${other.sub[currentLang]})</div>
+                  <div class="t-small" style="font-weight:800; color:var(--text-main); margin-bottom:2px;">${displayCode(item)} × ${displayCode(other)} (${other.sub[currentLang]})</div>
                   <p class="t-micro">${info.text}</p>
                 </div>
               </div>`;
@@ -2131,7 +2307,7 @@
         const makeOpts = selected =>
           TYPE_ORDER.map(code => {
             const item = TYPES[code];
-            return `<option value="${code}" ${code === selected ? "selected" : ""}>${item.code} · ${item.sub[currentLang]}</option>`;
+            return `<option value="${code}" ${code === selected ? "selected" : ""}>${displayCode(item)} · ${item.sub[currentLang]}</option>`;
           }).join("");
 
         mySel.innerHTML = makeOpts(selectedMyCompat);
@@ -2145,30 +2321,52 @@
         const pt = TYPES[selectedPartnerCompat] || TYPES["미듀"];
         const info = getPairingExplanation(me.code, pt.code);
 
+        let cardTint = "#FCFBF9";
+        let borderTint = "var(--border-light)";
+        if (me.code === pt.code) {
+          cardTint = "#F3F0FF";
+          borderTint = "#D0BFFF";
+        } else if (me.goodMatch === pt.code) {
+          cardTint = "#F4FBF7";
+          borderTint = "#B2F2BB";
+        } else if (me.cautionMatch === pt.code) {
+          cardTint = "#FFF8F6";
+          borderTint = "#FFC9C9";
+        }
+
+        card.style.backgroundColor = cardTint;
+        card.style.borderColor = borderTint;
+
+        const meMotion = getFlowMotionClass(me.flow);
+        const ptMotion = getFlowMotionClass(pt.flow);
+
         card.innerHTML = `
-          <div class="compat-duo-head">
-            <div style="display:flex; align-items:center; gap:8px;">
-              ${getAvatarSVG(me.code, 44)}
-              <div>
-                <div class="t-title-sm" style="color:${me.color};">${me.code}</div>
-                <div class="t-micro">${me.sub[currentLang]}</div>
+          <div class="compat-white-panel">
+            <div class="compat-duo-head">
+              <div style="display:flex; align-items:center; gap:8px;">
+                <div class="${meMotion}">${getAvatarSVG(me.code, 44)}</div>
+                <div>
+                  <div class="t-title-sm" style="color:${me.color};">${displayCode(me)}</div>
+                  <div class="t-micro">${me.sub[currentLang]}</div>
+                </div>
+              </div>
+              <span class="rel-badge ${info.cls}" style="font-size:0.78rem; padding:4px 12px;">${info.tag}</span>
+              <div style="display:flex; align-items:center; gap:8px;">
+                <div class="${ptMotion}">${getAvatarSVG(pt.code, 44)}</div>
+                <div>
+                  <div class="t-title-sm" style="color:${pt.color};">${displayCode(pt)}</div>
+                  <div class="t-micro">${pt.sub[currentLang]}</div>
+                </div>
               </div>
             </div>
-            <span class="rel-badge ${info.cls}" style="font-size:0.78rem; padding:4px 12px;">${info.tag}</span>
-            <div style="display:flex; align-items:center; gap:8px;">
-              ${getAvatarSVG(pt.code, 44)}
-              <div>
-                <div class="t-title-sm" style="color:${pt.color};">${pt.code}</div>
-                <div class="t-micro">${pt.sub[currentLang]}</div>
-              </div>
-            </div>
-          </div>
-          <p class="t-body" style="text-align:center;">${info.text}</p>`;
+            <p class="t-body" style="text-align:center;">${info.text}</p>
+          </div>`;
       }
 
       function renderCompatAllForMyType() {
         const t = I18N[currentLang];
-        setText("ui-compat-all-title", t.compatAllTitle(selectedMyCompat));
+        const meObj = TYPES[selectedMyCompat] || TYPES["썬샤"];
+        setText("ui-compat-all-title", t.compatAllTitle(displayCode(meObj)));
         const grid = document.getElementById("compat-all-grid");
         if (!grid) return;
 
@@ -2178,7 +2376,7 @@
           return `
             <div class="compat-mini-card" data-partner="${otherCode}">
               <span class="rel-badge ${info.cls}">${info.tag}</span>
-              <div class="t-small" style="font-weight:800; color:var(--text-main); margin-bottom:3px;">${selectedMyCompat} × ${otherCode} (${other.sub[currentLang]})</div>
+              <div class="t-small" style="font-weight:800; color:var(--text-main); margin-bottom:3px;">${displayCode(meObj)} × ${displayCode(other)} (${other.sub[currentLang]})</div>
               <p class="t-micro">${info.text}</p>
             </div>`;
         }).join("");
@@ -2191,6 +2389,45 @@
             renderCompatDetail();
           });
         });
+      }
+
+      function shareToKakao() {
+        const item = TYPES[latestCode] || TYPES["썬샤"];
+        const shareText = currentLang === "ko"
+          ? `[기상관측소 · 나의 연애 기류] 내 유형은 ${item.code} (${item.sub.ko})! ${item.quote.ko} · 썸네일: ${OG_IMAGE_URL} · 링크: ${SHARE_URL}`
+          : `[Weather Observatory · My Love Flow] My type is ${item.enCode} (${item.sub.en})! ${item.quote.en} · Link: ${SHARE_URL}`;
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(shareText).then(() => {
+            setText(
+              "share-feedback",
+              currentLang === "ko"
+                ? "카카오톡 공유용 안내 문구와 링크가 복사되었습니다. 채팅창에 붙여넣어 보내 보세요!"
+                : "Share message and link copied. Paste it into KakaoTalk!"
+            );
+          }).catch(() => {
+            setText("share-feedback", `${SHARE_URL}`);
+          });
+        } else {
+          setText("share-feedback", `${SHARE_URL}`);
+        }
+      }
+
+      function copyMainLink() {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(SHARE_URL).then(() => {
+            setText(
+              "share-feedback",
+              currentLang === "ko"
+                ? `링크가 복사되었습니다: ${SHARE_URL}`
+                : `Link copied: ${SHARE_URL}`
+            );
+          }).catch(() => {
+            setText("share-feedback", SHARE_URL);
+          });
+        } else {
+          setText("share-feedback", SHARE_URL);
+        }
       }
 
       function setLanguage(lang) {
@@ -2254,6 +2491,12 @@
             }
           });
         }
+
+        const kakaoBtn = document.getElementById("kakao-share-btn");
+        if (kakaoBtn) kakaoBtn.addEventListener("click", shareToKakao);
+
+        const copyBtn = document.getElementById("copy-link-btn");
+        if (copyBtn) copyBtn.addEventListener("click", copyMainLink);
 
         const goDexBtn = document.getElementById("go-dex-btn");
         if (goDexBtn) goDexBtn.addEventListener("click", () => switchTab("dex"));
