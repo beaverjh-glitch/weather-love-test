@@ -7,8 +7,8 @@
   <meta name="description" content="나와 상대의 마음 기류를 읽는 연애 기상관측소 · 12가지 기류 성향 분석과 12×12 궁합 탐색" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="기상관측소 · 나의 연애 기류" />
-  <meta property="og:title" content="기상관측소 · 나의 연애 기류" />
-  <meta property="og:description" content="나와 상대의 마음 기류를 읽는 연애 기상관측소 · 12가지 기류 성향 분석과 12×12 궁합 탐색" />
+  <meta property="og:title" content="나의 연애 기류는? 12가지 날씨 성향 & 144조합 궁합 관측소" />
+  <meta property="og:description" content="설렘이 다가올 때 우리의 마음은 어떤 날씨로 흐를까요? 25문항 관측으로 나만의 기류와 144커플 궁합을 확인해 보세요." />
   <meta property="og:image" content="https://beaverjh-glitch.github.io/weather-love-test/og-thumbnail.png" />
   <meta property="og:url" content="https://beaverjh-glitch.github.io/weather-love-test/" />
   <style>
@@ -805,7 +805,19 @@
       color: var(--accent-rose);
       font-weight: 800;
       font-size: 13.5px;
-      margin-bottom: 6px;
+      margin-bottom: 14px;
+    }
+
+    .result-meme-hook {
+      max-width: 640px;
+      margin: 6px auto 0;
+      padding: 12px 18px;
+      border-radius: 16px;
+      background: #FFF9FB;
+      border: 1px dashed #F3B8C8;
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text-main);
     }
 
     .action-row {
@@ -961,6 +973,34 @@
       font-size: 14px;
       line-height: 1.88;
       color: var(--text-sub);
+    }
+
+    .quick-compare-box {
+      background: var(--bg-surface);
+      border: 1.5px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 32px 24px;
+      text-align: center;
+      margin-bottom: 52px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .quick-compare-box h3 {
+      margin: 0 0 10px;
+      font-size: 21px;
+      font-weight: 900;
+    }
+
+    .quick-compare-select {
+      padding: 11px 18px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border-soft);
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-main);
+      background: #FFFDFD;
+      margin-bottom: 22px;
     }
 
     .all-twelve-box {
@@ -1605,6 +1645,8 @@
   </footer>
 
   <script>
+    const SITE_SHARE_URL = "https://beaverjh-glitch.github.io/weather-love-test/";
+
     const MAJOR_SVG = {
       SUN: `<svg width="96" height="96" viewBox="0 0 110 110" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="열정기류 캐릭터">
         <circle cx="55" cy="55" r="50" fill="#FFF4E6"/>
@@ -1680,6 +1722,7 @@
     const TYPES = [
       {
         key: "sun_bolt", koName: "썬번", enName: "Sunbolt", major: "SUN", tag: "#순간직진스파크",
+        memeLine: "\"눈 맞자마자 직진 스파크! 애매한 썸은 딱 질색인 번개 타입\"",
         dictShort: "마음이 닿는 순간 망설임 없이 직진하며 관계에 선명한 온기와 설렘을 전하는 타입입니다.",
         goodMatch: "mist_moon", cautionMatch: "mist_fog", cautionKeyword: "빠른직진 × 신중안개",
         goodDetail: "썬번의 선명한 직진 에너지와 미문의 깊은 여운이 만나면 뜨거운 설렘과 묵묵한 신뢰가 균형을 이루며 애정이 쌓입니다. 상대가 마음을 열 시간을 기다려 줄 때 깊이가 더해집니다.",
@@ -1694,6 +1737,7 @@
       },
       {
         key: "sun_shine", koName: "썬샤", enName: "Sunbeam", major: "SUN", tag: "#환한다정햇살",
+        memeLine: "\"분위기 메이커 햇살 그 자체! 단톡방·연애 분위기까지 환하게 켜는 타입\"",
         dictShort: "밝고 따뜻한 햇살처럼 상대의 마음을 포근하게 감싸며 관계의 공기를 환하게 밝혀 주는 타입입니다.",
         goodMatch: "wind_breeze", cautionMatch: "mist_moon", cautionKeyword: "밝은표현 × 깊은여운",
         goodDetail: "썬샤의 따뜻한 햇살과 윈브의 산뜻한 바람이 어우러지면 부담 없이 웃고 이야기할 수 있는 밝고 경쾌한 연애가 됩니다. 서로의 감정을 억누르지 않고 자연스럽게 나누는 호흡이 강점입니다.",
@@ -1708,6 +1752,7 @@
       },
       {
         key: "sun_storm", koName: "썬스", enName: "Sunstorm", major: "SUN", tag: "#뜨거운감정파고",
+        memeLine: "\"사랑할 때 온도 100도 돌파! 한번 빠지면 찐으로 몰입하는 뜨거운 파고\"",
         dictShort: "강렬한 몰입과 생생한 에너지를 지니며 사랑할 때 진심을 온전히 쏟아붓는 역동적인 타입입니다.",
         goodMatch: "wind_sky", cautionMatch: "mist_dew", cautionKeyword: "강한몰입 × 여린감정",
         goodDetail: "썬스의 뜨거운 감정 에너지를 윈스의 넓은 하늘이 여유롭게 받아 주면서 서로의 개성이 살아나는 관계가 됩니다. 감정의 파고가 일렁일 때도 숨통을 틔워 주는 호흡이 강점입니다.",
@@ -1722,6 +1767,7 @@
       },
       {
         key: "sun_flare", koName: "썬플", enName: "Sunflare", major: "SUN", tag: "#선명한빛과주도",
+        memeLine: "\"존재감 자체가 조명! 연애 주도권과 설렘을 동시에 켜는 썬플 타입\"",
         dictShort: "자기만의 색깔과 확신이 분명하며 상대의 마음속 설렘을 환하게 깨우는 주체적인 타입입니다.",
         goodMatch: "wind_cloud", cautionMatch: "mist_lake", cautionKeyword: "선명주도 × 고요포용",
         goodDetail: "썬플의 선명한 추진력과 윈클의 포근한 감수성이 만나면 서로의 색깔을 존중하면서도 따뜻한 낭만을 키워 갈 수 있습니다. 함께 있을 때 활기와 부드러움이 조화롭게 어우러집니다.",
@@ -1736,6 +1782,7 @@
       },
       {
         key: "wind_breeze", koName: "윈브", enName: "Windbreeze", major: "WIND", tag: "#산뜻한바람호흡",
+        memeLine: "\"숨 막히는 연애 사절! 살랑이는 바람처럼 가볍고 기분 좋은 썸 장인\"",
         dictShort: "살랑이는 바람처럼 가볍고 자연스럽게 스며들어 관계의 긴장을 풀어 주는 편안한 타입입니다.",
         goodMatch: "sun_shine", cautionMatch: "mist_fog", cautionKeyword: "산뜻여유 × 깊은침묵",
         goodDetail: "윈브의 산뜻한 여유와 썬샤의 밝은 온기가 만나면 서로에게 숨 쉴 틈과 따뜻한 웃음을 주는 편안한 관계가 됩니다. 소소한 일상 대화 속에서도 기분 좋은 설렘이 이어집니다.",
@@ -1750,6 +1797,7 @@
       },
       {
         key: "wind_cloud", koName: "윈클", enName: "Windcloud", major: "WIND", tag: "#포근한구름감성",
+        memeLine: "\"몽글몽글 감성 구름 위 산책! 말랑한 여백과 낭만이 있는 윈클 타입\"",
         dictShort: "하늘 위를 흐르는 구름처럼 부드러운 감성과 여유를 지니며 상대의 마음을 감싸 주는 타입입니다.",
         goodMatch: "sun_flare", cautionMatch: "mist_dew", cautionKeyword: "부드러운여백 × 세심한기대",
         goodDetail: "윈클의 포근한 감수성과 썬플의 선명한 온기가 만나면 부드러운 여백과 따뜻한 확신이 함께 자라는 관계가 됩니다. 함께 머무는 시간과 분위기의 기류를 소중히 여기게 됩니다.",
@@ -1759,11 +1807,12 @@
         conflict: "갈등이 생길 때는 직접적인 충돌을 피하고 감정의 여운을 살피며 조심스럽게 접근하는 편입니다. 생각이나 기분이 정리되는 데 시간이 걸릴 수 있으므로, 모호함 대신 내 마음의 핵심을 한 문장으로 전해 보세요.",
         balance: "몽글몽글한 감성과 상상력이 풍부한 만큼, 현실적인 약속이나 기대치를 분명히 맞추는 과정도 챙기세요. 구름처럼 부드럽게 감싸 주되 분명한 소통을 더할 때, 연애의 안정감이 훨씬 높아집니다.",
         outer: "겉으로 드러나는 당신의 모습은 하늘에 떠 있는 구름처럼 부드럽고 여유로우며, 강요하지 않는 온화한 기류를 띱니다. 급하게 결론을 내리거나 분위기를 몰아붙이기보다는 상대의 이야기를 천천히 받아들이는 편이라, 함께 있을 때 마음이 누그러지고 편안해집니다.",
-        inner: "하지만 느긋하고 부드러운 겉모습 안쪽에는 수많은 생각과 감정의 조각들이 조용히 흘러가며 쌓이는 깊은 내면이 있습니다. 겉으로는 태연해 보여도 속으로는 상대의 말 한마디와 표정의 의미를 오래 곱씹을 때가 많고, 혼자만의 시간 속에서 마음을 추스르는 과정이 꼭 필요합니다.",
+        inner: "하지만 느긋하고 부드러운 겉모습 안쪽에는 수많은 생각과 감정의 조각들이 조용히 흘러가며 쌓이는 깊은 내면이 있습니다. 겉으로는 태연해 보여도 속으로는 상대의 말과 행동의 의미를 오래 곱씹을 때가 많고, 혼자만의 시간 속에서 마음을 추스르는 과정이 꼭 필요합니다.",
         meet: "자유기류와 만나면 포근하고 자유로운 분위기가 어우러져 편안하고 감성적인 시간을 함께 나눌 수 있습니다. 열정기류와 만나면 열정기류의 적극성이 윈클의 부드러움과 만나 균형을 이룹니다. 안개기류와 만나면 구름과 안개가 겹치듯 잔잔하고 깊은 정서적 교감이 흐릅니다."
       },
       {
         key: "wind_rainbow", koName: "윈레", enName: "Windbow", major: "WIND", tag: "#다채로운빛설렘",
+        memeLine: "\"매일 매력이 리필되는 무지개! 심심할 틈 없는 텐션과 다정함의 조합\"",
         dictShort: "맑게 갠 하늘의 무지개처럼 다채로운 매력과 밝은 기운으로 연애를 생기 있게 만드는 타입입니다.",
         goodMatch: "mist_lake", cautionMatch: "sun_storm", cautionKeyword: "다채로운변화 × 거센파고",
         goodDetail: "윈레의 다채로운 밝음과 미레의 고요한 포용력이 만나면 생동감 있는 설렘과 깊은 안정감이 함께 살아나는 연애가 됩니다. 서로의 다른 기류가 자연스러운 균형을 만들어 냅니다.",
@@ -1778,6 +1827,7 @@
       },
       {
         key: "wind_sky", koName: "윈스", enName: "Windsky", major: "WIND", tag: "#넓고맑은여유",
+        memeLine: "\"답답함 제로! 탁 트인 하늘처럼 시원하고 쿨하게 믿어 주는 윈스 타입\"",
         dictShort: "탁 트인 하늘처럼 시원한 개방감과 넉넉한 포용력으로 관계에 숨통을 틔워 주는 타입입니다.",
         goodMatch: "sun_storm", cautionMatch: "mist_moon", cautionKeyword: "넓은개방 × 깊은내면",
         goodDetail: "윈스의 넓고 맑은 개방감이 썬스의 뜨거운 에너지를 편안하게 품어 주면서 역동적이고 건강한 균형을 이룹니다. 서로의 감정을 억누르지 않고 시원하게 호흡할 수 있습니다.",
@@ -1792,6 +1842,7 @@
       },
       {
         key: "mist_dew", koName: "미듀", enName: "Mistdew", major: "MIST", tag: "#맑고섬세한이슬",
+        memeLine: "\"흘린 말까지 기억하는 섬세 레이더! 새벽 이슬처럼 맑고 다정한 미듀\"",
         dictShort: "새벽 이슬처럼 맑고 섬세하며 작은 정서적 변화도 다정하게 받아들이는 감성 타입입니다.",
         goodMatch: "wind_breeze", cautionMatch: "sun_storm", cautionKeyword: "섬세한이슬 × 거친파고",
         goodDetail: "미듀의 섬세한 감성과 윈브의 산뜻한 바람이 어우러지면 부담 없이 마음을 나누고 서로를 아끼는 다정한 관계가 됩니다. 작은 배려와 말투의 온기가 자연스럽게 스며듭니다.",
@@ -1806,6 +1857,7 @@
       },
       {
         key: "mist_moon", koName: "미문", enName: "Mistmoon", major: "MIST", tag: "#깊고은은한달빛",
+        memeLine: "\"알수록 깊어지는 은은한 달빛! 말없이 곁을 지키는 찐 신뢰의 아이콘\"",
         dictShort: "안개 속 달빛처럼 깊고 은은하며 묵묵한 신뢰와 따뜻한 여운을 남기는 차분한 타입입니다.",
         goodMatch: "sun_bolt", cautionMatch: "sun_shine", cautionKeyword: "깊은여운 × 환한속도",
         goodDetail: "미문의 깊은 신뢰와 썬번의 선명한 진심이 만나면 시간이 갈수록 단단해지는 믿음과 따뜻한 여운이 생깁니다. 묵묵히 곁을 지키는 힘이 관계의 중심을 잡아 줍니다.",
@@ -1820,6 +1872,7 @@
       },
       {
         key: "mist_lake", koName: "미레", enName: "Mistlake", major: "MIST", tag: "#고요한호수포용",
+        memeLine: "\"마음의 쉼터 그 자체! 흔들리는 연애 속 잔잔한 호수 같은 평온함\"",
         dictShort: "잔잔한 호수 위의 안개처럼 고요하고 넉넉한 포용력으로 마음의 쉼터가 되어 주는 타입입니다.",
         goodMatch: "wind_rainbow", cautionMatch: "sun_flare", cautionKeyword: "고요한포용 × 선명주도",
         goodDetail: "미레의 고요한 포용력과 윈레의 다채로운 밝음이 만나면 차분한 안심과 새로운 설렘이 함께 자라는 연애가 됩니다. 감정의 큰 출렁임 속에서도 서로를 다독일 수 있습니다.",
@@ -1834,6 +1887,7 @@
       },
       {
         key: "mist_fog", koName: "미포", enName: "Mistfog", major: "MIST", tag: "#겹겹안개사려",
+        memeLine: "\"첫눈에 다 안 읽히는 신비주의 사려파! 천천히 스며드는 찐 여운\"",
         dictShort: "겹겹이 피어오르는 안개처럼 신비롭고 사려 깊으며 알수록 깊어지는 매력을 지닌 타입입니다.",
         goodMatch: "wind_sky", cautionMatch: "sun_bolt", cautionKeyword: "신중안개 × 빠른직진",
         goodDetail: "미포의 사려 깊은 기류를 윈스의 넓은 하늘이 부드럽게 감싸 주면서 서서히 깊어지는 신뢰가 쌓입니다. 천천히 다가갈수록 알수록 매력적인 여운이 남습니다.",
@@ -1841,7 +1895,7 @@
         summary: "겹겹이 피어오르는 안개처럼 신비롭고 섬세한 분위기를 지닌 사려 깊은 성향입니다. 한눈에 다 보이지 않는 은은한 매력과 깊은 기류를 가지고, 상대의 마음을 조심스럽게 살피며 천천히 다가갑니다.",
         dating: "썸 단계에서는 성큼 다가가기보다 서로의 분위기와 마음을 살피며 은은한 설렘을 천천히 키워 갑니다. 연애가 깊어질수록 상대의 섬세한 감정을 놓치지 않고 배려하며 조용하지만 진한 애정으로 감싸 줍니다.",
         conflict: "갈등이 생기면 직접적인 부딪침을 피하고 마음을 정리할 시간을 가지며 부드럽게 다가갑니다. 안개처럼 모호하게 느껴질 수 있는 순간에는 내 생각과 느낌을 조금 더 명확한 말로 전해 보세요.",
-        balance: "안개 속에 머무는 시간처럼 혼자만의 공간과 생각의 시간이 필요한 성향이이니 이유를 알려 주세요. 서로의 속도와 거리를 존중하며 가까워질 때, 깊고 따뜻한 연애가 오래 이어집니다.",
+        balance: "안개 속에 머무는 시간처럼 혼자만의 공간과 생각의 시간이 필요한 성향이니 이유를 알려 주세요. 서로의 속도와 거리를 존중하며 가까워질 때, 깊고 따뜻한 연애가 오래 이어집니다.",
         outer: "겉으로 드러나는 당신의 모습은 겹겹이 피어오르는 안개처럼 은은하고 차분하며, 서두르지 않고 주변 공기를 살피는 신비롭고 섬세한 기류를 띱니다. 강하게 주장하기보다는 상대의 기류를 먼저 느끼고 맞추려 하기 때문에, 함께 있을 때 조용하고 부드러운 분위기가 만들어집니다.",
         inner: "하지만 은은하고 조용해 보이는 겉모습 안쪽에는 수많은 생각과 감정의 층위가 겹겹이 자리한 깊고 섬세한 내면이 있습니다. 관계에서 마음이 흔들릴 때 스스로를 보호하려 한 걸음 물러서기도 하지만, 진심으로 마음을 준 사람에게는 누구보다 따뜻하고 깊은 애정을 품습니다.",
         meet: "안개기류와 만나면 은은하고 깊은 정서적 여운이 흐르며, 서로의 마음을 조심스럽게 아끼는 차분한 관계가 됩니다. 열정기류와 만나면 온기가 안개 속의 여린 마음을 따뜻하게 비춰 주며 유대가 생깁니다. 자유기류와 만나면 자유기류의 부드러운 흐름이 안개를 조용히 감싸며 편안해집니다."
@@ -1989,6 +2043,7 @@
     let quizIndex = 0;
     let userAnswers = [];
     let activeResultType = null;
+    let activeQuickCompareKey = "wind_breeze";
 
     function shuffleArray(list) {
       const arr = list.slice();
@@ -2010,9 +2065,43 @@
       return currentLang === "en" ? item.enName : item.koName;
     }
 
+    function getMatchRelation(me, partner) {
+      if (me.goodMatch === partner.key) {
+        return {
+          status: "good",
+          badgeText: currentLang === "en" ? "Best Match · Warm Synergy" : "상성궁합 · 다정한 시너지",
+          note: me.goodDetail
+        };
+      }
+      if (me.cautionMatch === partner.key) {
+        return {
+          status: "caution",
+          badgeText: currentLang === "en" ? "Caution Match · Tune & Care" : "주의궁합 · 조율과 해법",
+          note: me.cautionDetail
+        };
+      }
+      return {
+        status: "normal",
+        badgeText: "",
+        note: buildTwelveMatchNote(me, partner)
+      };
+    }
+
     function buildTwelveMatchNote(me, partner) {
+      const aName = getTypeName(me);
+      const bName = getTypeName(partner);
+      if (currentLang === "en") {
+        if (me.key === partner.key) {
+          return `${aName} × ${bName} shares the same inner rhythm. Keep breathing room instead of forcing alignment.`;
+        }
+        if (me.major === partner.major) {
+          return `${aName} × ${bName} meets within ${getMajorLabel(me.major)}, bringing natural emotional familiarity and shared pace.`;
+        }
+        return `${aName} (${getMajorLabel(me.major)}) × ${bName} (${getMajorLabel(partner.major)}) blends distinct temperatures—gentle dialogue deepens trust.`;
+      }
+
       if (me.key === partner.key) {
-        return `${getTypeName(me)}끼리 만나면 같은 온도와 기류를 깊이 이해합니다. 서로의 감정을 과하게 맞추기보다 편안한 호흡을 지킬 때 안정적입니다.`;
+        return `${aName}끼리 만나면 같은 온도와 기류를 깊이 이해합니다. 서로의 감정을 과하게 맞추기보다 편안한 호흡을 지킬 때 안정적입니다.`;
       }
       if (me.major === partner.major) {
         return `${getMajorLabel(me.major)}끼리 만나 비슷한 정서적 온도를 나눕니다. 같은 기류의 강점이 커지는 만큼 서로의 속도 차이도 세심히 챙겨 보세요.`;
@@ -2064,6 +2153,9 @@
         renderWalkStrip();
         renderCompatibilityOptions();
         renderCompatOverview();
+        if (activeResultType && document.getElementById("view-result").classList.contains("active")) {
+          renderResult(activeResultType);
+        }
       } catch (e) {
         console.error(e);
       }
@@ -2262,14 +2354,13 @@
     async function shareResult(typeObj) {
       if (!typeObj) return;
       const shareTitle = `기상관측소 · 나의 연애 기류 결과: ${getTypeName(typeObj)}`;
-      const shareText = `나의 연애 기류 성향은 '${getTypeName(typeObj)}' (${getMajorLabel(typeObj.major)})입니다.`;
-      const shareUrl = window.location.href;
+      const shareText = `나의 연애 기류 성향은 '${getTypeName(typeObj)}' (${getMajorLabel(typeObj.major)})입니다. ${SITE_SHARE_URL}`;
       const toast = document.getElementById("shareToast");
       const isMobileDevice = /Android|iPhone|iPad|iPod|Mobile|webOS|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
 
       if (isMobileDevice && navigator.share) {
         try {
-          await navigator.share({ title: shareTitle, text: shareText, url: shareUrl });
+          await navigator.share({ title: shareTitle, text: shareText, url: SITE_SHARE_URL });
           if (toast) toast.textContent = "결과 공유 창을 열었습니다.";
           return;
         } catch (e) {
@@ -2280,36 +2371,62 @@
 
       try {
         if (navigator.clipboard && navigator.clipboard.writeText) {
-          await navigator.clipboard.writeText(shareUrl);
+          await navigator.clipboard.writeText(SITE_SHARE_URL);
         } else {
           const tempInput = document.createElement("input");
-          tempInput.value = shareUrl;
+          tempInput.value = SITE_SHARE_URL;
           document.body.appendChild(tempInput);
           tempInput.select();
           document.execCommand("copy");
           document.body.removeChild(tempInput);
         }
-        if (toast) toast.textContent = "링크가 복사되었습니다.";
+        if (toast) toast.textContent = `링크가 복사되었습니다. (${SITE_SHARE_URL})`;
       } catch (e) {
-        if (toast) toast.textContent = "링크가 복사되었습니다.";
+        if (toast) toast.textContent = `링크가 복사되었습니다. (${SITE_SHARE_URL})`;
       }
+    }
+
+    function renderQuickCompareCard(me) {
+      const target = document.getElementById("quickCompareCard");
+      if (!target || !me) return;
+      const partner = TYPES.find((t) => t.key === activeQuickCompareKey) || TYPES[1];
+      const rel = getMatchRelation(me, partner);
+      const badgeClass = rel.status === "good" ? "best" : rel.status === "caution" ? "caution" : "";
+      const boxClass = rel.status === "good" ? "best-pair" : rel.status === "caution" ? "caution-pair" : "";
+
+      target.innerHTML = `
+        <div class="twelve-match-card ${boxClass}" style="max-width: 680px; margin: 0 auto; padding: 26px 20px;">
+          ${rel.badgeText ? `<div class="pair-badge ${badgeClass}">${rel.badgeText}</div>` : ""}
+          <div class="duo-visual">
+            ${MINOR_SVG[me.key]}
+            <span class="duo-heart">♥</span>
+            ${MINOR_SVG[partner.key]}
+          </div>
+          <h4 class="match-pair-name">${getTypeName(me)} × ${getTypeName(partner)}</h4>
+          <div style="font-size: 12.5px; font-weight: 700; color: var(--text-muted); margin-bottom: 12px;">
+            ${getMajorLabel(me.major)} · ${getMajorLabel(partner.major)}
+          </div>
+          <p class="match-desc">${rel.note}</p>
+        </div>
+      `;
     }
 
     function renderResult(typeObj) {
       try {
         activeResultType = typeObj;
+        if (activeQuickCompareKey === typeObj.key) {
+          const fallback = TYPES.find((t) => t.key !== typeObj.key) || TYPES[1];
+          activeQuickCompareKey = fallback.key;
+        }
+
         const goodObj = TYPES.find((t) => t.key === typeObj.goodMatch) || TYPES[1];
         const cautionObj = TYPES.find((t) => t.key === typeObj.cautionMatch) || TYPES[2];
 
         const twelveCardsHtml = TYPES.map((partner) => {
-          const isGood = partner.key === typeObj.goodMatch;
-          const isCaution = partner.key === typeObj.cautionMatch;
-          const cardClass = isGood ? "best-pair" : isCaution ? "caution-pair" : "";
-          const badgeHtml = isGood
-            ? `<div class="pair-badge best">상성궁합 · 다정한 시너지</div>`
-            : isCaution
-            ? `<div class="pair-badge caution">주의궁합 · 조율과 해법</div>`
-            : "";
+          const rel = getMatchRelation(typeObj, partner);
+          const cardClass = rel.status === "good" ? "best-pair" : rel.status === "caution" ? "caution-pair" : "";
+          const badgeClass = rel.status === "good" ? "best" : rel.status === "caution" ? "caution" : "";
+          const badgeHtml = rel.badgeText ? `<div class="pair-badge ${badgeClass}">${rel.badgeText}</div>` : "";
 
           return `
             <div class="twelve-match-card ${cardClass}">
@@ -2317,16 +2434,26 @@
               <div>${MINOR_SVG[partner.key]}</div>
               <div style="margin-top: 8px; font-size: 16px; font-weight: 900;">${getTypeName(typeObj)} × ${getTypeName(partner)}</div>
               <div style="font-size: 12px; font-weight: 700; color: var(--text-muted); margin-bottom: 10px;">${getMajorLabel(partner.major)}</div>
-              <p class="match-desc">${buildTwelveMatchNote(typeObj, partner)}</p>
+              <p class="match-desc">${rel.note}</p>
             </div>
           `;
         }).join("");
+
+        const quickSelectOpts = TYPES.map((t) => `
+          <option value="${t.key}" ${t.key === activeQuickCompareKey ? "selected" : ""}>
+            ${getTypeName(t)} (${getMajorLabel(t.major)})
+          </option>
+        `).join("");
+
+        const goodTitle = currentLang === "en" ? "Best Match · Warm Synergy" : "좋은 궁합 · 다정한 시너지";
+        const cautionTitle = currentLang === "en" ? "Caution Match · Tune & Care" : "주의 궁합 · 조율과 해법";
 
         document.getElementById("resultContent").innerHTML = `
           <div class="result-hero">
             ${MINOR_SVG[typeObj.key]}
             <h1 class="result-title">${getTypeName(typeObj)}</h1>
             <div class="result-tag">${getMajorLabel(typeObj.major)} · ${typeObj.tag}</div>
+            <div class="result-meme-hook">${typeObj.memeLine}</div>
           </div>
 
           <div class="four-grid">
@@ -2360,7 +2487,7 @@
 
           <div class="match-duo-grid">
             <div class="match-card good">
-              <div class="match-head">좋은 궁합 · 다정한 시너지</div>
+              <div class="match-head">${goodTitle}</div>
               <div class="duo-visual">
                 ${MINOR_SVG[typeObj.key]}
                 <span class="duo-heart">♥</span>
@@ -2371,7 +2498,7 @@
             </div>
 
             <div class="match-card caution">
-              <div class="match-head">주의 궁합 · 조율과 해법</div>
+              <div class="match-head">${cautionTitle}</div>
               <div class="duo-visual">
                 ${MINOR_SVG[typeObj.key]}
                 <span class="duo-heart">♥</span>
@@ -2382,6 +2509,19 @@
             </div>
           </div>
 
+          <div class="quick-compare-box">
+            <h3>${getTypeName(typeObj)} × 상대 성향 바로 비교</h3>
+            <p class="section-lead" style="margin-bottom: 18px;">
+              내 결과(${getTypeName(typeObj)})를 유지한 채 상대 유형만 골라 궁합 흐름을 바로 확인해 보세요.
+            </p>
+            <div>
+              <select id="resultQuickCompareSelect" class="quick-compare-select" aria-label="상대 성향 바로 선택">
+                ${quickSelectOpts}
+              </select>
+            </div>
+            <div id="quickCompareCard"></div>
+          </div>
+
           <div class="all-twelve-box">
             <h3>${getTypeName(typeObj)} 기준 12가지 성향 전체 궁합</h3>
             <p class="section-lead" style="margin-bottom: 10px;">
@@ -2390,6 +2530,15 @@
             <div class="twelve-match-grid">${twelveCardsHtml}</div>
           </div>
         `;
+
+        const quickSelect = document.getElementById("resultQuickCompareSelect");
+        if (quickSelect) {
+          quickSelect.addEventListener("change", (e) => {
+            activeQuickCompareKey = e.target.value;
+            renderQuickCompareCard(typeObj);
+          });
+        }
+        renderQuickCompareCard(typeObj);
 
         const toast = document.getElementById("shareToast");
         if (toast) toast.textContent = "";
@@ -2423,6 +2572,11 @@
         const a = TYPES.find((t) => t.key === document.getElementById("compatTypeA").value) || TYPES[0];
         const b = TYPES.find((t) => t.key === document.getElementById("compatTypeB").value) || TYPES[1];
         const sameMajor = a.major === b.major;
+        const rel = getMatchRelation(a, b);
+        const statusColor = rel.status === "good" ? "#0B7285" : rel.status === "caution" ? "#C92A2A" : sameMajor ? "#1864AB" : "#E0315E";
+        const statusLabel = rel.badgeText || (sameMajor
+          ? (currentLang === "en" ? "Same Airflow Resonance" : "동일 기류 공명 흐름")
+          : `${getMajorLabel(a.major)} · ${getMajorLabel(b.major)}`);
 
         document.getElementById("compatResultCard").innerHTML = `
           <div class="combo-result-card ${sameMajor ? "resonance" : ""}">
@@ -2432,11 +2586,10 @@
               ${MINOR_SVG[b.key]}
             </div>
             <h3 style="margin: 8px 0 10px; font-size: 20px; font-weight: 900;">${getTypeName(a)} × ${getTypeName(b)}</h3>
-            <div style="margin-bottom: 12px; font-size: 13px; font-weight: 800; color: ${sameMajor ? "#1864AB" : "#E0315E"};">
-              ${sameMajor ? "동일 기류 공명 흐름" : `${getMajorLabel(a.major)} · ${getMajorLabel(b.major)} 조합`}
+            <div style="margin-bottom: 12px; font-size: 13px; font-weight: 800; color: ${statusColor};">
+              ${statusLabel}
             </div>
-            <p class="match-desc" style="margin-bottom: 14px;">${buildTwelveMatchNote(a, b)}</p>
-            <p class="match-desc">${a.meet}</p>
+            <p class="match-desc">${rel.note}</p>
           </div>
         `;
       } catch (e) {
