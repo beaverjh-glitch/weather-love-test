@@ -134,29 +134,41 @@
     .lang-switch {
       display: inline-flex;
       align-items: center;
-      gap: 4px;
+      gap: 5px;
       background: var(--bg-surface);
       border: 1px solid var(--line-soft);
       border-radius: 999px;
-      padding: 3px;
+      padding: 4px 6px;
     }
 
     .flag-btn {
-      border: none;
+      border: 1px solid transparent;
       background: transparent;
       border-radius: 999px;
-      width: 28px;
-      height: 28px;
-      font-size: 0.92rem;
+      width: 34px;
+      height: 26px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       cursor: pointer;
-      opacity: 0.55;
-      transition: all 0.15s ease;
+      opacity: 0.58;
+      transition: all 0.16s ease;
+      overflow: hidden;
+    }
+
+    .flag-btn svg {
+      width: 24px;
+      height: 16px;
+      border-radius: 3px;
+      box-shadow: 0 0 0 1px rgba(31, 36, 45, 0.12);
+      display: block;
     }
 
     .flag-btn.active {
       background: var(--bg-subtle);
+      border-color: #D5CEC2;
       opacity: 1;
-      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+      box-shadow: 0 2px 6px rgba(31, 36, 45, 0.08);
     }
 
     /* 메인 컨테이너 & 섹션/박스 간격 확대 */
@@ -297,21 +309,37 @@
       margin-bottom: 10px;
     }
 
+    .major-summary-two-line {
+      margin-top: 12px;
+      max-width: 248px;
+      margin-left: auto;
+      margin-right: auto;
+      font-size: 0.92rem;
+      font-weight: 500;
+      line-height: 1.72;
+      color: var(--text-sub);
+      text-align: center;
+      word-break: keep-all;
+    }
+
     .major-trait-list {
       list-style: none;
-      margin-top: 18px;
-      padding-top: 16px;
+      margin-top: 20px;
+      padding-top: 18px;
       border-top: 1px dashed var(--line-soft);
       width: 100%;
       display: grid;
-      gap: 10px;
+      gap: 14px;
     }
 
     .major-trait-item {
-      font-size: 0.88rem;
+      max-width: 242px;
+      margin: 0 auto;
+      font-size: 0.89rem;
       line-height: 1.68;
       color: var(--text-sub);
       text-align: center;
+      word-break: keep-all;
     }
 
     /* 테스트 소개 & 6대 관측 영역 */
@@ -993,9 +1021,15 @@
     }
 
     .dex-desc-line {
+      max-width: 192px;
+      margin: 0 auto 12px;
       display: grid;
-      gap: 4px;
-      margin-bottom: 12px;
+      gap: 6px;
+    }
+
+    .dex-desc-line p {
+      word-break: keep-all;
+      line-height: 1.62;
     }
 
     .dex-match-box {
@@ -1305,8 +1339,46 @@
         </nav>
 
         <div class="lang-switch" aria-label="언어 전환">
-          <button type="button" class="flag-btn active" id="flag-ko" data-lang="ko" title="한국어">🇰🇷</button>
-          <button type="button" class="flag-btn" id="flag-en" data-lang="en" title="English">🇺🇸</button>
+          <button type="button" class="flag-btn active" id="flag-ko" data-lang="ko" title="한국어">
+            <svg viewBox="0 0 24 16" aria-hidden="true">
+              <rect width="24" height="16" fill="#FFFFFF" />
+              <g transform="translate(12,8)">
+                <path d="M-4.5,0 A4.5,4.5 0 0,1 4.5,0 A2.25,2.25 0 0,1 0,0 A2.25,2.25 0 0,0 -4.5,0 Z" fill="#C60C30" />
+                <path d="M-4.5,0 A4.5,4.5 0 0,0 4.5,0 A2.25,2.25 0 0,1 0,0 A2.25,2.25 0 0,0 -4.5,0 Z" fill="#003478" />
+              </g>
+              <g stroke="#111111" stroke-width="1" stroke-linecap="round">
+                <line x1="4.5" y1="3.4" x2="6.6" y2="2.2" />
+                <line x1="5.1" y1="4.4" x2="7.2" y2="3.2" />
+                <line x1="17.4" y1="2.2" x2="19.5" y2="3.4" />
+                <line x1="16.8" y1="3.2" x2="18.9" y2="4.4" />
+                <line x1="4.5" y1="12.6" x2="6.6" y2="13.8" />
+                <line x1="5.1" y1="11.6" x2="7.2" y2="12.8" />
+                <line x1="17.4" y1="13.8" x2="19.5" y2="12.6" />
+                <line x1="16.8" y1="12.8" x2="18.9" y2="11.6" />
+              </g>
+            </svg>
+          </button>
+          <button type="button" class="flag-btn" id="flag-en" data-lang="en" title="English">
+            <svg viewBox="0 0 24 16" aria-hidden="true">
+              <rect width="24" height="16" fill="#FFFFFF" />
+              <rect y="0" width="24" height="1.23" fill="#B22234" />
+              <rect y="2.46" width="24" height="1.23" fill="#B22234" />
+              <rect y="4.92" width="24" height="1.23" fill="#B22234" />
+              <rect y="7.38" width="24" height="1.23" fill="#B22234" />
+              <rect y="9.84" width="24" height="1.23" fill="#B22234" />
+              <rect y="12.3" width="24" height="1.23" fill="#B22234" />
+              <rect y="14.76" width="24" height="1.24" fill="#B22234" />
+              <rect width="10.4" height="8.61" fill="#3C3B6E" />
+              <circle cx="2.2" cy="2.0" r="0.65" fill="#FFFFFF" />
+              <circle cx="5.2" cy="2.0" r="0.65" fill="#FFFFFF" />
+              <circle cx="8.2" cy="2.0" r="0.65" fill="#FFFFFF" />
+              <circle cx="3.7" cy="4.3" r="0.65" fill="#FFFFFF" />
+              <circle cx="6.7" cy="4.3" r="0.65" fill="#FFFFFF" />
+              <circle cx="2.2" cy="6.6" r="0.65" fill="#FFFFFF" />
+              <circle cx="5.2" cy="6.6" r="0.65" fill="#FFFFFF" />
+              <circle cx="8.2" cy="6.6" r="0.65" fill="#FFFFFF" />
+            </svg>
+          </button>
         </div>
       </div>
     </div>
@@ -1363,7 +1435,7 @@
         <div class="section-block">
           <div class="section-head">
             <h2 class="t-title-lg" id="ui-nickname-title">12가지 기류 캐릭터 소개</h2>
-            <p class="t-sub" id="ui-nickname-sub">자세한 도감은 날씨 도감 탭에서 살펴보세요. 캐릭터를 누르면 해당 도감으로 바로 이동합니다.</p>
+            <p class="t-sub" id="ui-nickname-sub">상세 도감은 날씨 도감 탭에서 볼 수 있습니다. 지나가는 캐릭터를 누르면 해당 도감으로 이동합니다.</p>
           </div>
 
           <div class="character-marquee-wrap">
@@ -1693,8 +1765,13 @@
 
   <script>
     (function () {
+      /*
+       * 레이아웃 & 표기 규칙:
+       * 1) 카드 2줄 문구는 첫째 줄과 둘째 줄의 글자 수/시각 길이가 비슷하게 맞춰 한 단어만 뚝 떨어지지 않게 작성한다.
+       * 2) 언어 스위치는 KR/US 텍스트가 아닌 태극기/성조기 SVG 그래픽으로 고정한다.
+       * 3) 한국어 도감 카드 제목에는 한글 유형명만 표기하고 '사주' 용어는 사용자 화면에 노출하지 않는다.
+       */
       const SHARE_URL = "https://beaverjh-glitch.github.io/weather-love-test/";
-      const OG_IMAGE_URL = "https://beaverjh-glitch.github.io/weather-love-test/og-thumbnail.png";
       const CONTACT_EMAIL = "beaverjh@gmail.com";
 
       let currentLang = "ko";
@@ -1805,8 +1882,8 @@
           nickname: { ko: "노빠꾸 직진 번개", en: "Bold Direct Lightning" },
           flowTypeLabel: { ko: "기류타입 · 열정기류", en: "Flow Type · Passion Drift" },
           sub: { ko: "한낮의 번개", en: "Midday Bolt" },
-          shortDesc: { ko: "꽂히면 망설임 없이 움직이는 기류", en: "Moves decisively once interest sparks" },
-          loveLine: { ko: "썸: 빠른 직진과 선명한 호감 시그널", en: "Dating: Direct spark & clear signals" },
+          shortDesc: { ko: "마음이 꽂히면 망설임 없이\n바로 움직이는 직진 기류", en: "Moves decisively once\ninterest sparks" },
+          loveLine: { ko: "썸: 빠른 직진 행동과\n선명한 호감 시그널", en: "Dating: Direct spark &\nclear signals" },
           tags: { ko: ["#빠른직진", "#선명한표현", "#해결우선"], en: ["#DirectSpark", "#ClearCues", "#ActionFirst"] },
           rarity: { ko: "분포 9.5% · 빠른 직진 행동형", en: "9.5% · Direct Spark" },
           quote: { ko: "\"망설이기보다 마음이 가는 순간 바로 움직이는 기류\"", en: "\"Acts right away when the spark feels real.\"" },
@@ -1859,8 +1936,8 @@
           nickname: { ko: "햇살 만땅 다정포스", en: "Warm Radiant Sunbeam" },
           flowTypeLabel: { ko: "기류타입 · 열정기류", en: "Flow Type · Passion Drift" },
           sub: { ko: "아침 햇살", en: "Morning Shine" },
-          shortDesc: { ko: "밝고 따뜻하게 상대를 녹이는 기류", en: "Warms the mood with bright, cheerful care" },
-          loveLine: { ko: "썸: 환한 리액션과 따뜻한 다정함", en: "Dating: Bright reactions & warm care" },
+          shortDesc: { ko: "밝고 따뜻한 온기로\n상대를 녹이는 기류", en: "Warms the mood with\nbright, cheerful care" },
+          loveLine: { ko: "썸: 환한 리액션과\n따뜻한 다정함", en: "Dating: Bright reactions\n& warm care" },
           tags: { ko: ["#따뜻한다정", "#밝은공감", "#활력온기"], en: ["#WarmCare", "#BrightVibe", "#Encouraging"] },
           rarity: { ko: "분포 10.5% · 밝은 공감 다정형", en: "10.5% · Warm Sunbeam" },
           quote: { ko: "\"차가운 공기마저 환하게 데우는 따뜻한 에너지의 기류\"", en: "\"Warms even cool air with bright, genuine care.\"" },
@@ -1913,8 +1990,8 @@
           nickname: { ko: "강렬 몰입 열대폭풍", en: "Intense Tropical Storm" },
           flowTypeLabel: { ko: "기류타입 · 열정기류", en: "Flow Type · Passion Drift" },
           sub: { ko: "열대 폭풍", en: "Tropical Storm" },
-          shortDesc: { ko: "감정선도 추진력도 화끈하게 몰입하는 기류", en: "Brings strong intensity and deep focus to feelings" },
-          loveLine: { ko: "썸: 깊은 집중과 진한 감정 온도", en: "Dating: Deep focus & strong emotional heat" },
+          shortDesc: { ko: "감정선과 추진력이\n화끈하게 몰입하는 기류", en: "Brings strong intensity\nand deep focus" },
+          loveLine: { ko: "썸: 깊은 집중과\n진한 감정 온도", en: "Dating: Deep focus &\nstrong heat" },
           tags: { ko: ["#깊은몰입", "#진한온도", "#솔직확인"], en: ["#DeepFocus", "#HighHeat", "#CandidCheck"] },
           rarity: { ko: "분포 8.0% · 깊은 집중 몰입형", en: "8.0% · Intense Storm" },
           quote: { ko: "\"한 번 마음이 쏠리면 온도와 집중력이 깊게 올라가는 기류\"", en: "\"Brings unmistakable depth and energy once drawn in.\"" },
@@ -1967,8 +2044,8 @@
           nickname: { ko: "확신 반전 노을불꽃", en: "Decisive Sunset Flare" },
           flowTypeLabel: { ko: "기류타입 · 열정기류", en: "Flow Type · Passion Drift" },
           sub: { ko: "노을 불꽃", en: "Sunset Flare" },
-          shortDesc: { ko: "평소엔 담백하다 확신 서면 불타는 기류", en: "Calm outside, bold once certain" },
-          loveLine: { ko: "썸: 확신 뒤 거침없는 반전 표현", en: "Dating: Steady calm turning into bold warmth" },
+          shortDesc: { ko: "평소엔 담백하다가\n확신 서면 불타는 기류", en: "Calm outside,\nbold once certain" },
+          loveLine: { ko: "썸: 확신 뒤 거침없는\n반전 애정 표현", en: "Dating: Steady calm into\nbold warmth" },
           tags: { ko: ["#확신반전", "#뚜렷한기준", "#진국애정"], en: ["#DecisiveShift", "#ClearLines", "#LoyalHeat"] },
           rarity: { ko: "분포 8.0% · 확신 직진 반전형", en: "8.0% · Decisive Flare" },
           quote: { ko: "\"평소엔 담백하지만 확신이 서면 누구보다 뜨거워지는 기류\"", en: "\"Calm on the surface, bold once certainty locks in.\"" },
@@ -2021,8 +2098,8 @@
           nickname: { ko: "편안한 조율자 산들바람", en: "Effortless Gentle Breeze" },
           flowTypeLabel: { ko: "기류타입 · 자유기류", en: "Flow Type · Breeze Drift" },
           sub: { ko: "산들바람", en: "Gentle Breeze" },
-          shortDesc: { ko: "부담 없이 스며들어 편안하게 조율하는 기류", en: "Easygoing charm that fits in naturally" },
-          loveLine: { ko: "썸: 편한 호흡과 자연스러운 가까워짐", en: "Dating: Relaxed rhythm & easy closeness" },
+          shortDesc: { ko: "부담 없이 스며들어\n편하게 조율하는 기류", en: "Easygoing charm that\nfits in naturally" },
+          loveLine: { ko: "썸: 편한 호흡과\n자연스러운 가까워짐", en: "Dating: Relaxed rhythm\n& easy closeness" },
           tags: { ko: ["#부드러운조율", "#편한호흡", "#자연스런정"], en: ["#SmoothFlow", "#EasyPace", "#NaturalBond"] },
           rarity: { ko: "분포 11.0% · 자연스러운 조율형", en: "11.0% · Effortless Flow" },
           quote: { ko: "\"억지로 애쓰지 않아도 어느새 곁에 스며들어 있는 기류\"", en: "\"Never forces the mood, yet naturally becomes easy company.\"" },
@@ -2075,8 +2152,8 @@
           nickname: { ko: "자유로운 여백 뭉게구름", en: "Free-Paced Drifting Cloud" },
           flowTypeLabel: { ko: "기류타입 · 자유기류", en: "Flow Type · Breeze Drift" },
           sub: { ko: "뭉게구름", en: "Drifting Cloud" },
-          shortDesc: { ko: "구속보다 자유로운 호흡을 즐기는 기류", en: "Values breathing room and relaxed pacing" },
-          loveLine: { ko: "썸: 서로의 일상을 존중하는 느긋한 템포", en: "Dating: Unrushed pacing & mutual space" },
+          shortDesc: { ko: "구속보다 자유로운\n여백을 즐기는 기류", en: "Values breathing room\nand relaxed pacing" },
+          loveLine: { ko: "썸: 서로의 일상을\n존중하는 느긋한 템포", en: "Dating: Unrushed pacing\n& mutual space" },
           tags: { ko: ["#여유로운여백", "#상호존중", "#충전시간"], en: ["#BreathingRoom", "#MutualSpace", "#SoloRecharge"] },
           rarity: { ko: "분포 8.5% · 자유로운 여유형", en: "8.5% · Free-Paced" },
           quote: { ko: "\"서로의 공간을 존중할 때 가장 오래 빛나는 기류\"", en: "\"Thrives best when both people keep healthy space.\"" },
@@ -2129,8 +2206,8 @@
           nickname: { ko: "티키타카 센스 무지개", en: "Witty Prism Rainbow" },
           flowTypeLabel: { ko: "기류타입 · 자유기류", en: "Flow Type · Breeze Drift" },
           sub: { ko: "무지개", en: "Prism Rainbow" },
-          shortDesc: { ko: "센스 있게 분위기를 살리는 기류", en: "Lifts the mood with quick wit and banter" },
-          loveLine: { ko: "썸: 유쾌한 티키타카와 기분 좋은 설렘", en: "Dating: Playful banter & bright chemistry" },
+          shortDesc: { ko: "센스 있게 분위기를\n살려 내는 기류", en: "Lifts the mood with\nquick wit and banter" },
+          loveLine: { ko: "썸: 유쾌한 티키타카와\n기분 좋은 설렘", en: "Dating: Playful banter\n& bright chemistry" },
           tags: { ko: ["#티키타카", "#분위기센스", "#유쾌설렘"], en: ["#QuickWit", "#PlayfulVibe", "#Spark"] },
           rarity: { ko: "분포 8.5% · 분위기 센스형", en: "8.5% · Witty Vibe" },
           quote: { ko: "\"센스 있는 한마디와 티키타카로 설렘을 만드는 기류\"", en: "\"Turns everyday moments into lively chemistry and laughs.\"" },
@@ -2183,8 +2260,8 @@
           nickname: { ko: "뒤끝 없는 쿨톤 맑은하늘", en: "Candid Clear Sky" },
           flowTypeLabel: { ko: "기류타입 · 자유기류", en: "Flow Type · Breeze Drift" },
           sub: { ko: "맑은 하늘", en: "Clear Sky" },
-          shortDesc: { ko: "뒤끝 없이 쿨하고 솔직하게 소통하는 기류", en: "Candid, drama-free communication style" },
-          loveLine: { ko: "썸: 눈치싸움 없는 담백하고 투명한 대화", en: "Dating: Candid, low-drama honesty" },
+          shortDesc: { ko: "뒤끝 없이 쿨하고\n솔직히 소통하는 기류", en: "Candid, drama-free\ncommunication style" },
+          loveLine: { ko: "썸: 눈치싸움 없는\n담백하고 투명한 대화", en: "Dating: Candid,\nlow-drama honesty" },
           tags: { ko: ["#담백솔직", "#노밀당", "#개운한정리"], en: ["#Candid", "#NoMindGames", "#ClearAir"] },
           rarity: { ko: "분포 7.5% · 담백한 소통형", en: "7.5% · Clean Slate" },
           quote: { ko: "\"감정 소모나 밀당보다 솔직하고 개운한 소통을 중시하는 기류\"", en: "\"Prefers clear, honest talk over mind games and drama.\"" },
@@ -2237,8 +2314,8 @@
           nickname: { ko: "디테일 기억왕 새벽이슬", en: "Attentive Morning Dew" },
           flowTypeLabel: { ko: "기류타입 · 심해기류", en: "Flow Type · Deep Current" },
           sub: { ko: "새벽 이슬", en: "Morning Dew" },
-          shortDesc: { ko: "조용히 기억해 세심하게 챙기는 기류", en: "Remembers small details and cares quietly" },
-          loveLine: { ko: "썸: 흘린 말까지 기억하는 조용한 세심함", en: "Dating: Quiet care & remembered details" },
+          shortDesc: { ko: "조용히 기억해 두고\n세심하게 챙기는 기류", en: "Remembers small details\nand cares quietly" },
+          loveLine: { ko: "썸: 흘린 말까지 기억하는\n조용한 세심함", en: "Dating: Quiet care &\nremembered details" },
           tags: { ko: ["#디테일기억", "#조용한챙김", "#섬세공감"], en: ["#DetailCare", "#QuietWarmth", "#Attentive"] },
           rarity: { ko: "분포 8.5% · 섬세한 배려형", en: "8.5% · Attentive Dew" },
           quote: { ko: "\"상대가 스치듯 한 말까지 기억했다가 조용히 챙겨주는 기류\"", en: "\"Notices small details and shows quiet, thoughtful care.\"" },
@@ -2291,8 +2368,8 @@
           nickname: { ko: "한결같은 믿음 은은달빛", en: "Steady Soft Moonlight" },
           flowTypeLabel: { ko: "기류타입 · 심해기류", en: "Flow Type · Deep Current" },
           sub: { ko: "은은한 달빛", en: "Soft Moonlight" },
-          shortDesc: { ko: "묵묵히 곁을 지키며 신뢰를 주는 기류", en: "Steady presence that builds deep trust" },
-          loveLine: { ko: "썸: 시간이 갈수록 깊어지는 믿음과 진심", en: "Dating: Steady trust that deepens over time" },
+          shortDesc: { ko: "묵묵히 곁을 지키며\n신뢰를 쌓는 기류", en: "Steady presence that\nbuilds deep trust" },
+          loveLine: { ko: "썸: 시간이 갈수록\n깊어지는 믿음과 진심", en: "Dating: Steady trust\nthat deepens over time" },
           tags: { ko: ["#한결신뢰", "#묵직한진심", "#오래가는정"], en: ["#SteadyTrust", "#DeepLoyalty", "#LastingBond"] },
           rarity: { ko: "분포 9.5% · 한결같은 신뢰형", en: "9.5% · Steady Moon" },
           quote: { ko: "\"화려하지 않아도 늘 같은 자리에서 은은하게 비춰주는 기류\"", en: "\"Quietly consistent and deeply dependable over time.\"" },
@@ -2345,8 +2422,8 @@
           nickname: { ko: "평온한 안식처 잔잔호수", en: "Grounded Still Lake" },
           flowTypeLabel: { ko: "기류타입 · 심해기류", en: "Flow Type · Deep Current" },
           sub: { ko: "잔잔한 호수", en: "Still Lake" },
-          shortDesc: { ko: "감정 기복이 적고 안정감을 주는 기류", en: "Calm, grounded presence that brings stability" },
-          loveLine: { ko: "썸: 흔들림 없이 마음을 쉬게 하는 평온함", en: "Dating: Grounded calm & emotional ease" },
+          shortDesc: { ko: "감정 기복이 적고\n안정감을 주는 기류", en: "Calm, grounded presence\nthat brings stability" },
+          loveLine: { ko: "썸: 흔들림 없이 마음을\n쉬게 하는 평온함", en: "Dating: Grounded calm\n& emotional ease" },
           tags: { ko: ["#차분안정", "#마음휴식", "#균형감각"], en: ["#Grounded", "#SafeHaven", "#CalmBalance"] },
           rarity: { ko: "분포 7.5% · 차분한 안정형", en: "7.5% · Calm Lake" },
           quote: { ko: "\"어떤 상황에서도 평온한 온도로 상대의 마음을 쉬게 하는 기류\"", en: "\"Offers calm emotional balance where others can breathe.\"" },
@@ -2399,8 +2476,8 @@
           nickname: { ko: "희소 진국형 새벽안개", en: "Deep-Trust Dawn Fog" },
           flowTypeLabel: { ko: "기류타입 · 심해기류", en: "Flow Type · Deep Current" },
           sub: { ko: "새벽 안개", en: "Dawn Fog" },
-          shortDesc: { ko: "천천히 마음을 열지만 깊게 아끼는 기류", en: "Slow to open up, deeply devoted once close" },
-          loveLine: { ko: "썸: 신중한 탐색 뒤 깊어지는 진국 유대", en: "Dating: Careful trust leading to deep loyalty" },
+          shortDesc: { ko: "천천히 마음을 열지만\n깊게 아끼는 기류", en: "Slow to open up,\ndeeply devoted once close" },
+          loveLine: { ko: "썸: 신중한 탐색 뒤\n짙어지는 진국 유대", en: "Dating: Careful trust\nleading to deep loyalty" },
           tags: { ko: ["#신중한진국", "#깊은신뢰", "#의리수호"], en: ["#SlowTrust", "#DeepBond", "#Devoted"] },
           rarity: { ko: "분포 5.5% · 희소도 높은 진국형", en: "5.5% · Rare Deep Bond" },
           quote: { ko: "\"천천히 마음을 열지만 한 번 열면 누구보다 깊은 진국\"", en: "\"Opens slowly, yet holds deep loyalty once trust is earned.\"" },
@@ -2452,6 +2529,28 @@
 
       function displayCode(item) {
         return currentLang === "ko" ? item.code : item.enCode;
+      }
+
+      function formatBalancedTwoLines(rawText) {
+        if (!rawText) return "";
+        if (rawText.includes("\n")) {
+          const parts = rawText.split("\n");
+          return `${parts[0]}<br />${parts.slice(1).join(" ")}`;
+        }
+        const words = rawText.trim().split(/\s+/);
+        if (words.length <= 2) return rawText;
+        let bestIdx = 1;
+        let minDiff = Infinity;
+        for (let i = 1; i < words.length; i++) {
+          const left = words.slice(0, i).join(" ");
+          const right = words.slice(i).join(" ");
+          const diff = Math.abs(left.length - right.length);
+          if (diff < minDiff) {
+            minDiff = diff;
+            bestIdx = i;
+          }
+        }
+        return `${words.slice(0, bestIdx).join(" ")}<br />${words.slice(bestIdx).join(" ")}`;
       }
 
       const QUESTIONS = [
@@ -2601,11 +2700,11 @@
               bg: "#FFF9DB",
               badge: "열정기류 · 태양 기류",
               title: "열정기류 (썬번 · 썬샤 · 썬스 · 썬플)",
-              summary: "한낮의 햇살과 번개처럼 온도와 표현이 선명하게 움직이는 직진·몰입 기류",
+              summary: "한낮의 햇살과 번개처럼 온도가 선명한\n직진과 몰입 중심의 관계 기류",
               traits: [
-                "호감이 생기면 망설임보다 행동과 표현으로 먼저 다가감",
-                "관계의 방향과 진심이 분명할 때 가장 큰 활력을 얻음",
-                "상대의 템포를 한 박자 살피면 매력이 훨씬 깊어짐"
+                "호감이 생기면 망설임보다\n표현과 행동으로 먼저 다가감",
+                "관계의 방향과 진심이 선명할 때\n가장 큰 활력을 얻게 됨",
+                "상대의 템포를 한 박자 살피면\n연애의 매력이 훨씬 깊어짐"
               ]
             },
             {
@@ -2613,11 +2712,11 @@
               bg: "#EBF8FF",
               badge: "자유기류 · 바람 기류",
               title: "자유기류 (윈브 · 윈클 · 윈레 · 윈스)",
-              summary: "계절 바람처럼 유연하게 호흡을 맞추며 편안한 거리감과 센스를 살리는 기류",
+              summary: "계절 바람처럼 유연하게 호흡을 맞추며\n편안한 거리와 센스를 살리는 기류",
               traits: [
-                "과한 구속이나 무거운 압박보다 자연스러운 호흡을 중시함",
-                "대화의 센스와 여유로운 시선으로 분위기를 부드럽게 만듦",
-                "중요한 순간에는 진심을 담백하게 전할 때 신뢰가 커짐"
+                "과한 구속이나 무거운 압박보다\n자연스러운 호흡을 중시함",
+                "대화의 센스와 여유로운 시선으로\n분위기를 부드럽게 풀어 줌",
+                "중요한 순간에는 진심을 담백하게\n전할 때 깊은 신뢰가 쌓임"
               ]
             },
             {
@@ -2625,11 +2724,11 @@
               bg: "#E3FAFC",
               badge: "심해기류 · 물방울 기류",
               title: "심해기류 (미듀 · 미문 · 미레 · 미포)",
-              summary: "이슬과 달빛, 잔잔한 물결처럼 천천히 깊어지며 신뢰를 쌓는 진국 기류",
+              summary: "이슬과 달빛처럼 천천히 깊어지며\n오래가는 신뢰를 쌓는 진국 기류",
               traits: [
-                "겉으로 드러나는 속도보다 내면의 안정과 진정성을 우선함",
-                "사소한 말과 디테일을 기억하며 오래가는 정을 지켜 감",
-                "마음을 정리할 때 짧은 신호를 나누면 관계가 더 단단해짐"
+                "겉으로 드러나는 속도보다 내면의\n안정과 진정성을 우선하게 됨",
+                "사소한 말과 디테일을 기억하며\n오래가는 정을 조용히 지켜 감",
+                "마음을 정리할 때 짧은 신호를\n나누면 관계가 더 단단해짐"
               ]
             }
           ],
@@ -2798,11 +2897,11 @@
               bg: "#FFF9DB",
               badge: "Passion Drift · Sun Flow",
               title: "Passion Drift (Sunbolt · Sunbeam · Sunstorm · Sunflare)",
-              summary: "Bright warmth and decisive energy that show feelings openly through action",
+              summary: "Bright warmth and decisive energy\nthat show feelings openly through action",
               traits: [
-                "Steps forward clearly once attraction sparks",
-                "Thrives when intentions and relationship direction are clear",
-                "Matching a partner's pacing deepens charm even more"
+                "Steps forward clearly once\nattraction sparks",
+                "Thrives when intentions and\ndirection feel clear",
+                "Matching a partner's pacing\ndeepens charm even more"
               ]
             },
             {
@@ -2810,11 +2909,11 @@
               bg: "#EBF8FF",
               badge: "Breeze Drift · Wind Flow",
               title: "Breeze Drift (Windbreeze · Windcloud · Windbow · Windsky)",
-              summary: "Flexible rhythm that balances natural space, wit, and easy rapport",
+              summary: "Flexible rhythm that balances\nnatural space, wit, and ease",
               traits: [
-                "Values comfortable breathing room over heavy pressure",
-                "Eases tension with quick wit and relaxed perspective",
-                "Clear, plain sincerity builds trust at key moments"
+                "Values comfortable space\nover heavy pressure",
+                "Eases tension with quick wit\nand relaxed perspective",
+                "Plain, candid sincerity builds\ntrust at key moments"
               ]
             },
             {
@@ -2822,11 +2921,11 @@
               bg: "#E3FAFC",
               badge: "Deep Current · Dew Flow",
               title: "Deep Current (Mistdew · Mistmoon · Mistlake · Mistfog)",
-              summary: "Steady depth like morning dew and moonlight that builds lasting trust",
+              summary: "Steady depth like morning dew\nthat builds lasting trust",
               traits: [
-                "Prioritizes inner sincerity and stability over fast hype",
-                "Remembers thoughtful details and keeps loyal bonds",
-                "Sharing brief check-ins during quiet reflection keeps trust strong"
+                "Prioritizes inner sincerity\nover fast surface hype",
+                "Remembers thoughtful details\nand keeps loyal bonds",
+                "Brief check-ins during quiet\nreflection keep trust strong"
               ]
             }
           ],
@@ -3037,8 +3136,8 @@
           tag: currentLang === "ko" ? "조율 케미" : "Balanced Flow",
           cls: "rel-normal",
           text: currentLang === "ko"
-            ? `${myLabel}(${me.sub.ko})인 내가 ${ptLabel}(${pt.sub.ko})를 만나면 ${pt.shortDesc.ko} 특성이 더해져 나에게 없던 시야를 채워 줍니다. 연락 빈도나 표현 방식에서 차이가 느껴질 때는 상대의 기류 속도를 먼저 인정해 주면 서로의 장점이 살아나는 안정적인 호흡을 맞출 수 있습니다.`
-            : `When ${myLabel} (${me.sub.en}) meets ${ptLabel} (${pt.sub.en}), ${pt.shortDesc.en.toLowerCase()} adds fresh balance. Acknowledging pacing differences early helps both strengths shine.`
+            ? `${myLabel}(${me.sub.ko})인 내가 ${ptLabel}(${pt.sub.ko})를 만나면 ${pt.shortDesc.ko.replace(/\n/g, " ")} 특성이 더해져 나에게 없던 시야를 채워 줍니다. 연락 빈도나 표현 방식에서 차이가 느껴질 때는 상대의 기류 속도를 먼저 인정해 주면 서로의 장점이 살아나는 안정적인 호흡을 맞출 수 있습니다.`
+            : `When ${myLabel} (${me.sub.en}) meets ${ptLabel} (${pt.sub.en}), ${pt.shortDesc.en.replace(/\n/g, " ").toLowerCase()} adds fresh balance. Acknowledging pacing differences early helps both strengths shine.`
         };
       }
 
@@ -3062,9 +3161,9 @@
                 </div>
                 <span class="major-badge" style="${badgeStyle}">${mc.badge}</span>
                 <div class="t-title-sm">${mc.title}</div>
-                <p class="t-small" style="margin-top:10px;">${mc.summary}</p>
+                <p class="major-summary-two-line">${formatBalancedTwoLines(mc.summary)}</p>
                 <ul class="major-trait-list">
-                  ${mc.traits.map(tr => `<li class="major-trait-item">• ${tr}</li>`).join("")}
+                  ${mc.traits.map(tr => `<li class="major-trait-item">• ${formatBalancedTwoLines(tr)}</li>`).join("")}
                 </ul>
               </div>`;
           })
@@ -3091,7 +3190,7 @@
               <span class="character-chip-text">
                 <span class="t-small" style="font-weight:800; color:${item.color}; display:block;">${displayCode(item)} · ${item.sub[currentLang]}</span>
                 <span class="t-micro" style="display:block; font-weight:700; color:var(--text-main); margin-top:2px;">${item.nickname[currentLang]}</span>
-                <span class="t-micro" style="display:block; margin-top:2px;">${item.shortDesc[currentLang]}</span>
+                <span class="t-micro" style="display:block; margin-top:2px;">${item.shortDesc[currentLang].replace(/\n/g, " ")}</span>
               </span>
             </button>`;
         }).join("");
@@ -3415,7 +3514,6 @@
         }
       }
 
-      /* 한글 도감에서는 한글 이름만 표시 */
       function renderDex(filter = "ALL") {
         currentDexFilter = filter;
         renderDexFlowOverview(filter);
@@ -3448,8 +3546,8 @@
                   ${item.tags[currentLang].map(tg => `<span class="dex-mini-chip">${tg}</span>`).join("")}
                 </div>
                 <div class="dex-desc-line">
-                  <p class="t-micro">${item.shortDesc[currentLang]}</p>
-                  <p class="t-micro" style="color:var(--text-sub);">${item.loveLine[currentLang]}</p>
+                  <p class="t-micro">${formatBalancedTwoLines(item.shortDesc[currentLang])}</p>
+                  <p class="t-micro" style="color:var(--text-sub);">${formatBalancedTwoLines(item.loveLine[currentLang])}</p>
                 </div>
                 <div class="dex-match-box">
                   <span class="t-micro" style="font-weight:700; color:#C2255C;">${matchLine1}</span>
@@ -3745,46 +3843,47 @@
         if (me.code === pt.code) {
           cardTint = "#F3F0FF";
         } else if (me.cautionMatch === pt.code) {
-          cardTint = "#FFF9F2";
+          cardTint = "#FFF4E6";
+        } else if (me.goodMatch !== pt.code) {
+          cardTint = "#F8F9FA";
         }
-
         card.style.backgroundColor = cardTint;
 
-        const meMotion = getFlowMotionClass(me.flow);
-        const ptMotion = getFlowMotionClass(pt.flow);
+        const appealLine = currentLang === "ko"
+          ? `${displayCode(me)}(${me.nickname.ko})는 ${me.love.ko.split(".")[0]}. ${displayCode(pt)}(${pt.nickname.ko})는 ${pt.love.ko.split(".")[0]}.`
+          : `${displayCode(me)} (${me.nickname.en}) brings ${me.love.en.split(".")[0].toLowerCase()}. ${displayCode(pt)} (${pt.nickname.en}) brings ${pt.love.en.split(".")[0].toLowerCase()}.`;
 
-        const sparkNote = currentLang === "ko"
-          ? `${displayCode(me)}(${me.nickname.ko})의 ${me.loveLine.ko.replace(/^썸:\s*/, "")} 성향과 ${displayCode(pt)}(${pt.nickname.ko})의 ${pt.loveLine.ko.replace(/^썸:\s*/, "")} 성향이 만나면, 초반 호감 단계에서 서로에게 기대하는 설렘의 결이 뚜렷하게 드러납니다. 내가 먼저 마음을 열 때 상대가 어떤 방식으로 반응하는지 관찰하면 관계가 한결 자연스럽게 이어집니다.`
-          : `When ${displayCode(me)} (${me.nickname.en}) meets ${displayCode(pt)} (${pt.nickname.en}), early attraction cues show how each side expresses warmth and reads pacing.`;
-
-        const paceNote = currentLang === "ko"
-          ? `갈등이나 서운함이 스칠 때는 ${displayCode(me)} 쪽에서 "${me.tip.ko.split(".")[0]}."라는 점을 떠올리고, ${displayCode(pt)} 쪽에서는 "${pt.tip.ko.split(".")[0]}."라는 점을 함께 기억해 보세요. 서로의 약점을 탓하기보다 기류 차이를 이해하고 말투의 온도만 조절해도 오래가는 호흡을 만들 수 있습니다.`
-          : `When tension arises, remembering that ${displayCode(me)} values steady clarity while ${displayCode(pt)} benefits from clear pacing helps turn friction into mutual understanding.`;
+        const balanceLine = currentLang === "ko"
+          ? `${displayCode(me)}의 팁: ${me.tip.ko.split(".")[0]}. ${displayCode(pt)}의 팁: ${pt.tip.ko.split(".")[0]}.`
+          : `${displayCode(me)} tip: ${me.tip.en.split(".")[0]}. ${displayCode(pt)} tip: ${pt.tip.en.split(".")[0]}.`;
 
         card.innerHTML = `
           <div class="compat-white-panel">
             <div class="compat-duo-head">
-              <div style="display:flex; flex-direction:column; align-items:center; gap:6px;">
-                <div class="${meMotion}">${getAvatarSVG(me.code, 58)}</div>
-                <div class="t-title-sm" style="color:${me.color};">${displayCode(me)}</div>
-                <div class="t-micro">${me.sub[currentLang]} · ${me.nickname[currentLang]}</div>
+              <div>
+                ${getAvatarSVG(me.code, 60)}
+                <div class="t-small" style="font-weight:800; margin-top:4px;">${displayCode(me)} · ${me.sub[currentLang]}</div>
+                <div class="t-micro">${me.nickname[currentLang]}</div>
               </div>
-              <span class="rel-badge ${info.cls}" style="font-size:0.82rem; padding:4px 12px;">${info.tag}</span>
-              <div style="display:flex; flex-direction:column; align-items:center; gap:6px;">
-                <div class="${ptMotion}">${getAvatarSVG(pt.code, 58)}</div>
-                <div class="t-title-sm" style="color:${pt.color};">${displayCode(pt)}</div>
-                <div class="t-micro">${pt.sub[currentLang]} · ${pt.nickname[currentLang]}</div>
+              <div class="t-title-md" style="color:var(--accent-cta);">×</div>
+              <div>
+                ${getAvatarSVG(pt.code, 60)}
+                <div class="t-small" style="font-weight:800; margin-top:4px;">${displayCode(pt)} · ${pt.sub[currentLang]}</div>
+                <div class="t-micro">${pt.nickname[currentLang]}</div>
               </div>
             </div>
-            <p class="t-body">${info.text}</p>
+
+            <span class="rel-badge ${info.cls}">${info.tag}</span>
+            <p class="t-body" style="margin-top:12px;">${info.text}</p>
+
             <div class="compat-story-grid">
               <div class="compat-story-box">
-                <div class="t-small" style="font-weight:800; color:var(--text-main); margin-bottom:6px;">${currentLang === "ko" ? "초반 끌림과 마음의 흐름" : "Attraction & Early Flow"}</div>
-                <p class="t-small">${sparkNote}</p>
+                <div class="t-small" style="font-weight:800; color:var(--text-main);">${currentLang === "ko" ? "두 기류가 끌리는 지점" : "Where They Click"}</div>
+                <p class="t-small" style="margin-top:6px;">${appealLine}</p>
               </div>
               <div class="compat-story-box">
-                <div class="t-small" style="font-weight:800; color:var(--text-main); margin-bottom:6px;">${currentLang === "ko" ? "갈등 넘기는 현실 조율법" : "How to Smooth Friction"}</div>
-                <p class="t-small">${paceNote}</p>
+                <div class="t-small" style="font-weight:800; color:var(--text-main);">${currentLang === "ko" ? "오해를 줄이는 현실 조율" : "Practical Balance"}</div>
+                <p class="t-small" style="margin-top:6px;">${balanceLine}</p>
               </div>
             </div>
           </div>`;
@@ -3792,29 +3891,37 @@
 
       function renderCompatAllForMyType() {
         const t = I18N[currentLang];
-        const meObj = TYPES[selectedMyCompat] || TYPES["썬번"];
-        setText("ui-compat-all-title", t.compatAllTitle(displayCode(meObj)));
+        const me = TYPES[selectedMyCompat] || TYPES["썬번"];
+        setText("ui-compat-all-title", t.compatAllTitle(`${displayCode(me)} (${me.sub[currentLang]})`));
+
         const grid = document.getElementById("compat-all-grid");
         if (!grid) return;
 
         grid.innerHTML = TYPE_ORDER.map(otherCode => {
-          const other = TYPES[otherCode];
-          const info = getPairingExplanation(selectedMyCompat, otherCode);
+          const pt = TYPES[otherCode];
+          const info = getPairingExplanation(me.code, otherCode);
           return `
-            <div class="compat-mini-card" data-partner="${otherCode}">
+            <div class="compat-mini-card" data-pick-partner="${otherCode}">
+              <div style="display:flex; justify-content:center; gap:8px; margin-bottom:10px;">
+                ${getAvatarSVG(me.code, 46)}
+                ${getAvatarSVG(pt.code, 46)}
+              </div>
               <span class="rel-badge ${info.cls}">${info.tag}</span>
-              <div class="t-title-sm" style="color:var(--text-main); margin-top:8px; margin-bottom:6px;">${displayCode(meObj)} × ${displayCode(other)} (${other.sub[currentLang]})</div>
-              <p class="t-small">${info.text}</p>
+              <div class="t-small" style="font-weight:800; color:var(--text-main); margin-top:6px;">${displayCode(me)} × ${displayCode(pt)} (${pt.sub[currentLang]})</div>
+              <p class="t-small" style="margin-top:6px;">${info.text}</p>
             </div>`;
         }).join("");
 
-        grid.querySelectorAll(".compat-mini-card").forEach(mc => {
-          mc.addEventListener("click", () => {
-            selectedPartnerCompat = mc.getAttribute("data-partner") || "미듀";
-            renderCompatSelectors();
-            renderCompatDetail();
-            const cardEl = document.getElementById("compat-detail-card");
-            if (cardEl) cardEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        grid.querySelectorAll(".compat-mini-card").forEach(card => {
+          card.addEventListener("click", () => {
+            const partnerCode = card.getAttribute("data-pick-partner");
+            if (partnerCode) {
+              selectedPartnerCompat = partnerCode;
+              renderCompatSelectors();
+              renderCompatDetail();
+              const detailEl = document.getElementById("compat-detail-card");
+              if (detailEl) detailEl.scrollIntoView({ behavior: "smooth", block: "center" });
+            }
           });
         });
       }
@@ -3823,90 +3930,57 @@
         const grid = document.getElementById("best-twelve-grid");
         if (!grid) return;
 
-        grid.innerHTML = BEST_COUPLES_12.map(c => {
-          const itemA = TYPES[c.a] || TYPES["썬번"];
-          const itemB = TYPES[c.b] || TYPES["미듀"];
-          return `
-            <div class="best-couple-card" data-couple-a="${c.a}" data-couple-b="${c.b}">
-              <div class="best-card-top">
-                <div class="best-pair-title">${displayCode(itemA)} <span>♥</span> ${displayCode(itemB)}</div>
-                <div class="best-copy-badge">${c.tag[currentLang]}</div>
-              </div>
-              <div class="best-card-body">
-                <div class="best-duo-box">
-                  ${getAvatarSVG(c.a, 48)}
-                  ${getAvatarSVG(c.b, 48)}
+        grid.innerHTML = BEST_COUPLES_12
+          .map(pair => {
+            const aItem = TYPES[pair.a];
+            const bItem = TYPES[pair.b];
+            return `
+              <div class="best-couple-card" data-pair-a="${pair.a}" data-pair-b="${pair.b}">
+                <div class="best-card-top">
+                  <div class="best-pair-title">${displayCode(aItem)} <span>×</span> ${displayCode(bItem)}</div>
+                  <span class="best-copy-badge">${pair.tag[currentLang]}</span>
                 </div>
-                <div class="t-small" style="font-weight:800; color:var(--text-main);">${c.headline[currentLang]}</div>
-                <p class="t-micro">${c.text[currentLang]}</p>
-              </div>
-            </div>`;
-        }).join("");
+                <div class="best-card-body">
+                  <div class="best-duo-box">
+                    ${getAvatarSVG(aItem.code, 48)}
+                    ${getAvatarSVG(bItem.code, 48)}
+                  </div>
+                  <div style="text-align:center;">
+                    <div class="t-small" style="font-weight:800; color:var(--text-main);">${pair.headline[currentLang]}</div>
+                    <p class="t-micro" style="margin-top:4px;">${pair.text[currentLang]}</p>
+                  </div>
+                </div>
+              </div>`;
+          })
+          .join("");
 
         grid.querySelectorAll(".best-couple-card").forEach(card => {
           card.addEventListener("click", () => {
-            selectedMyCompat = card.getAttribute("data-couple-a") || "썬번";
-            selectedPartnerCompat = card.getAttribute("data-couple-b") || "미듀";
-            renderCompatSelectors();
-            renderCompatDetail();
-            renderCompatAllForMyType();
-            const detailCard = document.getElementById("compat-detail-card");
-            if (detailCard) detailCard.scrollIntoView({ behavior: "smooth", block: "nearest" });
+            const a = card.getAttribute("data-pair-a");
+            const b = card.getAttribute("data-pair-b");
+            if (a && b) {
+              selectedMyCompat = a;
+              selectedPartnerCompat = b;
+              renderCompatSelectors();
+              renderCompatDetail();
+              renderCompatAllForMyType();
+              const detailEl = document.getElementById("compat-detail-card");
+              if (detailEl) detailEl.scrollIntoView({ behavior: "smooth", block: "center" });
+            }
           });
         });
       }
 
-      function setLanguage(lang) {
-        currentLang = lang === "en" ? "en" : "ko";
-        const koBtn = document.getElementById("flag-ko");
-        const enBtn = document.getElementById("flag-en");
-        if (koBtn) koBtn.classList.toggle("active", currentLang === "ko");
-        if (enBtn) enBtn.classList.toggle("active", currentLang === "en");
-        renderUI();
-
-        const quizStage = document.getElementById("quiz-stage");
-        if (quizStage && quizStage.style.display === "block") renderQuestion();
-
-        const resultStage = document.getElementById("result-stage");
-        if (resultStage && resultStage.style.display === "block") renderResultDetails(latestCode);
-      }
-
-      function copyText(text, doneMsg) {
-        const setMsg = msg => setText("share-feedback", msg);
+      function copyToClipboard(text, feedbackId, msgKo, msgEn) {
+        const msg = currentLang === "ko" ? msgKo : msgEn;
         if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(text).then(() => setMsg(doneMsg)).catch(() => {
-            const ta = document.createElement("textarea");
-            ta.value = text;
-            document.body.appendChild(ta);
-            ta.select();
-            document.execCommand("copy");
-            document.body.removeChild(ta);
-            setMsg(doneMsg);
-          });
+          navigator.clipboard.writeText(text).then(() => setText(feedbackId, msg)).catch(() => setText(feedbackId, `${msg} (${text})`));
         } else {
-          setMsg(text);
+          setText(feedbackId, `${msg} (${text})`);
         }
       }
 
-      function buildContactDraft() {
-        const nameEl = document.getElementById("contact-name");
-        const topicEl = document.getElementById("contact-topic");
-        const msgEl = document.getElementById("contact-message");
-        const nameVal = (nameEl && nameEl.value.trim()) || (currentLang === "ko" ? "익명 참여자" : "Anonymous");
-        const topicVal = (topicEl && topicEl.value) || "feedback";
-        const bodyVal = (msgEl && msgEl.value.trim()) || "";
-        const topicMap = currentLang === "ko"
-          ? { feedback: "테스트 소감 및 후기", question: "콘텐츠 · 해석 문의", bug: "화면 표시 및 오류 제보" }
-          : { feedback: "Test Feedback", question: "Content Question", bug: "Display / Bug Report" };
-
-        const subject = `[기상관측소 · 나의 연애 기류] ${topicMap[topicVal] || topicVal} (${nameVal})`;
-        const body = currentLang === "ko"
-          ? `보낸 분: ${nameVal}\n문의 구분: ${topicMap[topicVal] || topicVal}\n\n내용:\n${bodyVal}`
-          : `From: ${nameVal}\nTopic: ${topicMap[topicVal] || topicVal}\n\nMessage:\n${bodyVal}`;
-        return { subject, body };
-      }
-
-      function bindEvents() {
+      function initEvents() {
         if (isInitialized) return;
         isInitialized = true;
 
@@ -3917,17 +3991,28 @@
           btn.addEventListener("click", () => switchTab(btn.getAttribute("data-tab")));
         });
 
-        const koFlag = document.getElementById("flag-ko");
-        const enFlag = document.getElementById("flag-en");
-        if (koFlag) koFlag.addEventListener("click", () => setLanguage("ko"));
-        if (enFlag) enFlag.addEventListener("click", () => setLanguage("en"));
+        document.querySelectorAll(".flag-btn").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const lang = btn.getAttribute("data-lang");
+            if (lang === "ko" || lang === "en") {
+              currentLang = lang;
+              document.querySelectorAll(".flag-btn").forEach(b => b.classList.toggle("active", b.getAttribute("data-lang") === lang));
+              renderUI();
+              if (document.getElementById("quiz-stage").style.display === "block") renderQuestion();
+              if (document.getElementById("result-stage").style.display === "block") renderResultDetails(latestCode);
+            }
+          });
+        });
 
         document.querySelectorAll("[data-start-quiz='true']").forEach(btn => {
           btn.addEventListener("click", startQuiz);
         });
 
-        const exitBtn = document.getElementById("quiz-exit-btn");
-        if (exitBtn) exitBtn.addEventListener("click", () => switchTab("home"));
+        const policyContactBtn = document.getElementById("policy-go-contact-btn");
+        if (policyContactBtn) policyContactBtn.addEventListener("click", () => switchTab("contact"));
+
+        const quizExitBtn = document.getElementById("quiz-exit-btn");
+        if (quizExitBtn) quizExitBtn.addEventListener("click", () => switchTab("home"));
 
         const prevBtn = document.getElementById("quiz-prev-btn");
         if (prevBtn) {
@@ -3952,35 +4037,21 @@
           });
         }
 
-        const retryBtn = document.getElementById("retry-quiz-btn");
-        if (retryBtn) retryBtn.addEventListener("click", startQuiz);
-
-        const copyBtn = document.getElementById("copy-link-btn");
-        if (copyBtn) {
-          copyBtn.addEventListener("click", () => {
-            copyText(
-              SHARE_URL,
-              currentLang === "ko" ? "테스트 링크가 복사되었습니다." : "Link copied to clipboard."
-            );
-          });
-        }
-
         const kakaoBtn = document.getElementById("kakao-share-btn");
         if (kakaoBtn) {
           kakaoBtn.addEventListener("click", () => {
-            const winObj = TYPES[latestCode] || TYPES["썬번"];
+            const item = TYPES[latestCode] || TYPES["썬번"];
             const shareText = currentLang === "ko"
-              ? `나의 연애 기류 결과: ${winObj.code} (${winObj.nickname.ko}) — ${SHARE_URL}`
-              : `My Love Flow result: ${winObj.enCode} (${winObj.nickname.en}) — ${SHARE_URL}`;
-            if (navigator.share) {
-              navigator.share({
-                title: currentLang === "ko" ? "기상관측소 · 나의 연애 기류" : "Weather Observatory · My Love Flow",
-                text: shareText,
-                url: SHARE_URL
-              }).catch(() => copyText(shareText, currentLang === "ko" ? "공유 문구가 복사되었습니다. 카카오톡에 붙여넣어 보내 보세요." : "Share text copied for KakaoTalk."));
-            } else {
-              copyText(shareText, currentLang === "ko" ? "공유 문구가 복사되었습니다. 카카오톡에 붙여넣어 보내 보세요." : "Share text copied for KakaoTalk.");
-            }
+              ? `[기상관측소 · 나의 연애 기류] 내 기류는 ${item.code}(${item.sub.ko}) — ${item.quote.ko} ${SHARE_URL}`
+              : `[Weather Observatory · My Love Flow] My flow is ${item.enCode} (${item.sub.en}) — ${item.quote.en} ${SHARE_URL}`;
+            copyToClipboard(shareText, "share-feedback", "카카오톡 공유용 문구와 링크를 복사했습니다.", "Copied KakaoTalk share text and link.");
+          });
+        }
+
+        const copyLinkBtn = document.getElementById("copy-link-btn");
+        if (copyLinkBtn) {
+          copyLinkBtn.addEventListener("click", () => {
+            copyToClipboard(SHARE_URL, "share-feedback", "링크가 복사되었습니다.", "Link copied.");
           });
         }
 
@@ -4002,8 +4073,10 @@
           });
         }
 
+        const retryBtn = document.getElementById("retry-quiz-btn");
+        if (retryBtn) retryBtn.addEventListener("click", startQuiz);
+
         const mySel = document.getElementById("compat-my-select");
-        const ptSel = document.getElementById("compat-partner-select");
         if (mySel) {
           mySel.addEventListener("change", () => {
             selectedMyCompat = mySel.value;
@@ -4011,6 +4084,8 @@
             renderCompatAllForMyType();
           });
         }
+
+        const ptSel = document.getElementById("compat-partner-select");
         if (ptSel) {
           ptSel.addEventListener("change", () => {
             selectedPartnerCompat = ptSel.value;
@@ -4018,42 +4093,33 @@
           });
         }
 
-        const policyContactBtn = document.getElementById("policy-go-contact-btn");
-        if (policyContactBtn) policyContactBtn.addEventListener("click", () => switchTab("contact"));
-
         const copyEmailBtn = document.getElementById("copy-email-btn");
         if (copyEmailBtn) {
           copyEmailBtn.addEventListener("click", () => {
-            const msg = currentLang === "ko" ? "이메일 주소(beaverjh@gmail.com)가 복사되었습니다." : "Copied beaverjh@gmail.com.";
-            if (navigator.clipboard && navigator.clipboard.writeText) {
-              navigator.clipboard.writeText(CONTACT_EMAIL).then(() => setText("contact-feedback", msg)).catch(() => setText("contact-feedback", CONTACT_EMAIL));
-            } else {
-              setText("contact-feedback", CONTACT_EMAIL);
-            }
-          });
-        }
-
-        const copyDraftBtn = document.getElementById("copy-draft-btn");
-        if (copyDraftBtn) {
-          copyDraftBtn.addEventListener("click", () => {
-            const draft = buildContactDraft();
-            const fullText = `${draft.subject}\n\n${draft.body}`;
-            const msg = currentLang === "ko" ? "작성한 문의 내용이 복사되었습니다. beaverjh@gmail.com으로 붙여넣어 보내 주세요." : "Draft copied. Paste and send to beaverjh@gmail.com.";
-            if (navigator.clipboard && navigator.clipboard.writeText) {
-              navigator.clipboard.writeText(fullText).then(() => setText("contact-feedback", msg)).catch(() => setText("contact-feedback", msg));
-            } else {
-              setText("contact-feedback", msg);
-            }
+            copyToClipboard(CONTACT_EMAIL, "contact-feedback", "문의 이메일(beaverjh@gmail.com)을 복사했습니다.", "Copied beaverjh@gmail.com.");
           });
         }
 
         const openMailtoBtn = document.getElementById("open-mailto-btn");
         if (openMailtoBtn) {
           openMailtoBtn.addEventListener("click", () => {
-            const draft = buildContactDraft();
-            const mailtoUrl = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(draft.subject)}&body=${encodeURIComponent(draft.body)}`;
-            setText("contact-feedback", currentLang === "ko" ? "메일 앱을 여는 중입니다. (수신: beaverjh@gmail.com)" : "Opening mail client (to: beaverjh@gmail.com).");
-            window.location.href = mailtoUrl;
+            const nameVal = (document.getElementById("contact-name") && document.getElementById("contact-name").value.trim()) || "";
+            const topicVal = (document.getElementById("contact-topic") && document.getElementById("contact-topic").value) || "feedback";
+            const msgVal = (document.getElementById("contact-message") && document.getElementById("contact-message").value.trim()) || "";
+            const subject = encodeURIComponent(`[기상관측소 문의 · ${topicVal}] ${nameVal || "방문자"}`);
+            const body = encodeURIComponent(`작성자: ${nameVal || "-"}\n구분: ${topicVal}\n\n내용:\n${msgVal}`);
+            window.location.href = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
+          });
+        }
+
+        const copyDraftBtn = document.getElementById("copy-draft-btn");
+        if (copyDraftBtn) {
+          copyDraftBtn.addEventListener("click", () => {
+            const nameVal = (document.getElementById("contact-name") && document.getElementById("contact-name").value.trim()) || "";
+            const topicVal = (document.getElementById("contact-topic") && document.getElementById("contact-topic").value) || "feedback";
+            const msgVal = (document.getElementById("contact-message") && document.getElementById("contact-message").value.trim()) || "";
+            const draft = `받는사람: ${CONTACT_EMAIL}\n작성자: ${nameVal || "-"}\n구분: ${topicVal}\n\n${msgVal}`;
+            copyToClipboard(draft, "contact-feedback", "작성한 문의 내용을 복사했습니다.", "Copied your message draft.");
           });
         }
 
@@ -4072,11 +4138,16 @@
         });
       }
 
-      document.addEventListener("DOMContentLoaded", () => {
-        bindEvents();
+      function bootstrap() {
+        initEvents();
         renderUI();
-        showStage("intro");
-      });
+      }
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", bootstrap);
+      } else {
+        bootstrap();
+      }
     })();
   </script>
 </body>
