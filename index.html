@@ -251,7 +251,7 @@
       box-shadow: 0 14px 28px rgba(232, 89, 12, 0.32);
     }
 
-    /* 3대 기류 대분류 캐릭터 + 큰 특성 카드 */
+    /* 3대 기류 캐릭터 + 큰 특성 카드 (유지) */
     .major-three-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -355,57 +355,21 @@
       margin: 0 auto 14px;
     }
 
-    /* 12가지 기류 별명 도감 그리드 */
-    .nickname-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 24px;
-    }
-
-    .nickname-card {
-      background: var(--bg-surface);
-      border: 1px solid var(--line-soft);
-      border-radius: var(--radius-md);
-      padding: 24px 20px;
-      text-align: center;
-      cursor: pointer;
-      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
-
-    .nickname-card:hover {
-      transform: translateY(-3px);
-      border-color: #C8BFB0;
-      box-shadow: var(--shadow-soft);
-    }
-
-    .nickname-avatar-wrap {
-      width: 68px;
-      height: 68px;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 14px;
-    }
-
-    /* 아래쪽으로 이동한 캐릭터 이름·설명 마퀴 스트립 */
+    /* 스쳐 지나가는 캐릭터 소개 띠 (도감 중복 카드 대신 흐름 스트립 중심) */
     .character-marquee-wrap {
-      margin-top: 44px;
       background: var(--bg-surface);
       border: 1px solid var(--line-soft);
       border-radius: var(--radius-lg);
-      padding: 22px 16px;
+      padding: 28px 18px;
+      box-shadow: var(--shadow-soft);
     }
 
     .character-marquee-caption {
-      font-size: 0.84rem;
+      font-size: 0.86rem;
       font-weight: 700;
       color: var(--text-muted);
       text-align: center;
-      margin-bottom: 14px;
+      margin-bottom: 18px;
     }
 
     .character-marquee {
@@ -416,7 +380,7 @@
     .character-marquee-track {
       display: flex;
       width: max-content;
-      animation: slowMarquee 58s linear infinite;
+      animation: slowMarquee 56s linear infinite;
     }
 
     .character-marquee:hover .character-marquee-track {
@@ -425,8 +389,8 @@
 
     .character-marquee-group {
       display: flex;
-      gap: 16px;
-      padding-right: 16px;
+      gap: 18px;
+      padding-right: 18px;
     }
 
     @keyframes slowMarquee {
@@ -437,19 +401,20 @@
     .character-chip {
       display: inline-flex;
       align-items: center;
-      gap: 12px;
+      gap: 14px;
       background: var(--bg-page);
       border: 1px solid var(--line-soft);
       border-radius: var(--radius-md);
-      padding: 12px 18px;
+      padding: 14px 20px;
       cursor: pointer;
-      transition: transform 0.16s ease, border-color 0.16s ease;
+      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
       flex-shrink: 0;
     }
 
     .character-chip:hover {
       transform: translateY(-2px);
       border-color: #C8BFB0;
+      box-shadow: var(--shadow-soft);
     }
 
     .character-chip-text {
@@ -984,8 +949,8 @@
     }
 
     .dex-avatar {
-      width: 64px;
-      height: 64px;
+      width: 68px;
+      height: 68px;
       border-radius: 50%;
       display: flex;
       align-items: center;
@@ -1303,7 +1268,6 @@
       .policy-grid,
       .fortune-stage-grid { grid-template-columns: 1fr; }
       .dex-grid,
-      .nickname-grid,
       .steps-grid { grid-template-columns: repeat(2, 1fr); }
       .footer-inner { grid-template-columns: 1fr 1fr; }
     }
@@ -1318,7 +1282,6 @@
       .contact-row-two,
       .footer-inner { grid-template-columns: 1fr; }
       .dex-grid,
-      .nickname-grid,
       .steps-grid { grid-template-columns: 1fr; }
       .quiz-area, .compat-detail-area, .fortune-area, .contact-area { padding: 22px 18px; }
     }
@@ -1369,7 +1332,7 @@
           <button type="button" class="start-cta-btn" data-start-quiz="true" id="start-quiz-btn">지금 바로 연애 기류 테스트 시작 →</button>
         </div>
 
-        <!-- 1. 기류 3종 대분류 캐릭터 + 큰 특성 소개 -->
+        <!-- 1. 기류 3종 대분류 캐릭터 + 큰 특성 소개 (유지) -->
         <div class="section-block">
           <div class="section-head">
             <h2 class="t-title-lg" id="ui-major-section-title">기류 3종 대분류 캐릭터와 큰 특성</h2>
@@ -1396,16 +1359,15 @@
           <div class="insights-grid" id="insights-grid"></div>
         </div>
 
-        <!-- 4. 포켓몬스터 도감처럼 살아있는 12가지 기류 캐릭터 + 하단 마퀴 스트립 -->
+        <!-- 4. 스쳐 지나가는 12가지 기류 캐릭터 소개 띠 -->
         <div class="section-block">
           <div class="section-head">
-            <h2 class="t-title-lg" id="ui-nickname-title">기상관측소 · 12가지 기류 캐릭터 도감</h2>
-            <p class="t-sub" id="ui-nickname-sub">각 날씨 기류마다 살아있는 캐릭터 개성과 별명을 지니고 있습니다. 카드를 누르면 도감 상세로 이동합니다.</p>
+            <h2 class="t-title-lg" id="ui-nickname-title">12가지 기류 캐릭터 소개</h2>
+            <p class="t-sub" id="ui-nickname-sub">자세한 도감은 날씨 도감 탭에서 살펴보세요. 캐릭터를 누르면 해당 도감으로 바로 이동합니다.</p>
           </div>
-          <div class="nickname-grid" id="nickname-grid"></div>
 
           <div class="character-marquee-wrap">
-            <div class="character-marquee-caption" id="ui-marquee-caption">흐르는 기류 캐릭터 띠 · 클릭하면 해당 날씨 캐릭터 도감으로 이동합니다</div>
+            <div class="character-marquee-caption" id="ui-marquee-caption">지나가는 캐릭터 소개 띠 · 클릭하면 날씨 도감의 해당 캐릭터로 이동합니다</div>
             <div class="character-marquee">
               <div class="character-marquee-track" id="character-marquee-track"></div>
             </div>
@@ -1731,19 +1693,6 @@
 
   <script>
     (function () {
-      /* =====================================================================
-         [고정 캐릭터 규약 · CHARACTER_LOCK_SPEC]
-         1. 본 프로젝트의 3대 기류 대표 캐릭터(PASSION=태양, BREEZE=바람구름, DEEP=물방울) 및
-            12가지 날씨 기류 캐릭터(썬번, 썬샤, 썬스, 썬플, 윈브, 윈클, 윈레, 윈스, 미듀, 미문, 미레, 미포)는
-            포켓몬스터 도감처럼 살아있는 표정과 기상 특성을 가진 고정 SVG로 관리한다.
-         2. 사용자가 별도로 캐릭터 교체를 요청하기 전까지는 임의 단순화·임의 변경을 금지한다.
-         ===================================================================== */
-      const CHARACTER_LOCK_SPEC = Object.freeze({
-        version: "2.0-locked-living-dex",
-        centerAlignMain: true,
-        marqueePosition: "below-twelve-dex"
-      });
-
       const SHARE_URL = "https://beaverjh-glitch.github.io/weather-love-test/";
       const OG_IMAGE_URL = "https://beaverjh-glitch.github.io/weather-love-test/og-thumbnail.png";
       const CONTACT_EMAIL = "beaverjh@gmail.com";
@@ -1761,6 +1710,75 @@
       let isInitialized = false;
 
       const TYPE_ORDER = ["썬번", "썬샤", "썬스", "썬플", "윈브", "윈클", "윈레", "윈스", "미듀", "미문", "미레", "미포"];
+
+      /* 첨부 인포그래픽(12궁합 인포그래픽_2.html)의 12종 캐릭터 SVG 고정 정의 */
+      const INFOGRAPHIC_12_ICONS = {
+        "썬번": `<svg width="56" height="56" viewBox="0 0 80 80" fill="none"><circle cx="40" cy="40" r="35" fill="#FFF3BF"/><path d="M44 16L26 43H39L35 64L54 37H41L44 16Z" fill="#FF922B" stroke="#E8590C" stroke-width="2.5" stroke-linejoin="round"/><circle cx="41" cy="39" r="2.2" fill="#4A2500"/><circle cx="47" cy="39" r="2.2" fill="#4A2500"/></svg>`,
+        "썬샤": `<svg width="56" height="56" viewBox="0 0 80 80" fill="none"><circle cx="40" cy="40" r="35" fill="#FFF4E6"/><circle cx="40" cy="40" r="18" fill="#FFA94D"/><path d="M40 12V18M40 62V68M12 40H18M62 40H68" stroke="#FFC078" stroke-width="4" stroke-linecap="round"/><circle cx="36" cy="39" r="2.2" fill="#4A2500"/><circle cx="45" cy="39" r="2.2" fill="#4A2500"/><path d="M37 45C38.5 47 42.5 47 44 45" stroke="#4A2500" stroke-width="2.2" stroke-linecap="round"/></svg>`,
+        "썬스": `<svg width="56" height="56" viewBox="0 0 80 80" fill="none"><circle cx="40" cy="40" r="35" fill="#FFE8CC"/><path d="M22 28C22 22 58 22 58 28C58 34 26 34 26 40C26 46 54 46 54 51" stroke="#F76707" stroke-width="5" stroke-linecap="round"/><circle cx="38" cy="33" r="2.2" fill="#4A2500"/><circle cx="46" cy="33" r="2.2" fill="#4A2500"/></svg>`,
+        "썬플": `<svg width="56" height="56" viewBox="0 0 80 80" fill="none"><circle cx="40" cy="40" r="35" fill="#FFF0F6"/><path d="M40 16C40 16 56 30 56 44C56 53.5 48.8 61 40 61C31.2 61 24 53.5 24 44C24 36 30 29 33 26C32 32 36 34 36 34C36 26 40 16 40 16Z" fill="#FF6B6B"/><circle cx="37" cy="46" r="2.2" fill="#4A151B"/><circle cx="45" cy="46" r="2.2" fill="#4A151B"/></svg>`,
+        "윈브": `<svg width="56" height="56" viewBox="0 0 80 80" fill="none"><circle cx="40" cy="40" r="35" fill="#E3FAFC"/><path d="M18 34H47C51 34 54 31 54 27C54 23 51 20 47 20" stroke="#15AABF" stroke-width="4.5" stroke-linecap="round"/><path d="M16 46H53C57 46 60 49 60 53" stroke="#38D9A9" stroke-width="4.5" stroke-linecap="round"/><circle cx="35" cy="40" r="2.2" fill="#0B7285"/><circle cx="43" cy="40" r="2.2" fill="#0B7285"/></svg>`,
+        "윈클": `<svg width="56" height="56" viewBox="0 0 80 80" fill="none"><circle cx="40" cy="40" r="35" fill="#E6FCF5"/><path d="M26 52H54C59.5 52 64 47.5 64 42C64 36.8 60 32.5 54.9 32C53 24.5 46.2 19 38 19C28.6 19 21 26.6 21 36C17.5 39.2 15 42.8 15 47C15 49.8 17.2 52 20 52H26Z" fill="#63E6BE"/><circle cx="35" cy="40" r="2.2" fill="#087F5B"/><circle cx="44" cy="40" r="2.2" fill="#087F5B"/></svg>`,
+        "윈레": `<svg width="56" height="56" viewBox="0 0 80 80" fill="none"><circle cx="40" cy="40" r="35" fill="#F3F0FF"/><path d="M18 52C18 39.8 27.8 30 40 30C52.2 30 62 39.8 62 52" stroke="#FF8787" stroke-width="4.5" stroke-linecap="round"/><path d="M24 52C24 43.2 31.2 36 40 36C48.8 36 56 43.2 56 52" stroke="#FFD43B" stroke-width="4.5" stroke-linecap="round"/><circle cx="36" cy="50" r="2" fill="#333"/><circle cx="44" cy="50" r="2" fill="#333"/></svg>`,
+        "윈스": `<svg width="56" height="56" viewBox="0 0 80 80" fill="none"><circle cx="40" cy="40" r="35" fill="#E7F5FF"/><circle cx="40" cy="40" r="20" fill="#4DABF7"/><circle cx="35" cy="41" r="2.2" fill="#1864AB"/><circle cx="44" cy="41" r="2.2" fill="#1864AB"/><path d="M36 46C37.5 48 42.5 48 44 46" stroke="#1864AB" stroke-width="2.2" stroke-linecap="round"/></svg>`,
+        "미듀": `<svg width="56" height="56" viewBox="0 0 80 80" fill="none"><circle cx="40" cy="40" r="35" fill="#EDF2FF"/><path d="M40 18C40 18 24 36.5 24 47.5C24 56.3 31.2 63.5 40 63.5C48.8 63.5 56 56.3 56 47.5C56 36.5 40 18 40 18Z" fill="#748FFC"/><circle cx="35" cy="47" r="2.2" fill="#2B3A67"/><circle cx="44" cy="47" r="2.2" fill="#2B3A67"/><path d="M37 52C38.5 53.5 41.5 53.5 43 52" stroke="#2B3A67" stroke-width="2.2" stroke-linecap="round"/></svg>`,
+        "미문": `<svg width="56" height="56" viewBox="0 0 80 80" fill="none"><circle cx="40" cy="40" r="35" fill="#F3F0FF"/><path d="M47 20C36.5 21.5 29 30.5 29 41.5C29 53.4 38.6 63 50.5 63C54.2 63 57.7 62 60.7 60.3C51.2 59.5 44 51.5 44 41.8C44 32.5 50.6 24.8 59.4 23.3C55.8 21.2 51.5 20 47 20Z" fill="#9775FA"/><circle cx="36" cy="42" r="2.2" fill="#3B1F7A"/><circle cx="42" cy="45" r="2.2" fill="#3B1F7A"/></svg>`,
+        "미레": `<svg width="56" height="56" viewBox="0 0 80 80" fill="none"><circle cx="40" cy="40" r="35" fill="#E7F5FF"/><path d="M18 44C23 40 28 40 33 44C38 48 43 48 48 44C53 40 58 40 62 44" stroke="#339AF0" stroke-width="4.5" stroke-linecap="round"/><circle cx="35" cy="32" r="2.2" fill="#1864AB"/><circle cx="44" cy="32" r="2.2" fill="#1864AB"/></svg>`,
+        "미포": `<svg width="56" height="56" viewBox="0 0 80 80" fill="none"><circle cx="40" cy="40" r="35" fill="#F1F3F5"/><rect x="20" y="30" width="40" height="6" rx="3" fill="#868E96"/><rect x="16" y="42" width="48" height="6" rx="3" fill="#ADB5BD"/><circle cx="35" cy="33" r="2" fill="#212529"/><circle cx="44" cy="33" r="2" fill="#212529"/></svg>`
+      };
+
+      function getAvatarSVG(code, size = 56) {
+        const raw = INFOGRAPHIC_12_ICONS[code] || INFOGRAPHIC_12_ICONS["썬번"];
+        return raw.replace(/width="\d+" height="\d+"/, `width="${size}" height="${size}"`);
+      }
+
+      /* 메인의 날씨 3개 대분류 캐릭터 SVG (유지) */
+      function getMajorFlowSVG(flowKey, size = 104) {
+        if (flowKey === "PASSION") {
+          return `
+            <svg width="${size}" height="${size}" viewBox="0 0 110 110" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <g stroke="#F59F00" stroke-width="3.6" stroke-linecap="round">
+                <line x1="55" y1="9" x2="55" y2="20" />
+                <line x1="55" y1="90" x2="55" y2="101" />
+                <line x1="9" y1="55" x2="20" y2="55" />
+                <line x1="90" y1="55" x2="101" y2="55" />
+                <line x1="22" y1="22" x2="30" y2="30" />
+                <line x1="80" y1="80" x2="88" y2="88" />
+                <line x1="88" y1="22" x2="80" y2="30" />
+                <line x1="30" y1="80" x2="22" y2="88" />
+              </g>
+              <circle cx="55" cy="55" r="27" fill="#FFD43B" stroke="#E8590C" stroke-width="2.6" />
+              <ellipse cx="42" cy="59" rx="5.5" ry="3.2" fill="#FF8787" opacity="0.75" />
+              <ellipse cx="68" cy="59" rx="5.5" ry="3.2" fill="#FF8787" opacity="0.75" />
+              <circle cx="46" cy="51" r="3.2" fill="#2B2F36" />
+              <circle cx="64" cy="51" r="3.2" fill="#2B2F36" />
+              <path d="M48 61C51 66 59 66 62 61" stroke="#7F1D1D" stroke-width="2.8" stroke-linecap="round" />
+            </svg>`;
+        }
+        if (flowKey === "BREEZE") {
+          return `
+            <svg width="${size}" height="${size}" viewBox="0 0 110 110" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M24 72C19 72 16 68 16 63.5C16 59.5 19 56.2 23 55.6C24.8 39.5 38.4 27 55 27C71.5 27 85 39.2 87 55C91.5 55.8 95 59.6 95 64.2C95 68.5 91.5 72 87.2 72H24Z" fill="#A5D8FF" stroke="#1971C2" stroke-width="2.6" stroke-linejoin="round" />
+              <path d="M36 39C39 33 47 32 51 37" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" />
+              <ellipse cx="41" cy="59" rx="5" ry="3" fill="#FF8787" opacity="0.65" />
+              <ellipse cx="69" cy="59" rx="5" ry="3" fill="#FF8787" opacity="0.65" />
+              <circle cx="45" cy="52" r="3" fill="#1864AB" />
+              <circle cx="65" cy="52" r="3" fill="#1864AB" />
+              <path d="M49 60C52 64 58 64 61 60" stroke="#1864AB" stroke-width="2.6" stroke-linecap="round" />
+              <path d="M77 32C82 29 87 33 84 38" stroke="#4DABF7" stroke-width="2.6" stroke-linecap="round" />
+            </svg>`;
+        }
+        return `
+          <svg width="${size}" height="${size}" viewBox="0 0 110 110" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M55 18C55 18 29 49.5 29 69.5C29 84.4 40.6 95 55 95C69.4 95 81 84.4 81 69.5C81 49.5 55 18 55 18Z" fill="#99E9F2" stroke="#1098AD" stroke-width="2.6" stroke-linejoin="round" />
+            <path d="M42 56C42 47 47 40 53 36" stroke="#FFFFFF" stroke-width="3.4" stroke-linecap="round" />
+            <ellipse cx="42" cy="72" rx="5" ry="3" fill="#FF8787" opacity="0.72" />
+            <ellipse cx="68" cy="72" rx="5" ry="3" fill="#FF8787" opacity="0.72" />
+            <circle cx="46" cy="64" r="3" fill="#0B7285" />
+            <circle cx="64" cy="64" r="3" fill="#0B7285" />
+            <path d="M50 72C53 76 57 76 60 72" stroke="#0B7285" stroke-width="2.6" stroke-linecap="round" />
+          </svg>`;
+      }
 
       const BEST_COUPLES_12 = [
         { a: "썬번", b: "미듀", tag: { ko: "찰떡궁합", en: "Best Match" }, headline: { ko: "진국 배려와 거침없는 직진이 만나는 커플", en: "Thoughtful care meets bold warmth" }, text: { ko: "말없이 챙기는 세심함과 망설임 없는 직진이 만나 서로에게 가장 든든한 설렘을 만듭니다.", en: "Quiet attention and clear action create balanced chemistry." } },
@@ -2294,177 +2312,6 @@
         return currentLang === "ko" ? item.code : item.enCode;
       }
 
-      /* =====================================================================
-         [고정 대분류 3종 캐릭터 일러스트]
-         첨부 일러스트의 따뜻한 미소·파스텔 톤·생동감 있는 표정을 반영한 고정 SVG
-         ===================================================================== */
-      function getMajorFlowSVG(flowKey, size = 104) {
-        if (flowKey === "PASSION") {
-          return `
-            <svg width="${size}" height="${size}" viewBox="0 0 110 110" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-              <g stroke="#F59F00" stroke-width="3.6" stroke-linecap="round">
-                <line x1="55" y1="9" x2="55" y2="20" />
-                <line x1="55" y1="90" x2="55" y2="101" />
-                <line x1="9" y1="55" x2="20" y2="55" />
-                <line x1="90" y1="55" x2="101" y2="55" />
-                <line x1="22" y1="22" x2="30" y2="30" />
-                <line x1="80" y1="80" x2="88" y2="88" />
-                <line x1="88" y1="22" x2="80" y2="30" />
-                <line x1="30" y1="80" x2="22" y2="88" />
-              </g>
-              <circle cx="55" cy="55" r="27" fill="#FFD43B" stroke="#E8590C" stroke-width="2.6" />
-              <ellipse cx="42" cy="59" rx="5.5" ry="3.2" fill="#FF8787" opacity="0.75" />
-              <ellipse cx="68" cy="59" rx="5.5" ry="3.2" fill="#FF8787" opacity="0.75" />
-              <circle cx="46" cy="51" r="3.2" fill="#2B2F36" />
-              <circle cx="64" cy="51" r="3.2" fill="#2B2F36" />
-              <path d="M48 61C51 66 59 66 62 61" stroke="#7F1D1D" stroke-width="2.8" stroke-linecap="round" />
-            </svg>`;
-        }
-        if (flowKey === "BREEZE") {
-          return `
-            <svg width="${size}" height="${size}" viewBox="0 0 110 110" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-              <path d="M24 72C19 72 16 68 16 63.5C16 59.5 19 56.2 23 55.6C24.8 39.5 38.4 27 55 27C71.5 27 85 39.2 87 55C91.5 55.8 95 59.6 95 64.2C95 68.5 91.5 72 87.2 72H24Z" fill="#A5D8FF" stroke="#1971C2" stroke-width="2.6" stroke-linejoin="round" />
-              <path d="M36 39C39 33 47 32 51 37" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" />
-              <ellipse cx="41" cy="59" rx="5" ry="3" fill="#FF8787" opacity="0.65" />
-              <ellipse cx="69" cy="59" rx="5" ry="3" fill="#FF8787" opacity="0.65" />
-              <circle cx="45" cy="52" r="3" fill="#1864AB" />
-              <circle cx="65" cy="52" r="3" fill="#1864AB" />
-              <path d="M49 60C52 64 58 64 61 60" stroke="#1864AB" stroke-width="2.6" stroke-linecap="round" />
-              <path d="M77 32C82 29 87 33 84 38" stroke="#4DABF7" stroke-width="2.6" stroke-linecap="round" />
-            </svg>`;
-        }
-        return `
-          <svg width="${size}" height="${size}" viewBox="0 0 110 110" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <path d="M55 18C55 18 29 49.5 29 69.5C29 84.4 40.6 95 55 95C69.4 95 81 84.4 81 69.5C81 49.5 55 18 55 18Z" fill="#99E9F2" stroke="#1098AD" stroke-width="2.6" stroke-linejoin="round" />
-            <path d="M42 56C42 47 47 40 53 36" stroke="#FFFFFF" stroke-width="3.4" stroke-linecap="round" />
-            <ellipse cx="42" cy="72" rx="5" ry="3" fill="#FF8787" opacity="0.72" />
-            <ellipse cx="68" cy="72" rx="5" ry="3" fill="#FF8787" opacity="0.72" />
-            <circle cx="46" cy="64" r="3" fill="#0B7285" />
-            <circle cx="64" cy="64" r="3" fill="#0B7285" />
-            <path d="M50 72C53 76 57 76 60 72" stroke="#0B7285" stroke-width="2.6" stroke-linecap="round" />
-          </svg>`;
-      }
-
-      /* =====================================================================
-         [고정 12가지 기류 캐릭터 SVG · 포켓몬스터 도감 스타일 고정 캐릭터]
-         ===================================================================== */
-      function getAvatarSVG(code, size = 48) {
-        const s = size;
-        switch (code) {
-          case "썬번":
-            return `
-              <svg width="${s}" height="${s}" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                <circle cx="32" cy="32" r="29" fill="#FFF4E6" stroke="#E8590C" stroke-width="2" />
-                <circle cx="23" cy="22" r="5" fill="#FFD43B" stroke="#E8590C" stroke-width="1.6" />
-                <path d="M36 14L27 32H35L29 49L45 27H36L42 14H36Z" fill="#FF922B" stroke="#D9480F" stroke-width="1.8" stroke-linejoin="round" />
-                <circle cx="21" cy="40" r="2.2" fill="#2B2F36" />
-                <circle cx="33" cy="40" r="2.2" fill="#2B2F36" />
-                <path d="M23 46C25 49 29 49 31 46" stroke="#D9480F" stroke-width="2.2" stroke-linecap="round" />
-              </svg>`;
-          case "썬샤":
-            return `
-              <svg width="${s}" height="${s}" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                <circle cx="32" cy="32" r="29" fill="#FFF9DB" stroke="#F59F00" stroke-width="2" />
-                <g stroke="#F59F00" stroke-width="2.2" stroke-linecap="round">
-                  <line x1="32" y1="8" x2="32" y2="14" />
-                  <line x1="32" y1="50" x2="32" y2="56" />
-                  <line x1="8" y1="32" x2="14" y2="32" />
-                  <line x1="50" y1="32" x2="56" y2="32" />
-                  <line x1="15" y1="15" x2="19.5" y2="19.5" />
-                  <line x1="44.5" y1="44.5" x2="49" y2="49" />
-                  <line x1="49" y1="15" x2="44.5" y2="19.5" />
-                  <line x1="19.5" y1="44.5" x2="15" y2="49" />
-                </g>
-                <circle cx="32" cy="32" r="14" fill="#FFE066" stroke="#E8590C" stroke-width="1.8" />
-                <circle cx="27" cy="30" r="2" fill="#2B2F36" />
-                <circle cx="37" cy="30" r="2" fill="#2B2F36" />
-                <path d="M26 36C28.5 40 35.5 40 38 36" stroke="#D9480F" stroke-width="2.2" stroke-linecap="round" />
-              </svg>`;
-          case "썬스":
-            return `
-              <svg width="${s}" height="${s}" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                <circle cx="32" cy="32" r="29" fill="#FFE8CC" stroke="#D9480F" stroke-width="2" />
-                <path d="M18 33C18 25.8 23.8 20 31 20C36.6 20 41.4 23.6 43.2 28.6C46.7 29.2 49.5 32.3 49.5 36C49.5 40.1 46.1 43.5 42 43.5H20.5C16.4 43.5 13 40.1 13 36C13 34.4 15.1 33.2 18 33Z" fill="#FF8787" stroke="#C92A2A" stroke-width="1.8" />
-                <path d="M31 28L25 38H31L27 49L39 35H32L36 28H31Z" fill="#FFD43B" stroke="#D9480F" stroke-width="1.6" stroke-linejoin="round" />
-              </svg>`;
-          case "썬플":
-            return `
-              <svg width="${s}" height="${s}" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                <circle cx="32" cy="32" r="29" fill="#FFF0E6" stroke="#E8590C" stroke-width="2" />
-                <path d="M32 14C37 22 45 27 45 37C45 44.2 39.2 50 32 50C24.8 50 19 44.2 19 37C19 31 23 26 26 23C26.5 27 29 29 31 29C28 24 29.5 18 32 14Z" fill="#FF922B" stroke="#D9480F" stroke-width="1.8" stroke-linejoin="round" />
-                <circle cx="27.5" cy="38" r="1.9" fill="#2B2F36" />
-                <circle cx="36.5" cy="38" r="1.9" fill="#2B2F36" />
-                <path d="M29 43C30.5 45 33.5 45 35 43" stroke="#7F1D1D" stroke-width="2" stroke-linecap="round" />
-              </svg>`;
-          case "윈브":
-            return `
-              <svg width="${s}" height="${s}" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                <circle cx="32" cy="32" r="29" fill="#E3FAFC" stroke="#1098AD" stroke-width="2" />
-                <path d="M14 26H38C41.5 26 44 23.5 44 20.5C44 17.5 41.5 15 38.5 15C36.2 15 34.3 16.4 33.6 18.4" stroke="#0C8599" stroke-width="2.4" stroke-linecap="round" />
-                <path d="M12 34H44C47.8 34 51 37 51 40.5C51 44 47.8 47 44.2 47C41.5 47 39.3 45.2 38.6 42.8" stroke="#15AABF" stroke-width="2.4" stroke-linecap="round" />
-                <path d="M18 42H31" stroke="#66D9E8" stroke-width="2.4" stroke-linecap="round" />
-              </svg>`;
-          case "윈클":
-            return `
-              <svg width="${s}" height="${s}" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                <circle cx="32" cy="32" r="29" fill="#EBFBFF" stroke="#0B7285" stroke-width="2" />
-                <path d="M19 44C14.6 44 11 40.6 11 36.4C11 32.5 14 29.3 17.9 28.9C19.4 22.8 25 18.5 31.6 18.5C39.2 18.5 45.4 24.3 46.1 31.7C50 32.3 53 35.6 53 39.6C53 42 51.1 44 48.6 44H19Z" fill="#FFFFFF" stroke="#0B7285" stroke-width="2" stroke-linejoin="round" />
-                <circle cx="27" cy="34" r="2" fill="#0B7285" />
-                <circle cx="36" cy="34" r="2" fill="#0B7285" />
-                <path d="M29 39C30.5 41 32.5 41 34 39" stroke="#0B7285" stroke-width="2" stroke-linecap="round" />
-              </svg>`;
-          case "윈레":
-            return `
-              <svg width="${s}" height="${s}" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                <circle cx="32" cy="32" r="29" fill="#F0FBF9" stroke="#0CA678" stroke-width="2" />
-                <path d="M13 42C13 28.7 21.5 19 32 19C42.5 19 51 28.7 51 42" stroke="#FF6B6B" stroke-width="3.2" stroke-linecap="round" />
-                <path d="M17.5 42C17.5 31.4 24 23.5 32 23.5C40 23.5 46.5 31.4 46.5 42" stroke="#FFD43B" stroke-width="3.2" stroke-linecap="round" />
-                <path d="M22 42C22 34.1 26.5 28 32 28C37.5 28 42 34.1 42 42" stroke="#22B8CF" stroke-width="3.2" stroke-linecap="round" />
-              </svg>`;
-          case "윈스":
-            return `
-              <svg width="${s}" height="${s}" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                <circle cx="32" cy="32" r="29" fill="#E7F5FF" stroke="#1C7ED6" stroke-width="2" />
-                <circle cx="32" cy="32" r="14" fill="#A5D8FF" stroke="#1971C2" stroke-width="2" />
-                <circle cx="27.5" cy="30.5" r="2" fill="#1864AB" />
-                <circle cx="36.5" cy="30.5" r="2" fill="#1864AB" />
-                <path d="M27.5 36.5H36.5" stroke="#1864AB" stroke-width="2.2" stroke-linecap="round" />
-              </svg>`;
-          case "미듀":
-            return `
-              <svg width="${s}" height="${s}" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                <circle cx="32" cy="32" r="29" fill="#EDF2FF" stroke="#4C6EF5" stroke-width="2" />
-                <path d="M32 14C32 14 19 29.5 19 39.5C19 46.7 24.8 52 32 52C39.2 52 45 46.7 45 39.5C45 29.5 32 14 32 14Z" fill="#74C0FC" stroke="#364FC7" stroke-width="2" stroke-linejoin="round" />
-                <path d="M26 38C26 34 29 31 32 30" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" />
-              </svg>`;
-          case "미문":
-            return `
-              <svg width="${s}" height="${s}" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                <circle cx="32" cy="32" r="29" fill="#EEF2FF" stroke="#3B5BDB" stroke-width="2" />
-                <path d="M40 17C30.6 17 23 24.6 23 34C23 43.4 30.6 51 40 51C42.5 51 44.8 50.5 46.9 49.5C41.2 47.4 37 41.9 37 35.4C37 28.9 41.2 23.4 46.9 21.3C44.8 20.3 42.5 19.8 40 17Z" fill="#FFE066" stroke="#364FC7" stroke-width="1.8" stroke-linejoin="round" />
-                <circle cx="21" cy="21" r="2" fill="#5C7CFA" />
-                <circle cx="47" cy="18" r="1.6" fill="#5C7CFA" />
-              </svg>`;
-          case "미레":
-            return `
-              <svg width="${s}" height="${s}" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                <circle cx="32" cy="32" r="29" fill="#EBF8FF" stroke="#1971C2" stroke-width="2" />
-                <path d="M13 33C18 30 23 30 28 33C33 36 38 36 43 33C46 31.2 49 31.2 52 33" stroke="#1C7ED6" stroke-width="2.6" stroke-linecap="round" />
-                <path d="M15 41C20 38.5 25 38.5 30 41C35 43.5 40 43.5 45 41C47.5 39.8 49.8 39.8 52 41" stroke="#4DABF7" stroke-width="2.4" stroke-linecap="round" />
-                <path d="M21 48C25 46.5 29 46.5 33 48C37 49.5 41 49.5 45 48" stroke="#74C0FC" stroke-width="2.2" stroke-linecap="round" />
-              </svg>`;
-          case "미포":
-          default:
-            return `
-              <svg width="${s}" height="${s}" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                <circle cx="32" cy="32" r="29" fill="#F3F0FF" stroke="#5F3DC4" stroke-width="2" />
-                <path d="M17 26C22 23.5 27 23.5 32 26C37 28.5 42 28.5 47 26" stroke="#7950F2" stroke-width="2.6" stroke-linecap="round" />
-                <path d="M14 34C20 31.5 26 31.5 32 34C38 36.5 44 36.5 50 34" stroke="#9775FA" stroke-width="2.6" stroke-linecap="round" />
-                <path d="M18 42C23 39.8 28 39.8 33 42C38 44.2 42 44.2 46 42" stroke="#B197FC" stroke-width="2.4" stroke-linecap="round" />
-              </svg>`;
-        }
-      }
-
       const QUESTIONS = [
         { q: { ko: "여럿이 모인 자리에서 내 포지션에 가까운 쪽은?", en: "What is your usual role in a group gathering?" }, opts: [
           { t: { ko: "분위기를 이끌고 리액션을 크게 주도한다.", en: "Lead the vibe and react boldly" }, f: "PASSION", s: "썬번" },
@@ -2649,8 +2496,8 @@
           testIntroCards: [
             {
               highlight: false,
-              title: "포켓몬스터 도감처럼 살아있는 12가지 기류 캐릭터",
-              body: "각 날씨 기류마다 고유한 표정과 기상 특성을 지닌 캐릭터가 존재하며, 25문항으로 나에게 가장 가까운 날씨 캐릭터를 찾아냅니다."
+              title: "12가지 날씨 기류 캐릭터",
+              body: "각 날씨 기류마다 고유한 캐릭터와 성향을 지니고 있으며, 25문항으로 나에게 가장 가까운 날씨 유형을 찾아냅니다."
             },
             {
               highlight: true,
@@ -2673,9 +2520,9 @@
             { n: "05", title: "모임 포지션 파악", body: "여럿이 모인 자리에서 내가 자연스럽게 맡는 역할과 에너지가 소모되는 지점을 살펴봅니다." },
             { n: "06", title: "내 기준 궁합 해법", body: "찰떡궁합의 시너지와 주의궁합의 조율 포인트를 내 유형 시선에서 구체적으로 안내합니다." }
           ],
-          nicknameTitle: "기상관측소 · 12가지 기류 캐릭터 도감",
-          nicknameSub: "노빠꾸 직진 번개부터 잔잔호수, 새벽안개까지 살아있는 12가지 기류 캐릭터를 만나보세요",
-          marqueeCaption: "흐르는 기류 캐릭터 띠 · 클릭하면 해당 날씨 캐릭터 도감으로 이동합니다",
+          nicknameTitle: "12가지 기류 캐릭터 소개",
+          nicknameSub: "상세 도감은 날씨 도감 탭에서 볼 수 있습니다. 지나가는 캐릭터를 누르면 해당 도감으로 이동합니다.",
+          marqueeCaption: "스쳐 지나가는 12종 캐릭터 소개 띠 · 클릭하면 날씨 도감의 해당 캐릭터로 이동합니다",
           stepsTitle: "진행 방법",
           stepsSub: "복잡한 절차 없이 4단계로 나의 연애 기류와 궁합 해법을 확인할 수 있습니다",
           steps: [
@@ -2694,7 +2541,7 @@
           ],
           labTitle: "기상관측소 · 나의 연애 기류",
           labItems: [
-            "✓ 살아있는 12가지 기류 캐릭터 도감 + 기류 비율(%) 정밀 매칭",
+            "✓ 12가지 기류 캐릭터 도감 + 기류 비율(%) 정밀 매칭",
             "✓ 겉과 속의 이중성·연애 단계별 풀이를 담은 속마음 기상 관측서 제공",
             "✓ 내 기준 찰떡궁합 시너지·주의궁합 해법 및 12유형 상세 궁합 제공"
           ],
@@ -2846,8 +2693,8 @@
           testIntroCards: [
             {
               highlight: false,
-              title: "12 Living Weather Characters",
-              body: "Each weather persona has its own expressive character and trait profile across 25 everyday scenarios."
+              title: "12 Weather Flow Personas",
+              body: "Each weather flow has its own character and trait profile across 25 everyday scenarios."
             },
             {
               highlight: true,
@@ -2870,9 +2717,9 @@
             { n: "05", title: "Group Dynamics", body: "See the role you naturally take in groups and where your energy gets drained." },
             { n: "06", title: "Tailored Match Tips", body: "Read synergy with best matches and practical ways to work through tricky pairings." }
           ],
-          nicknameTitle: "Weather Observatory · 12 Flow Characters Dex",
-          nicknameSub: "Meet all 12 expressive weather characters from Bold Lightning to Grounded Still Lake",
-          marqueeCaption: "Scrolling Flow Character Strip · Click any character to open its Dex entry",
+          nicknameTitle: "12 Flow Characters Overview",
+          nicknameSub: "Explore the full Dex in the Weather Dex tab, or click any passing character to jump there.",
+          marqueeCaption: "Scrolling 12-Character Strip · Click any character to open its Dex entry",
           stepsTitle: "How It Works",
           stepsSub: "Check your love weather map and compatibility guide in four simple steps",
           steps: [
@@ -2891,7 +2738,7 @@
           ],
           labTitle: "Weather Observatory · My Love Flow",
           labItems: [
-            "✓ 12 living weather characters + flow balance (%) matching",
+            "✓ 12 weather characters + flow balance (%) matching",
             "✓ In-depth inner weather report across dating stages",
             "✓ Best match synergy, caution + tip & 12-type guide from your view"
           ],
@@ -3053,7 +2900,6 @@
         };
       }
 
-      /* 3대 기류 캐릭터와 큰 특성 카드 렌더링 */
       function renderMajorThree() {
         const t = I18N[currentLang];
         const grid = document.getElementById("major-three-grid");
@@ -3091,34 +2937,7 @@
         });
       }
 
-      /* 12가지 기류 캐릭터 도감 카드 렌더링 */
-      function renderNicknameGrid() {
-        const grid = document.getElementById("nickname-grid");
-        if (!grid) return;
-        grid.innerHTML = TYPE_ORDER.map(code => {
-          const item = TYPES[code];
-          return `
-            <div class="nickname-card" data-nick-code="${item.code}">
-              <div class="nickname-avatar-wrap" style="background-color:${item.bg};">
-                ${getAvatarSVG(item.code, 52)}
-              </div>
-              <div class="t-small" style="font-weight:800; color:${item.color};">${displayCode(item)} · ${item.sub[currentLang]}</div>
-              <div class="t-small" style="font-weight:800; color:var(--text-main); margin-top:4px;">${item.nickname[currentLang]}</div>
-              <p class="t-micro" style="margin-top:8px;">${item.shortDesc[currentLang]}</p>
-            </div>`;
-        }).join("");
-
-        grid.querySelectorAll(".nickname-card").forEach(card => {
-          card.addEventListener("click", () => {
-            const code = card.getAttribute("data-nick-code") || "썬번";
-            selectedDexCode = code;
-            switchTab("dex");
-            renderDex("ALL");
-          });
-        });
-      }
-
-      /* 아래쪽으로 이동한 캐릭터 이름·설명 마퀴 스트립 */
+      /* 스쳐 지나가는 12종 캐릭터 소개 마퀴 스트립 */
       function renderCharacterMarquee() {
         const track = document.getElementById("character-marquee-track");
         if (!track) return;
@@ -3127,10 +2946,11 @@
           const item = TYPES[code];
           return `
             <button type="button" class="character-chip" data-dex-code="${code}">
-              ${getAvatarSVG(code, 52)}
+              ${getAvatarSVG(code, 54)}
               <span class="character-chip-text">
                 <span class="t-small" style="font-weight:800; color:${item.color}; display:block;">${displayCode(item)} · ${item.sub[currentLang]}</span>
-                <span class="t-micro" style="display:block; font-weight:700; color:var(--text-main);">${item.nickname[currentLang]}</span>
+                <span class="t-micro" style="display:block; font-weight:700; color:var(--text-main); margin-top:2px;">${item.nickname[currentLang]}</span>
+                <span class="t-micro" style="display:block; margin-top:2px;">${item.shortDesc[currentLang]}</span>
               </span>
             </button>`;
         }).join("");
@@ -3158,7 +2978,7 @@
             return `
               <div class="review-card">
                 <div class="review-user-center">
-                  ${getAvatarSVG(item.code, 48)}
+                  ${getAvatarSVG(item.code, 50)}
                   <div>
                     <div class="t-small" style="font-weight:800; color:var(--text-main);">${rev.name[currentLang]}</div>
                     <div class="t-micro" style="color:${item.color}; font-weight:700;">${displayCode(item)} · ${item.sub[currentLang]}</div>
@@ -3261,7 +3081,6 @@
         setText("ui-nickname-title", t.nicknameTitle);
         setText("ui-nickname-sub", t.nicknameSub);
         setText("ui-marquee-caption", t.marqueeCaption);
-        try { renderNicknameGrid(); } catch (e) {}
         try { renderCharacterMarquee(); } catch (e) {}
 
         setText("ui-steps-title", t.stepsTitle);
@@ -3434,7 +3253,7 @@
         const item = TYPES[code] || TYPES["썬번"];
         strip.innerHTML = `
           <div style="display:flex; align-items:center; gap:14px; flex-wrap:wrap; justify-content:center;">
-            ${getAvatarSVG(item.code, 52)}
+            ${getAvatarSVG(item.code, 56)}
             <div style="text-align:center;">
               <div class="t-small" style="font-weight:800; color:${item.color};">${displayCode(item)} · ${item.sub[currentLang]} (${item.nickname[currentLang]})</div>
               <div class="t-micro">${item.quote[currentLang]}</div>
@@ -3479,7 +3298,7 @@
 
             return `
               <div class="dex-card ${selectedDexCode === item.code ? "selected" : ""}" data-dex-select="${item.code}">
-                <div class="dex-avatar" style="background-color:${item.bg};">${getAvatarSVG(item.code, 52)}</div>
+                <div class="dex-avatar">${getAvatarSVG(item.code, 64)}</div>
                 <span class="dex-flow-pill" style="background-color:${item.bg}; color:${item.color};">${item.flowTypeLabel[currentLang]}</span>
                 <div class="dex-title" style="color:${item.color};">${nameText}</div>
                 <div class="dex-class-line"><span class="t-micro" style="font-weight:700; color:var(--text-main);">${item.nickname[currentLang]}</span></div>
@@ -3670,7 +3489,7 @@
         const cautionPartner = TYPES[item.cautionMatch];
         const motionClass = getFlowMotionClass(item.flow);
 
-        setHTML("result-avatar-box", `<div class="${motionClass}">${getAvatarSVG(item.code, 72)}</div>`);
+        setHTML("result-avatar-box", `<div class="${motionClass}">${getAvatarSVG(item.code, 76)}</div>`);
         setText("result-flow-badge", item.flowTypeLabel[currentLang]);
         setText("result-type-title", displayCode(item));
         setText("result-type-sub", `${item.sub[currentLang]} · ${item.nickname[currentLang]}`);
@@ -3749,7 +3568,7 @@
             const info = getPairingExplanation(item.code, otherCode);
             return `
               <div class="twelve-rel-item">
-                ${getAvatarSVG(other.code, 46)}
+                ${getAvatarSVG(other.code, 48)}
                 <span class="rel-badge ${info.cls}">${info.tag}</span>
                 <div class="t-small" style="font-weight:800; color:var(--text-main);">${displayCode(item)} × ${displayCode(other)} (${other.sub[currentLang]})</div>
                 <p class="t-small">${info.text}</p>
@@ -3804,13 +3623,13 @@
           <div class="compat-white-panel">
             <div class="compat-duo-head">
               <div style="display:flex; flex-direction:column; align-items:center; gap:6px;">
-                <div class="${meMotion}">${getAvatarSVG(me.code, 56)}</div>
+                <div class="${meMotion}">${getAvatarSVG(me.code, 58)}</div>
                 <div class="t-title-sm" style="color:${me.color};">${displayCode(me)}</div>
                 <div class="t-micro">${me.sub[currentLang]} · ${me.nickname[currentLang]}</div>
               </div>
               <span class="rel-badge ${info.cls}" style="font-size:0.82rem; padding:4px 12px;">${info.tag}</span>
               <div style="display:flex; flex-direction:column; align-items:center; gap:6px;">
-                <div class="${ptMotion}">${getAvatarSVG(pt.code, 56)}</div>
+                <div class="${ptMotion}">${getAvatarSVG(pt.code, 58)}</div>
                 <div class="t-title-sm" style="color:${pt.color};">${displayCode(pt)}</div>
                 <div class="t-micro">${pt.sub[currentLang]} · ${pt.nickname[currentLang]}</div>
               </div>
@@ -3873,8 +3692,8 @@
               </div>
               <div class="best-card-body">
                 <div class="best-duo-box">
-                  ${getAvatarSVG(c.a, 46)}
-                  ${getAvatarSVG(c.b, 46)}
+                  ${getAvatarSVG(c.a, 48)}
+                  ${getAvatarSVG(c.b, 48)}
                 </div>
                 <div class="t-small" style="font-weight:800; color:var(--text-main);">${c.headline[currentLang]}</div>
                 <p class="t-micro">${c.text[currentLang]}</p>
@@ -4110,6 +3929,9 @@
       } else {
         initApp();
       }
+      window.addEventListener("load", () => {
+        if (!isInitialized) initApp();
+      });
     })();
   </script>
 </body>
