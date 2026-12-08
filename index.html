@@ -211,101 +211,84 @@
       color: var(--text-sub);
     }
 
-    /* 테스트 시작 버튼 + 위/아래 글리치 효과 */
+    /* 테스트 시작 버튼 + 고급스러운 은은한 광택 & 빛줄기 효과 */
     .glitch-cta-wrap {
       position: relative;
       display: inline-flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 6px;
+      gap: 8px;
       margin: 0 auto;
     }
 
     .glitch-strip {
-      width: 220px;
-      height: 5px;
+      width: 184px;
+      height: 2.5px;
       border-radius: 999px;
       position: relative;
       overflow: hidden;
-      background: linear-gradient(90deg, rgba(255, 90, 121, 0.12), rgba(224, 49, 94, 0.55), rgba(16, 152, 173, 0.25));
+      background: linear-gradient(90deg, transparent, rgba(224, 49, 94, 0.24), transparent);
       pointer-events: none;
     }
 
-    .glitch-strip::before,
-    .glitch-strip::after {
+    .glitch-strip::before {
       content: "";
       position: absolute;
       inset: 0;
-      border-radius: inherit;
+      width: 48%;
+      background: linear-gradient(90deg, transparent, rgba(255, 182, 193, 0.9), rgba(255, 255, 255, 0.95), transparent);
+      animation: luxuryBeamSlide 3.2s ease-in-out infinite;
     }
 
-    .glitch-strip::before {
-      background: linear-gradient(90deg, transparent 10%, #00E5FF 35%, transparent 65%);
-      animation: glitchScanLeft 1.9s infinite steps(2, end);
-    }
-
-    .glitch-strip::after {
-      background: linear-gradient(90deg, transparent 25%, #FF2E63 55%, transparent 85%);
-      animation: glitchScanRight 1.5s infinite steps(2, end);
-    }
-
-    @keyframes glitchScanLeft {
-      0% { transform: translateX(-35%) skewX(-18deg); opacity: 0.9; }
-      50% { transform: translateX(30%) skewX(18deg); opacity: 0.45; }
-      100% { transform: translateX(-20%) skewX(-12deg); opacity: 0.95; }
-    }
-
-    @keyframes glitchScanRight {
-      0% { transform: translateX(35%) skewX(20deg); opacity: 0.85; }
-      50% { transform: translateX(-30%) skewX(-20deg); opacity: 0.5; }
-      100% { transform: translateX(25%) skewX(14deg); opacity: 0.9; }
+    @keyframes luxuryBeamSlide {
+      0% { transform: translateX(-110%); opacity: 0.25; }
+      50% { transform: translateX(185%); opacity: 0.95; }
+      100% { transform: translateX(-110%); opacity: 0.25; }
     }
 
     .cta-btn {
       position: relative;
-      background: linear-gradient(135deg, #FF5A79 0%, #E0315E 100%);
+      overflow: hidden;
+      background: linear-gradient(135deg, #F06285 0%, #D92B58 55%, #B81D47 100%);
       color: #FFFFFF;
-      border: none;
+      border: 1px solid rgba(255, 255, 255, 0.35);
       border-radius: var(--radius-pill);
-      padding: 15px 34px;
+      padding: 15px 36px;
       font-family: inherit;
       font-size: 16px;
       font-weight: 800;
+      letter-spacing: -0.01em;
       cursor: pointer;
-      box-shadow: 0 10px 24px rgba(224, 49, 94, 0.24);
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: 0 10px 24px rgba(196, 36, 78, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, filter 0.28s ease;
+    }
+
+    .cta-btn::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -75%;
+      width: 45%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+      transform: skewX(-22deg);
+      transition: left 0.65s ease;
+      pointer-events: none;
     }
 
     .cta-btn:hover {
       transform: translateY(-2px);
-      animation: btnGlitchJitter 0.36s steps(2, end) infinite;
-      box-shadow: -3px 0 0 #00E5FF, 3px 0 0 #FF2E63, 0 12px 26px rgba(224, 49, 94, 0.3);
+      filter: brightness(1.03);
+      box-shadow: 0 14px 28px rgba(196, 36, 78, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.45);
     }
 
-    @keyframes btnGlitchJitter {
-      0% { transform: translate(-2px, -2px); }
-      33% { transform: translate(2px, -1px); }
-      66% { transform: translate(-1px, -3px); }
-      100% { transform: translate(2px, -2px); }
+    .cta-btn:hover::after {
+      left: 130%;
     }
 
-    .sub-action-btn {
-      background: #FFFFFF;
-      color: var(--accent-rose);
-      border: 1.8px solid #F3B8C8;
-      border-radius: var(--radius-pill);
-      padding: 13px 26px;
-      font-family: inherit;
-      font-size: 15px;
-      font-weight: 800;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .sub-action-btn:hover {
-      background: var(--bg-soft-pink);
-      border-color: var(--accent-rose);
+    .cta-btn:active {
+      transform: translateY(0);
     }
 
     .section-heading {
@@ -822,7 +805,7 @@
       color: var(--accent-rose);
       font-weight: 800;
       font-size: 13.5px;
-      margin-bottom: 18px;
+      margin-bottom: 6px;
     }
 
     .action-row {
@@ -834,7 +817,7 @@
     }
 
     .share-toast {
-      margin-top: 12px;
+      margin-top: 14px;
       font-size: 13.5px;
       font-weight: 700;
       color: #0B7285;
@@ -1469,7 +1452,11 @@
     <section id="view-result" class="view-section">
       <div id="resultContent"></div>
       <div class="bottom-cta-wrap">
-        <button type="button" class="cta-btn" id="retryQuizBtn" data-i18n="retryTest">다시 관측하기</button>
+        <div class="action-row">
+          <button type="button" class="cta-btn" id="shareResultBottomBtn">결과 공유하기</button>
+          <button type="button" class="quiz-step-btn" id="retryQuizBtn" data-i18n="retryTest">다시 관측하기</button>
+        </div>
+        <div class="share-toast" id="shareToast"></div>
       </div>
     </section>
 
@@ -1924,7 +1911,6 @@
       { q: "연애에서 가장 소중하다고 느끼는 가치는?", a: [{ t: "숨김없는 진심과 뜨거운 애정 표현", m: "SUN" }, { t: "서로를 구속하지 않는 자유와 편안함", m: "WIND" }, { t: "깊은 이해와 흔들리지 않는 신뢰", m: "MIST" }] }
     ];
 
-    /* 랜덤 부여를 위해 질문 텍스트에서 번호를 제거 */
     const QUESTIONS_25 = Array.from({ length: 25 }, (_, idx) => {
       const base = BASE_QUESTIONS[idx % BASE_QUESTIONS.length];
       return {
@@ -2002,6 +1988,7 @@
     let quizQueue = [];
     let quizIndex = 0;
     let userAnswers = [];
+    let activeResultType = null;
 
     function shuffleArray(list) {
       const arr = list.slice();
@@ -2272,8 +2259,8 @@
       renderResult(chosen);
     }
 
-    /* 이 함수만 수정: 모바일에서만 공유 창을 띄우고, PC에서는 바로 복사 */
     async function shareResult(typeObj) {
+      if (!typeObj) return;
       const shareTitle = `기상관측소 · 나의 연애 기류 결과: ${getTypeName(typeObj)}`;
       const shareText = `나의 연애 기류 성향은 '${getTypeName(typeObj)}' (${getMajorLabel(typeObj.major)})입니다.`;
       const shareUrl = window.location.href;
@@ -2310,6 +2297,7 @@
 
     function renderResult(typeObj) {
       try {
+        activeResultType = typeObj;
         const goodObj = TYPES.find((t) => t.key === typeObj.goodMatch) || TYPES[1];
         const cautionObj = TYPES.find((t) => t.key === typeObj.cautionMatch) || TYPES[2];
 
@@ -2339,11 +2327,6 @@
             ${MINOR_SVG[typeObj.key]}
             <h1 class="result-title">${getTypeName(typeObj)}</h1>
             <div class="result-tag">${getMajorLabel(typeObj.major)} · ${typeObj.tag}</div>
-            <div class="action-row">
-              <button type="button" class="cta-btn" id="shareResultTopBtn">결과 공유하기</button>
-              <button type="button" class="sub-action-btn" id="goCompatFromResultBtn">다른 조합 비교하기</button>
-            </div>
-            <div class="share-toast" id="shareToast"></div>
           </div>
 
           <div class="four-grid">
@@ -2408,17 +2391,8 @@
           </div>
         `;
 
-        const shareBtn = document.getElementById("shareResultTopBtn");
-        if (shareBtn) shareBtn.addEventListener("click", () => shareResult(typeObj));
-
-        const compatBtn = document.getElementById("goCompatFromResultBtn");
-        if (compatBtn) {
-          compatBtn.addEventListener("click", () => {
-            document.getElementById("compatTypeA").value = typeObj.key;
-            updateCompatibilityCard();
-            switchView("compatibility");
-          });
-        }
+        const toast = document.getElementById("shareToast");
+        if (toast) toast.textContent = "";
 
         switchView("result");
       } catch (e) {
@@ -2503,6 +2477,11 @@
           const el = document.getElementById(id);
           if (el) el.addEventListener("click", startQuiz);
         });
+
+        const shareBottomBtn = document.getElementById("shareResultBottomBtn");
+        if (shareBottomBtn) {
+          shareBottomBtn.addEventListener("click", () => shareResult(activeResultType));
+        }
 
         document.querySelectorAll(".filter-btn").forEach((btn) => {
           btn.addEventListener("click", () => {
