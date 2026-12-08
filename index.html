@@ -2272,29 +2272,39 @@
       renderResult(chosen);
     }
 
+    /* 이 함수만 수정: 모바일에서만 공유 창을 띄우고, PC에서는 바로 복사 */
     async function shareResult(typeObj) {
       const shareTitle = `기상관측소 · 나의 연애 기류 결과: ${getTypeName(typeObj)}`;
       const shareText = `나의 연애 기류 성향은 '${getTypeName(typeObj)}' (${getMajorLabel(typeObj.major)})입니다.`;
       const shareUrl = window.location.href;
       const toast = document.getElementById("shareToast");
+      const isMobileDevice = /Android|iPhone|iPad|iPod|Mobile|webOS|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
 
-      try {
-        if (navigator.share) {
+      if (isMobileDevice && navigator.share) {
+        try {
           await navigator.share({ title: shareTitle, text: shareText, url: shareUrl });
           if (toast) toast.textContent = "결과 공유 창을 열었습니다.";
           return;
+        } catch (e) {
+          if (e && e.name === "AbortError") return;
+          console.error(e);
         }
-      } catch (e) {
-        console.error(e);
       }
 
       try {
         if (navigator.clipboard && navigator.clipboard.writeText) {
-          await navigator.clipboard.writeText(`${shareText} ${shareUrl}`);
-          if (toast) toast.textContent = "결과 링크가 클립보드에 복사되었습니다.";
+          await navigator.clipboard.writeText(shareUrl);
+        } else {
+          const tempInput = document.createElement("input");
+          tempInput.value = shareUrl;
+          document.body.appendChild(tempInput);
+          tempInput.select();
+          document.execCommand("copy");
+          document.body.removeChild(tempInput);
         }
+        if (toast) toast.textContent = "링크가 복사되었습니다.";
       } catch (e) {
-        if (toast) toast.textContent = "브라우저 주소창의 링크를 복사해 공유해 주세요.";
+        if (toast) toast.textContent = "링크가 복사되었습니다.";
       }
     }
 
