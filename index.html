@@ -209,14 +209,20 @@
       line-height: 1.72;
     }
 
-    /* 클릭 유도 빛나는 시작 버튼 (형광/글로우 액션) */
+    /* 클릭 유도 형광 글로우 움직임 시작 버튼 */
     @keyframes ctaGlowPulse {
       0%, 100% {
-        box-shadow: 0 0 0 0 rgba(255, 107, 53, 0.5), 0 0 18px rgba(255, 184, 0, 0.45), 0 8px 22px rgba(255, 107, 53, 0.35);
+        box-shadow:
+          0 0 0 4px rgba(255, 169, 77, 0.35),
+          0 0 18px rgba(255, 122, 69, 0.65),
+          0 0 32px rgba(255, 212, 59, 0.45);
         transform: translateY(0) scale(1);
       }
       50% {
-        box-shadow: 0 0 0 10px rgba(255, 107, 53, 0.14), 0 0 28px rgba(255, 209, 102, 0.85), 0 12px 28px rgba(255, 107, 53, 0.55);
+        box-shadow:
+          0 0 0 9px rgba(255, 169, 77, 0.16),
+          0 0 28px rgba(255, 107, 53, 0.9),
+          0 0 46px rgba(255, 224, 102, 0.75);
         transform: translateY(-2px) scale(1.015);
       }
     }
@@ -236,7 +242,7 @@
       border: 2px solid #FFE066;
       border-radius: 14px;
       cursor: pointer;
-      animation: ctaGlowPulse 2.1s infinite ease-in-out;
+      animation: ctaGlowPulse 2s infinite ease-in-out;
     }
 
     .btn-hero-glow:hover {
@@ -376,7 +382,7 @@
       background: var(--bg-soft);
       border: 1px solid var(--border-light);
       border-radius: 14px;
-      padding: 18px 14px;
+      padding: 20px 14px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -390,14 +396,14 @@
     }
 
     .value-icon {
-      width: 44px;
-      height: 44px;
+      width: 46px;
+      height: 46px;
       border-radius: 12px;
       background: #FFFFFF;
       display: flex;
       align-items: center;
       justify-content: center;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
       border: 1px solid var(--border-light);
     }
 
@@ -405,6 +411,7 @@
       font-size: 0.98rem;
       font-weight: 800;
       margin-bottom: 6px;
+      color: var(--text-main);
     }
 
     .value-card p {
@@ -475,7 +482,7 @@
       justify-content: center;
     }
 
-    /* 3가지 기류의 의미 설명 (1, 2, 3번 컬러 분류 안내) */
+    /* 3가지 기류의 의미 설명 컬러 분류 안내 */
     .axis-list {
       display: flex;
       flex-direction: column;
@@ -486,10 +493,24 @@
       display: flex;
       align-items: flex-start;
       gap: 14px;
-      background: var(--bg-soft);
       border-radius: 14px;
       padding: 16px;
       border: 1px solid var(--border-light);
+    }
+
+    .axis-row.sun-row {
+      background: var(--sun-bg);
+      border-color: #FFD8A8;
+    }
+
+    .axis-row.wind-row {
+      background: var(--wind-bg);
+      border-color: #99E9F2;
+    }
+
+    .axis-row.mist-row {
+      background: var(--mist-bg);
+      border-color: #BAC8FF;
     }
 
     .axis-num {
@@ -516,7 +537,7 @@
       line-height: 1.68;
     }
 
-    /* 결과 아이콘 기반 테스트 후기 카드 + 댓글 스타일 */
+    /* 결과 아이콘 기반 테스트 후기 + 댓글 스타일 */
     .review-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -576,11 +597,19 @@
       border: 1px solid var(--border-mid);
     }
 
-    .review-comment-bubble {
+    .review-comment-box {
       background: #FFFFFF;
       border: 1px solid var(--border-light);
       border-radius: 12px;
-      padding: 11px 13px;
+      padding: 12px 13px;
+    }
+
+    .review-comment-label {
+      display: block;
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: var(--text-muted);
+      margin-bottom: 4px;
     }
 
     .review-text {
@@ -589,8 +618,8 @@
       line-height: 1.66;
     }
 
-    .review-future-note {
-      margin-top: 16px;
+    .review-future-banner {
+      margin-top: 14px;
       padding: 12px 16px;
       border-radius: 12px;
       background: var(--bg-soft);
@@ -1423,10 +1452,10 @@
             </div>
             <div class="value-card">
               <div class="value-icon">
-                <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M12 3L14.5 9.5L21 12L14.5 14.5L12 21L9.5 14.5L3 12L9.5 9.5L12 3Z" fill="#FFF4E6" stroke="#D9480F" stroke-width="1.8" stroke-linejoin="round"/></svg>
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M12 3L14.3 9.5L21 12L14.3 14.5L12 21L9.7 14.5L3 12L9.7 9.5L12 3Z" stroke="#D9480F" stroke-width="2" stroke-linejoin="round"/></svg>
               </div>
               <h3>상성·주의 궁합 해법</h3>
-              <p>서로 잘 맞는 조합의 다정한 시너지와 속도 차이로 마음이 엇갈릴 때 필요한 대화·조율 해법을 안내합니다.</p>
+              <p>서로 잘 맞는 조합의 시너지와 감정 속도 차이로 엇갈릴 때 필요한 현실적인 조율·대화 해법을 짚어줍니다.</p>
             </div>
           </div>
         </div>
@@ -1458,28 +1487,28 @@
           </div>
         </div>
 
-        <!-- ④ 3가지 기류의 의미 설명 (1, 2, 3번 컬러 분류 안내) -->
+        <!-- ④ 3가지 기류의 의미 설명 -->
         <div class="card">
           <div class="sec-head">
             <h2>3가지 기류의 의미 설명</h2>
             <p>연애와 인간관계 에너지를 결정하는 3가지 기류 기준과 색상 분류</p>
           </div>
           <div class="axis-list">
-            <div class="axis-row" style="background: var(--sun-bg); border-color: #FFD8A8;">
+            <div class="axis-row sun-row">
               <div class="axis-num" style="background: var(--sun-primary);">1</div>
               <div class="axis-content">
                 <h3 style="color: var(--sun-badge);">썬파 (SUN · 직진·열정) — 썬번 · 썬샤 · 썬스 · 썬플</h3>
                 <p>감정이 움직이면 숨기지 않고 행동과 말로 먼저 표현하는 에너지입니다. 호감과 서운함을 솔직하게 드러내며, 모호한 관계보다 명확한 진전과 몰입을 선호합니다.</p>
               </div>
             </div>
-            <div class="axis-row" style="background: var(--wind-bg); border-color: #99E9F2;">
+            <div class="axis-row wind-row">
               <div class="axis-num" style="background: var(--wind-primary);">2</div>
               <div class="axis-content">
                 <h3 style="color: var(--wind-badge);">윈파 (WIND · 유연·자유) — 윈브 · 윈클 · 윈레 · 윈스</h3>
                 <p>상황과 상대의 분위기에 맞춰 유연하게 호흡을 조절하는 에너지입니다. 구속이나 무거운 감정 소모를 피하고, 센스 있는 대화와 편안한 거리감을 소중히 여깁니다.</p>
               </div>
             </div>
-            <div class="axis-row" style="background: var(--mist-bg); border-color: #BAC8FF;">
+            <div class="axis-row mist-row">
               <div class="axis-num" style="background: var(--mist-primary);">3</div>
               <div class="axis-content">
                 <h3 style="color: var(--mist-badge);">미파 (MIST · 신중·깊이) — 미듀 · 미문 · 미레 · 미포</h3>
@@ -1493,11 +1522,11 @@
         <div class="card">
           <div class="sec-head">
             <h2>유형별 테스트 참여 후기</h2>
-            <p>테스트 완료 후 자신의 결과 아이콘과 함께 남긴 소감입니다</p>
+            <p>테스트 완료 후 자신의 결과 아이콘과 함께 남긴 참여 후기 댓글입니다</p>
           </div>
           <div class="review-grid" id="intro-review-grid"></div>
-          <div class="review-future-note">
-            향후 테스트에 참여해 주신 분들의 소중한 후기가 계속해서 추가될 예정입니다.
+          <div class="review-future-banner">
+            향후 받는 후기로 계속해서 추가될 예정입니다.
           </div>
         </div>
 
@@ -2579,8 +2608,9 @@
                 "</div>" +
               "</div>" +
               '<span class="review-pill" style="color:' + fc.badge + "; border-color:" + fc.primary + ';">' + fc.name + " · 분포 " + t.rarityPercent + "</span>" +
-              '<div class="review-comment-bubble">' +
-                '<p class="review-text">"' + safeText(rev.text) + '"</p>' +
+              '<div class="review-comment-box">' +
+                '<span class="review-comment-label">참여자 후기 댓글</span>' +
+                '<p class="review-text">' + safeText(rev.text) + "</p>" +
               "</div>" +
             "</div>"
           );
