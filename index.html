@@ -674,46 +674,38 @@
       text-align: center;
     }
 
-    /* 하단 브랜드 배지 + 푸터 정책 링크 */
+    /* 하단 브랜드 이미지 가운데 정렬 */
     footer.site-footer {
       max-width: 1040px;
       margin: 0 auto 64px;
       padding: 24px 20px 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
       text-align: center;
     }
 
-    .brand-badge-card {
-      max-width: 500px;
+    .brand-badge-center-wrap {
+      width: 100%;
+      max-width: 640px;
       margin: 0 auto 22px;
-      padding: 20px 24px;
-      border-radius: 28px;
-      background: linear-gradient(135deg, #FFFFFF 0%, #FFF9FB 55%, #F6F8FF 100%);
-      border: 2px solid #F0DCE3;
-      box-shadow: 0 8px 20px rgba(138, 111, 123, 0.1);
+      padding: 16px 22px;
+      border-radius: 36px;
+      background: linear-gradient(180deg, #FFFFFF 0%, #FFF9FB 62%, #F5F7FF 100%);
+      border: 2.5px solid #EBD4DC;
+      box-shadow: 0 10px 24px rgba(138, 111, 123, 0.11);
       display: flex;
       align-items: center;
-      gap: 20px;
-      text-align: left;
+      justify-content: center;
     }
 
-    .badge-title { font-weight: 900; font-size: 20px; color: var(--ink); line-height: 1.25; }
-    .badge-sub { font-size: 13.5px; color: var(--ink-soft); margin-top: 4px; }
-    .badge-pills { display: flex; gap: 10px; margin-top: 12px; flex-wrap: wrap; }
-    .badge-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 5px 12px;
-      border-radius: 999px;
-      font-size: 12.5px;
-      font-weight: 800;
+    .brand-badge-svg {
+      width: 100%;
+      max-width: 580px;
+      height: auto;
+      display: block;
+      margin: 0 auto;
     }
-    .badge-pill.p-sun { background: #FFF1EC; color: #E8590C; }
-    .badge-pill.p-sun i { width: 8px; height: 8px; border-radius: 50%; background: #FF6B4A; display: block; }
-    .badge-pill.p-wind { background: #E6FCF5; color: #0B7285; }
-    .badge-pill.p-wind i { width: 8px; height: 8px; border-radius: 50%; background: #1098AD; display: block; }
-    .badge-pill.p-mist { background: #EDF2FF; color: #4263EB; }
-    .badge-pill.p-mist i { width: 8px; height: 8px; border-radius: 50%; background: #6C7BFF; display: block; }
 
     .footer-policy-links {
       display: flex;
@@ -737,7 +729,6 @@
 
     .footer-policy-btn:hover { color: var(--rose); text-decoration: underline; }
 
-    /* 정책/안내 모달 창 */
     .policy-modal-backdrop {
       position: fixed;
       inset: 0;
@@ -874,7 +865,7 @@
               <span class="triad-tag">SUN · 열정기류</span>
               <h3>열정기류 (썬파)</h3>
               <p data-balance-text>
-                설렘을 느끼면 망설임 없이 온도를 끌어올리고, 따뜻한 진심과 빠른 행동으로 상대의 마음을 환하게 밝히는 기류입니다.
+                설렘을 느끼면 망설임 없이 온도를 끌어올리고, 따듯한 진심과 빠른 행동으로 상대의 마음을 환하게 밝히는 기류입니다.
               </p>
             </article>
             <article class="triad-card wind">
@@ -1025,27 +1016,48 @@
     </section>
   </main>
 
-  <!-- 푸터: 브랜드 배지 + 이용약관 · 개인정보 처리방침 · 쿠키 정책 · 문의하기 -->
+  <!-- 푸터: 가운데 정렬된 브랜드 이미지 + 정책 링크 -->
   <footer class="site-footer">
-    <div class="brand-badge-card">
-      <svg width="92" height="72" viewBox="0 0 92 72" fill="none" aria-hidden="true">
-        <circle cx="25" cy="21" r="11.5" fill="#FFA94D"/>
-        <path d="M25 5V8.5M25 33.5V37M9 21H12.5M37.5 21H41M13.8 9.8L16.2 12.2M33.8 29.8L36.2 32.2M36.2 9.8L33.8 12.2M16.2 29.8L13.8 32.2" stroke="#FFB86B" stroke-width="2.2" stroke-linecap="round"/>
-        <path d="M38 27C38 20.2 43.3 15 50.2 15C55.8 15 60.6 18.7 62.2 23.9C66.6 24.5 70 28.3 70 32.9C70 37.9 65.9 41.8 60.9 41.8H38C33.3 41.8 29.6 38.1 29.6 33.4C29.6 29.5 32.2 26.3 35.9 25.3" fill="#E6FCF5" stroke="#38D9A9" stroke-width="2.2"/>
-        <path d="M23 35.5C23 28.7 28.3 23.5 35.2 23.5C40.8 23.5 45.6 27.2 47.2 32.4C51.6 33 55 36.8 55 41.4C55 46.4 50.9 50.3 45.9 50.3H23C18.3 50.3 14.6 46.6 14.6 41.9C14.6 38 17.2 34.8 20.9 33.8" fill="#FFFFFF" stroke="#74C0FC" stroke-width="2.3"/>
-        <path d="M23 54.5C23 54.5 19 59.6 19 62.4C19 64.6 20.8 66.4 23 66.4C25.2 66.4 27 64.6 27 62.4C27 59.6 23 54.5 23 54.5Z" fill="#748FFC"/>
-        <path d="M39 55.5V66M34.5 58.1L43.5 63.3M43.5 58.1L34.5 63.3" stroke="#4DABF7" stroke-width="2.3" stroke-linecap="round"/>
-        <path d="M55 52L48.5 61.5H54.5L52.6 69L60.5 59H54.5L55 52Z" fill="#FF922B"/>
+    <div class="brand-badge-center-wrap">
+      <svg class="brand-badge-svg" viewBox="0 0 600 132" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="기상관측소 나의 연애기류 브랜드 이미지">
+        <!-- 좌측 다중 날씨 일러스트 -->
+        <g transform="translate(24, 12)">
+          <!-- 태양 -->
+          <circle cx="46" cy="36" r="17" fill="#FFA94D"/>
+          <path d="M46 11V16M46 56V61M21 36H26M66 36H71M28.3 18.3L31.9 21.9M60.1 50.1L63.7 53.7M63.7 18.3L60.1 21.9M31.9 50.1L28.3 53.7" stroke="#FF922B" stroke-width="3.2" stroke-linecap="round"/>
+          <!-- 민트 뒷구름 -->
+          <path d="M62 42C62 32.6 69.6 25 79 25C86.7 25 93.2 30.2 95.3 37.3C101.4 38.1 106 43.3 106 49.6C106 56.4 100.4 62 93.6 62H62C55.9 62 51 57.1 51 51C51 45.7 54.7 41.3 59.7 40.2" fill="#E6FCF5" stroke="#38D9A9" stroke-width="3"/>
+          <!-- 연보라 좌측 구름 -->
+          <path d="M22 58C22 50.8 27.8 45 35 45C40.9 45 45.9 48.9 47.5 54.3C52.1 54.9 55.6 58.8 55.6 63.6C55.6 68.8 51.4 73 46.2 73H22C17.3 73 13.5 69.2 13.5 64.5C13.5 60.4 16.4 57 20.3 56.2" fill="#EDF2FF" stroke="#748FFC" stroke-width="2.8"/>
+          <!-- 중앙 흰 구름 -->
+          <path d="M42 54C42 44.6 49.6 37 59 37C66.7 37 73.2 42.2 75.3 49.3C81.4 50.1 86 55.3 86 61.6C86 68.4 80.4 74 73.6 74H42C35.9 74 31 69.1 31 63C31 57.7 34.7 53.3 39.7 52.2" fill="#FFFFFF" stroke="#A5D8FF" stroke-width="3"/>
+          <!-- 물방울 -->
+          <path d="M28 81C28 81 22 88.5 22 92.6C22 95.9 24.7 98.6 28 98.6C31.3 98.6 34 95.9 34 92.6C34 88.5 28 81 28 81Z" fill="#748FFC"/>
+          <!-- 눈결정 -->
+          <path d="M51 82V98M44.1 86L57.9 94M57.9 86L44.1 94" stroke="#4DABF7" stroke-width="3" stroke-linecap="round"/>
+          <!-- 번개 -->
+          <path d="M74 77L64 92H73L70 104L82 88H73L74 77Z" fill="#FF922B"/>
+        </g>
+
+        <!-- 중앙 텍스트 및 3색 도트 배지 -->
+        <text x="348" y="42" text-anchor="middle" fill="#222631" font-size="27" font-weight="900" font-family="-apple-system, BlinkMacSystemFont, 'Noto Sans KR', sans-serif">기상관측소 나의 연애기류</text>
+        <text x="348" y="69" text-anchor="middle" fill="#5A6275" font-size="16" font-weight="600" font-family="-apple-system, BlinkMacSystemFont, 'Noto Sans KR', sans-serif">나와 상대의 마음 기류를 읽는 공간</text>
+
+        <!-- 열정기류 칩 -->
+        <rect x="166" y="84" width="114" height="32" rx="16" fill="#FFF1EC"/>
+        <circle cx="184" cy="100" r="5.5" fill="#FF6B4A"/>
+        <text x="230" y="105" text-anchor="middle" fill="#D9480F" font-size="14" font-weight="800" font-family="-apple-system, BlinkMacSystemFont, 'Noto Sans KR', sans-serif">열정기류</text>
+
+        <!-- 자유기류 칩 -->
+        <rect x="291" y="84" width="114" height="32" rx="16" fill="#E6FCF5"/>
+        <circle cx="309" cy="100" r="5.5" fill="#1098AD"/>
+        <text x="355" y="105" text-anchor="middle" fill="#0B7285" font-size="14" font-weight="800" font-family="-apple-system, BlinkMacSystemFont, 'Noto Sans KR', sans-serif">자유기류</text>
+
+        <!-- 안개기류 칩 -->
+        <rect x="416" y="84" width="114" height="32" rx="16" fill="#EDF2FF"/>
+        <circle cx="434" cy="100" r="5.5" fill="#6C7BFF"/>
+        <text x="480" y="105" text-anchor="middle" fill="#4263EB" font-size="14" font-weight="800" font-family="-apple-system, BlinkMacSystemFont, 'Noto Sans KR', sans-serif">안개기류</text>
       </svg>
-      <div>
-        <div class="badge-title">기상관측소 나의 연애기류</div>
-        <div class="badge-sub">나와 상대의 마음 기류를 읽는 공간</div>
-        <div class="badge-pills">
-          <span class="badge-pill p-sun"><i></i>열정기류</span>
-          <span class="badge-pill p-wind"><i></i>자유기류</span>
-          <span class="badge-pill p-mist"><i></i>안개기류</span>
-        </div>
-      </div>
     </div>
 
     <div class="footer-policy-links">
@@ -1146,7 +1158,6 @@
       { q: "궁합 결과는 절대적인 기준인가요?", a: "아닙니다. 기류 궁합은 두 사람이 서로를 이해할 때 유용한 참고 지도이며, 실제 관계의 온도는 대화와 배려로 함께 만들어 갑니다." }
     ];
 
-    /* 25문항 전체 구성 */
     const QUESTIONS = [
       { q: "마음에 드는 사람이 생기면 나는 보통 어떻게 움직이나요?", a: [
         { text: "기다리기보다 먼저 다가가고 내 마음을 솔직하게 표현하는 편이다.", g: "SUN" },
