@@ -26,7 +26,6 @@
     }
 
     * { box-sizing: border-box; }
-
     html { scroll-behavior: smooth; }
 
     body {
@@ -46,7 +45,7 @@
       position: sticky;
       top: 0;
       z-index: 40;
-      background: rgba(255, 250, 251, 0.94);
+      background: rgba(255, 250, 251, 0.95);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid #F7E5EB;
     }
@@ -67,6 +66,7 @@
       font-size: 17px;
       color: var(--ink);
       text-decoration: none !important;
+      cursor: pointer;
     }
 
     .nav-tabs {
@@ -90,7 +90,6 @@
     .nav-btn:hover { background: var(--rose-soft); color: var(--rose); }
     .nav-btn.active { background: var(--rose); color: #FFFFFF; }
 
-    /* 국기만 표시되는 언어 전환 버튼 */
     .flag-switcher {
       display: inline-flex;
       align-items: center;
@@ -125,13 +124,12 @@
     main.page-container {
       max-width: 1040px;
       margin: 0 auto;
-      padding: 56px 20px 96px;
+      padding: 56px 20px 84px;
     }
 
     .tab-panel { display: none; }
     .tab-panel.active { display: block; }
 
-    /* 메인 화면 설명과 설명 사이 여백 넉넉히 확보 */
     .section-block {
       margin-top: 84px;
       margin-bottom: 84px;
@@ -230,7 +228,6 @@
       cursor: pointer;
     }
 
-    /* 3대 기류 캐릭터 + 가운데 정렬 설명 */
     .triad-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -250,9 +247,7 @@
       align-items: center;
     }
 
-    .triad-char {
-      margin-bottom: 12px;
-    }
+    .triad-char { margin-bottom: 12px; }
 
     .triad-tag {
       display: inline-block;
@@ -267,21 +262,9 @@
     .triad-card.wind .triad-tag { background: var(--wind-soft); color: var(--wind-accent); }
     .triad-card.mist .triad-tag { background: var(--mist-soft); color: var(--mist-accent); }
 
-    .triad-card h3 {
-      margin: 0 0 12px;
-      font-size: 21px;
-      font-weight: 800;
-      text-align: center;
-    }
+    .triad-card h3 { margin: 0 0 12px; font-size: 21px; font-weight: 800; text-align: center; }
+    .triad-card p { margin: 0; color: var(--ink-soft); font-size: 14.5px; text-align: center; }
 
-    .triad-card p {
-      margin: 0;
-      color: var(--ink-soft);
-      font-size: 14.5px;
-      text-align: center;
-    }
-
-    /* 5가지 차별점 */
     .diff-list {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
@@ -296,17 +279,10 @@
       text-align: center;
     }
 
-    .diff-num {
-      font-size: 13px;
-      font-weight: 900;
-      color: var(--rose);
-      margin-bottom: 6px;
-    }
-
+    .diff-num { font-size: 13px; font-weight: 900; color: var(--rose); margin-bottom: 6px; }
     .diff-item h3 { margin: 0 0 10px; font-size: 18px; font-weight: 800; text-align: center; }
     .diff-item p { margin: 0; font-size: 14.5px; color: var(--ink-soft); text-align: center; }
 
-    /* 참여자 결과 소감 */
     .reviews-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
@@ -333,7 +309,6 @@
 
     .review-card p { margin: 0; font-size: 14px; color: var(--ink-soft); text-align: center; }
 
-    /* 살아 움직이는 12가지 기류 캐릭터 산책 (직사각형 소개 카드 + 아래 설명문) */
     .walk-track-wrap {
       overflow: hidden;
       padding: 20px 0;
@@ -358,8 +333,8 @@
     }
 
     .walk-rect-card {
-      width: 248px;
-      min-height: 112px;
+      width: 256px;
+      min-height: 114px;
       padding: 14px 16px;
       border-radius: 14px;
       background: #FFF9FB;
@@ -367,21 +342,12 @@
       display: flex;
       align-items: center;
       gap: 12px;
-      text-align: left;
+      text-align: center;
     }
 
-    .walk-rect-title {
-      font-size: 14.5px;
-      font-weight: 900;
-      color: var(--ink);
-      margin-bottom: 4px;
-    }
-
-    .walk-rect-desc {
-      font-size: 12.5px;
-      line-height: 1.42;
-      color: var(--ink-soft);
-    }
+    .walk-rect-body { flex: 1; text-align: center; }
+    .walk-rect-title { font-size: 14.5px; font-weight: 900; color: var(--ink); margin-bottom: 4px; text-align: center; }
+    .walk-rect-desc { font-size: 12.5px; line-height: 1.45; color: var(--ink-soft); text-align: center; }
 
     .walk-bottom-caption {
       max-width: 740px;
@@ -391,7 +357,6 @@
       color: var(--ink-soft);
     }
 
-    /* 도감 필터 & 12유형 그리드 */
     .filter-bar {
       display: flex;
       justify-content: center;
@@ -436,12 +401,11 @@
     .sun-badge { background: #fff4e6; color: #e8590c; }
     .wind-badge { background: #e3fafc; color: #0c8599; }
     .mist-badge { background: #edf2ff; color: #4263eb; }
-    .char-card h3 { margin: 0 0 4px; font-size: 19px; font-weight: 800; }
-    .char-card .sub { font-size: 12px; font-weight: 600; color: #888; margin-bottom: 8px; }
-    .char-card .nick { font-size: 12.5px; font-weight: 800; color: var(--rose); margin-bottom: 8px; }
-    .char-card p { margin: 0; font-size: 13.5px; line-height: 1.5; color: #555; text-align: center; }
+    .char-card h3 { margin: 0 0 4px; font-size: 19px; font-weight: 800; text-align: center; }
+    .char-card .sub { font-size: 12px; font-weight: 600; color: #888; margin-bottom: 8px; text-align: center; }
+    .char-card .nick { font-size: 12.5px; font-weight: 800; color: var(--rose); margin-bottom: 8px; text-align: center; }
+    .char-card p { margin: 0; font-size: 13.5px; line-height: 1.52; color: #555; text-align: center; }
 
-    /* 궁합 설명 영역 */
     .compat-selectors {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
@@ -473,12 +437,28 @@
     .duo-avatars { display: flex; align-items: center; justify-content: center; gap: 24px; margin-bottom: 18px; }
     .duo-heart { font-size: 26px; color: var(--rose); font-weight: 900; }
 
-    .matrix-3x3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-top: 20px; }
-    .matrix-cell { background: #FFFFFF; border: 1px solid #F4E3E9; border-radius: 16px; padding: 18px; text-align: center; }
-    .matrix-cell.same-resonance { background: #FFF4F7; border-color: #F5B5C6; }
+    .flow-combo-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 20px;
+    }
 
-    /* 듀오링고 벤치마킹 테스트 뷰 */
-    .duolingo-quiz-shell {
+    @media (max-width: 820px) {
+      .flow-combo-grid { grid-template-columns: 1fr; }
+    }
+
+    .combo-cell {
+      background: #FFFFFF;
+      border: 1px solid #F4E3E9;
+      border-radius: 16px;
+      padding: 18px;
+      text-align: center;
+    }
+
+    .combo-cell.same-resonance { background: #FFF4F7; border-color: #F5B5C6; }
+
+    .quiz-shell {
       background: #FFFFFF;
       border: 2px solid #F2D4DE;
       border-radius: 28px;
@@ -489,14 +469,14 @@
       text-align: center;
     }
 
-    .duo-progress-wrap {
+    .progress-wrap {
       display: flex;
       align-items: center;
       gap: 14px;
       margin-bottom: 24px;
     }
 
-    .duo-progress-track {
+    .progress-track {
       flex: 1;
       height: 14px;
       border-radius: 999px;
@@ -504,22 +484,11 @@
       overflow: hidden;
     }
 
-    .duo-progress-fill {
+    .progress-fill {
       height: 100%;
       background: linear-gradient(90deg, #FF6B8B 0%, #E0315E 100%);
       border-radius: 999px;
       transition: width 0.25s ease;
-    }
-
-    .duo-badge-pill {
-      display: inline-block;
-      background: #FFF0F4;
-      color: var(--rose);
-      font-size: 12.5px;
-      font-weight: 800;
-      padding: 5px 14px;
-      border-radius: 999px;
-      margin-bottom: 12px;
     }
 
     .option-btn {
@@ -543,7 +512,7 @@
       color: var(--rose);
     }
 
-    .duo-footer-bar {
+    .quiz-footer-bar {
       margin-top: 22px;
       padding-top: 18px;
       border-top: 1px solid #F6E6EC;
@@ -554,7 +523,6 @@
       flex-wrap: wrap;
     }
 
-    /* 결과 화면: 2열×2행 대칭 카드 + 심층 리포트 + 궁합/주의점 */
     .result-4grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -640,7 +608,24 @@
       text-align: center;
     }
 
-    /* FAQ & 문의하기 */
+    .share-bar-box {
+      background: #FFFFFF;
+      border: 1px solid #F3DCE3;
+      border-radius: 20px;
+      padding: 22px;
+      margin-bottom: 34px;
+      text-align: center;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .share-status-msg {
+      margin-top: 10px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--rose);
+      min-height: 20px;
+    }
+
     .faq-item {
       background: #FFFFFF;
       border: 1px solid #F4E3E9;
@@ -650,19 +635,36 @@
       text-align: center;
     }
 
-    .faq-q { font-weight: 800; font-size: 16px; margin-bottom: 8px; color: var(--ink); }
+    .faq-q { font-weight: 800; font-size: 16px; margin-bottom: 8px; color: var(--ink); text-align: center; }
     .faq-a { margin: 0; font-size: 14.5px; color: var(--ink-soft); text-align: center; }
 
-    .contact-email-box {
-      max-width: 540px;
-      margin: 28px auto 0;
-      padding: 20px 24px;
-      border-radius: 16px;
-      background: #FFF6F8;
-      border: 1px solid #F2CED8;
-      font-size: 15.5px;
-      font-weight: 700;
+    .contact-card-clean {
+      max-width: 680px;
+      margin: 0 auto;
+      background: #FFFFFF;
+      border: 1px solid #F4E3E9;
+      border-radius: var(--radius-lg);
+      padding: 36px 28px;
+      box-shadow: var(--shadow-soft);
       text-align: center;
+    }
+
+    .contact-card-clean p {
+      margin: 0 auto 22px;
+      color: var(--ink-soft);
+      font-size: 15.5px;
+      text-align: center;
+    }
+
+    .contact-email-pill {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 14px 24px;
+      border-radius: 16px;
+      background: #FFF5F8;
+      border: 1px solid #F2CED8;
+      font-size: 16px;
+      font-weight: 800;
     }
 
     .tab-bottom-cta {
@@ -672,7 +674,7 @@
       text-align: center;
     }
 
-    /* 하단 브랜드 배지 */
+    /* 하단 브랜드 배지 + 푸터 정책 링크 */
     footer.site-footer {
       max-width: 1040px;
       margin: 0 auto 64px;
@@ -681,36 +683,96 @@
     }
 
     .brand-badge-card {
-      max-width: 480px;
-      margin: 0 auto 20px;
-      padding: 18px 22px;
-      border-radius: 26px;
+      max-width: 500px;
+      margin: 0 auto 22px;
+      padding: 20px 24px;
+      border-radius: 28px;
       background: linear-gradient(135deg, #FFFFFF 0%, #FFF9FB 55%, #F6F8FF 100%);
       border: 2px solid #F0DCE3;
-      box-shadow: 0 6px 18px rgba(138, 111, 123, 0.1);
+      box-shadow: 0 8px 20px rgba(138, 111, 123, 0.1);
       display: flex;
       align-items: center;
-      gap: 18px;
+      gap: 20px;
       text-align: left;
     }
 
-    .badge-dots { display: flex; gap: 10px; margin-top: 12px; }
-    .badge-dot-chip { width: 52px; height: 20px; border-radius: 999px; display: inline-flex; align-items: center; padding-left: 7px; }
-    .badge-dot-chip.c1 { background: #FFF1EC; }
-    .badge-dot-chip.c2 { background: #E6FCF5; }
-    .badge-dot-chip.c3 { background: #EDF2FF; }
-    .badge-dot-chip i { display: block; width: 10px; height: 10px; border-radius: 50%; }
-    .badge-dot-chip.c1 i { background: #FF6B4A; }
-    .badge-dot-chip.c2 i { background: #1098AD; }
-    .badge-dot-chip.c3 i { background: #6C7BFF; }
+    .badge-title { font-weight: 900; font-size: 20px; color: var(--ink); line-height: 1.25; }
+    .badge-sub { font-size: 13.5px; color: var(--ink-soft); margin-top: 4px; }
+    .badge-pills { display: flex; gap: 10px; margin-top: 12px; flex-wrap: wrap; }
+    .badge-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 800;
+    }
+    .badge-pill.p-sun { background: #FFF1EC; color: #E8590C; }
+    .badge-pill.p-sun i { width: 8px; height: 8px; border-radius: 50%; background: #FF6B4A; display: block; }
+    .badge-pill.p-wind { background: #E6FCF5; color: #0B7285; }
+    .badge-pill.p-wind i { width: 8px; height: 8px; border-radius: 50%; background: #1098AD; display: block; }
+    .badge-pill.p-mist { background: #EDF2FF; color: #4263EB; }
+    .badge-pill.p-mist i { width: 8px; height: 8px; border-radius: 50%; background: #6C7BFF; display: block; }
+
+    .footer-policy-links {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 13.5px;
+      color: var(--ink-soft);
+    }
+
+    .footer-policy-btn {
+      background: none;
+      border: none;
+      padding: 4px 6px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink-soft);
+      cursor: pointer;
+    }
+
+    .footer-policy-btn:hover { color: var(--rose); text-decoration: underline; }
+
+    /* 정책/안내 모달 창 */
+    .policy-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(24, 28, 40, 0.45);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .policy-modal-backdrop.open { display: flex; }
+
+    .policy-modal-card {
+      width: 100%;
+      max-width: 600px;
+      max-height: 82vh;
+      overflow-y: auto;
+      background: #FFFFFF;
+      border-radius: 24px;
+      padding: 28px 24px;
+      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.2);
+      text-align: center;
+    }
+
+    .policy-modal-card h3 { margin: 0 0 14px; font-size: 21px; font-weight: 900; color: var(--ink); }
+    .policy-modal-card p { margin: 0 0 14px; font-size: 14.5px; color: var(--ink-soft); text-align: center; }
   </style>
 </head>
 <body>
   <header class="site-header">
     <div class="header-inner">
-      <a href="#home" class="brand-link" onclick="switchTab('home'); return false;">
+      <span class="brand-link" onclick="goHomeClean()">
         <span id="headerBrandText">기상관측소 · 나의 연애 기류</span>
-      </a>
+      </span>
 
       <nav class="nav-tabs" aria-label="주요 메뉴">
         <button type="button" class="nav-btn active" data-tab="home" onclick="switchTab('home')">홈</button>
@@ -720,7 +782,6 @@
         <button type="button" class="nav-btn" data-tab="contact" onclick="switchTab('contact')">문의하기</button>
       </nav>
 
-      <!-- 국기만 표시되는 언어 전환 버튼 (한국 국기: 중앙 하트 태극 + 건곤감리 / 미국 국기: 하트 성조기) -->
       <div class="flag-switcher" role="group" aria-label="언어 전환">
         <button type="button" id="btnLangKo" class="flag-btn active" title="한국어" aria-label="한국어" onclick="setLanguage('ko')">
           <svg viewBox="0 0 60 40" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -795,13 +856,9 @@
   <main class="page-container">
     <!-- ==================== 홈 탭 ==================== -->
     <section id="panel-home" class="tab-panel active">
-      <!-- 듀오링고 벤치마킹 테스트 뷰 -->
-      <div id="quizSection" class="duolingo-quiz-shell" style="display:none;"></div>
-
-      <!-- 결과 화면 뷰 -->
+      <div id="quizSection" class="quiz-shell" style="display:none;"></div>
       <div id="resultSection" style="display:none;"></div>
 
-      <!-- 메인 랜딩 콘텐츠 -->
       <div id="homeLandingContent">
         <div class="hero-area">
           <span id="heroEyebrow" class="section-eyebrow">기상관측소 · 나의 연애 기류</span>
@@ -923,7 +980,7 @@
       <div id="compatDetailCard" class="duo-showcase"></div>
 
       <h3 class="section-title" style="font-size: 24px; margin-top: 44px;">3대 기류 조합 흐름</h3>
-      <div class="matrix-3x3" id="matrix3x3"></div>
+      <div class="flow-combo-grid" id="flowComboGrid"></div>
 
       <div class="tab-bottom-cta">
         <button type="button" class="cta-primary" onclick="startQuiz()">내 기류 확인하고 궁합 맞추기</button>
@@ -949,26 +1006,16 @@
     <!-- ==================== 문의하기 탭 ==================== -->
     <section id="panel-contact" class="tab-panel">
       <div class="section-header-center">
-        <span class="section-eyebrow">CONTACT & INTRO</span>
-        <h2 class="section-title">기상관측소 · 나의 연애 기류 소개 및 문의하기</h2>
+        <span class="section-eyebrow">CONTACT</span>
+        <h2 class="section-title">문의하기</h2>
       </div>
 
-      <div class="prose-spaced">
-        <h3 class="section-title" style="font-size: 20px;">기상관측소 · 나의 연애 기류 소개</h3>
+      <div class="contact-card-clean">
         <p data-balance-text>
-          기상관측소 · 나의 연애 기류는 연애와 대인관계에서 반복되는 감정의 결을 날씨와 기류라는 따뜻한 언어로 읽어 내는 공간입니다. 타오르는 듯 다정한 열정기류, 맑고 유연하게 스며드는 자유기류, 조용히 깊어지는 안개기류의 시선으로 나도 미처 이름 붙이지 못했던 마음의 온도를 차분히 비추어 봅니다.
+          기상관측소 · 나의 연애 기류에 대한 소감이나 제안, 문의 사항이 있으시면 아래 메일로 편하게 보내 주세요.
         </p>
-        <p data-balance-text>
-          누군가를 이해하려 애쓰는 만큼 스스로의 마음을 돌보는 시간도 꼭 필요합니다. 이 공간의 모든 해석과 궁합 이야기는 관계를 단정 짓기 위한 잣대가 아니라, 서로의 속도와 온도를 존중하며 더 다정한 대화를 이어 가기 위한 참고용 길잡이로 마련되었습니다.
-        </p>
-
-        <h3 class="section-title" style="font-size: 20px; margin-top: 36px;">문의하기</h3>
-        <p data-balance-text>
-          서비스 이용 중 느낀 소감이나 표현 개선 제안, 협업 및 제휴 문의가 있으시다면 아래 안내된 메일 주소로 편하게 연락해 주세요. 보내주신 의견은 기상관측소의 콘텐츠와 경험을 더욱 따뜻하고 정교하게 다듬는 데 소중히 반영하겠습니다.
-        </p>
-
-        <div class="contact-email-box">
-          문의 이메일: <a href="mailto:beaverjh@gmail.com">beaverjh@gmail.com</a>
+        <div class="contact-email-pill">
+          <a href="mailto:beaverjh@gmail.com">beaverjh@gmail.com</a>
         </div>
       </div>
 
@@ -978,46 +1025,65 @@
     </section>
   </main>
 
+  <!-- 푸터: 브랜드 배지 + 이용약관 · 개인정보 처리방침 · 쿠키 정책 · 문의하기 -->
   <footer class="site-footer">
     <div class="brand-badge-card">
-      <svg width="86" height="68" viewBox="0 0 86 68" fill="none" aria-hidden="true">
-        <circle cx="24" cy="20" r="11" fill="#FFA94D"/>
-        <path d="M24 5V8M24 32V35M9 20H12M36 20H39M13.5 9.5L15.6 11.6M32.4 28.4L34.5 30.5M34.5 9.5L32.4 11.6M15.6 28.4L13.5 30.5" stroke="#FFB86B" stroke-width="2.2" stroke-linecap="round"/>
-        <path d="M36 26C36 19.5 41.2 14.5 47.8 14.5C53.2 14.5 57.8 18 59.3 23C63.5 23.6 66.8 27.2 66.8 31.6C66.8 36.4 62.9 40.2 58.1 40.2H36C31.5 40.2 28 36.7 28 32.2C28 28.5 30.5 25.4 34 24.4" fill="#E6FCF5" stroke="#38D9A9" stroke-width="2"/>
-        <path d="M22 34C22 27.5 27.2 22.5 33.8 22.5C39.2 22.5 43.8 26 45.3 31C49.5 31.6 52.8 35.2 52.8 39.6C52.8 44.4 48.9 48.2 44.1 48.2H22C17.5 48.2 14 44.7 14 40.2C14 36.5 16.5 33.4 20 32.4" fill="#FFFFFF" stroke="#74C0FC" stroke-width="2.2"/>
-        <path d="M23 52C23 52 19 57 19 59.8C19 62 20.8 63.8 23 63.8C25.2 63.8 27 62 27 59.8C27 57 23 52 23 52Z" fill="#748FFC"/>
-        <path d="M38 53V63M33.7 55.5L42.3 60.5M42.3 55.5L33.7 60.5" stroke="#4DABF7" stroke-width="2.2" stroke-linecap="round"/>
-        <path d="M53 50L47 59H52.5L50.8 66L58 56.5H52.5L53 50Z" fill="#FF922B"/>
+      <svg width="92" height="72" viewBox="0 0 92 72" fill="none" aria-hidden="true">
+        <circle cx="25" cy="21" r="11.5" fill="#FFA94D"/>
+        <path d="M25 5V8.5M25 33.5V37M9 21H12.5M37.5 21H41M13.8 9.8L16.2 12.2M33.8 29.8L36.2 32.2M36.2 9.8L33.8 12.2M16.2 29.8L13.8 32.2" stroke="#FFB86B" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M38 27C38 20.2 43.3 15 50.2 15C55.8 15 60.6 18.7 62.2 23.9C66.6 24.5 70 28.3 70 32.9C70 37.9 65.9 41.8 60.9 41.8H38C33.3 41.8 29.6 38.1 29.6 33.4C29.6 29.5 32.2 26.3 35.9 25.3" fill="#E6FCF5" stroke="#38D9A9" stroke-width="2.2"/>
+        <path d="M23 35.5C23 28.7 28.3 23.5 35.2 23.5C40.8 23.5 45.6 27.2 47.2 32.4C51.6 33 55 36.8 55 41.4C55 46.4 50.9 50.3 45.9 50.3H23C18.3 50.3 14.6 46.6 14.6 41.9C14.6 38 17.2 34.8 20.9 33.8" fill="#FFFFFF" stroke="#74C0FC" stroke-width="2.3"/>
+        <path d="M23 54.5C23 54.5 19 59.6 19 62.4C19 64.6 20.8 66.4 23 66.4C25.2 66.4 27 64.6 27 62.4C27 59.6 23 54.5 23 54.5Z" fill="#748FFC"/>
+        <path d="M39 55.5V66M34.5 58.1L43.5 63.3M43.5 58.1L34.5 63.3" stroke="#4DABF7" stroke-width="2.3" stroke-linecap="round"/>
+        <path d="M55 52L48.5 61.5H54.5L52.6 69L60.5 59H54.5L55 52Z" fill="#FF922B"/>
       </svg>
       <div>
-        <div style="font-weight: 900; font-size: 15px;">기상관측소 · 나의 연애 기류</div>
-        <div style="font-size: 12.5px; color: var(--ink-soft);">나와 상대의 마음 기류를 읽는 공간</div>
-        <div class="badge-dots">
-          <span class="badge-dot-chip c1"><i></i></span>
-          <span class="badge-dot-chip c2"><i></i></span>
-          <span class="badge-dot-chip c3"><i></i></span>
+        <div class="badge-title">기상관측소 나의 연애기류</div>
+        <div class="badge-sub">나와 상대의 마음 기류를 읽는 공간</div>
+        <div class="badge-pills">
+          <span class="badge-pill p-sun"><i></i>열정기류</span>
+          <span class="badge-pill p-wind"><i></i>자유기류</span>
+          <span class="badge-pill p-mist"><i></i>안개기류</span>
         </div>
       </div>
     </div>
-    <div style="font-size: 13px; color: var(--ink-muted);">
-      <a href="#contact" onclick="switchTab('contact'); return false;">문의하기</a> · <a href="mailto:beaverjh@gmail.com">beaverjh@gmail.com</a>
+
+    <div class="footer-policy-links">
+      <button type="button" class="footer-policy-btn" onclick="openPolicyModal('terms')">이용약관</button>
+      <span>·</span>
+      <button type="button" class="footer-policy-btn" onclick="openPolicyModal('privacy')">개인정보 처리방침</button>
+      <span>·</span>
+      <button type="button" class="footer-policy-btn" onclick="openPolicyModal('cookie')">쿠키 정책</button>
+      <span>·</span>
+      <button type="button" class="footer-policy-btn" onclick="switchTab('contact')">문의하기</button>
     </div>
   </footer>
 
+  <!-- 정책 안내 모달 창 -->
+  <div id="policyModal" class="policy-modal-backdrop" onclick="closePolicyModalOnBackdrop(event)">
+    <div class="policy-modal-card" role="dialog" aria-modal="true">
+      <h3 id="policyModalTitle">안내</h3>
+      <div id="policyModalBody"></div>
+      <div style="margin-top: 20px;">
+        <button type="button" class="cta-secondary" onclick="closePolicyModal()">닫기</button>
+      </div>
+    </div>
+  </div>
+
   <script>
     const TYPES = [
-      { id: "sun_bolt", group: "SUN", name: "썬번", sub: "썬 · 번개 (한낮의 번개)", nick: "#망설임없는직진불꽃", badge: "SUN · 직진·열정", badgeClass: "sun-badge", short: "꽂히면 망설임 없이 바로 직진하는 행동파" },
-      { id: "sun_shine", group: "SUN", name: "썬샤", sub: "썬 · 샤인 (아침 햇살)", nick: "#다정한아침햇살", badge: "SUN · 직진·열정", badgeClass: "sun-badge", short: "밝고 따뜻하게 상대를 녹이는 다정 에너지" },
-      { id: "sun_storm", group: "SUN", name: "썬스", sub: "썬 · 스톰 (열대 폭풍)", nick: "#온도높은몰입폭풍", badge: "SUN · 직진·열정", badgeClass: "sun-badge", short: "감정선도 추진력도 화끈한 몰입 승부사" },
-      { id: "sun_flare", group: "SUN", name: "썬플", sub: "썬 · 플레어 (노을 불꽃)", nick: "#반전노을불꽃", badge: "SUN · 직진·열정", badgeClass: "sun-badge", short: "평소엔 쿨하다가 결정적일 때 불타는 반전형" },
-      { id: "wind_breeze", group: "WIND", name: "윈브", sub: "윈 · 브리즈 (산들바람)", nick: "#편안한산들바람", badge: "WIND · 유연·자유", badgeClass: "wind-badge", short: "부담 없이 자연스럽게 스며드는 편안한 매력" },
-      { id: "wind_cloud", group: "WIND", name: "윈클", sub: "윈 · 클라우드 (뭉게구름)", nick: "#여유로운뭉게구름", badge: "WIND · 유연·자유", badgeClass: "wind-badge", short: "구속보다 자유로운 호흡을 즐기는 여유파" },
-      { id: "wind_rainbow", group: "WIND", name: "윈레", sub: "윈 · 레인보우 (무지개)", nick: "#센스있는무지개", badge: "WIND · 유연·자유", badgeClass: "wind-badge", short: "센스 있게 분위기를 살리는 티키타카 장인" },
-      { id: "wind_sky", group: "WIND", name: "윈스", sub: "윈 · 스카이 (맑은 하늘)", nick: "#맑고담백한하늘", badge: "WIND · 유연·자유", badgeClass: "wind-badge", short: "뒤끝 없이 쿨하고 솔직하게 어울리는 관계형" },
-      { id: "mist_dew", group: "MIST", name: "미듀", sub: "미 · 듀 (새벽 이슬)", nick: "#세심한새벽이슬", badge: "MIST · 신중·깊이", badgeClass: "mist-badge", short: "조용히 기억했다가 세심하게 챙기는 배려파" },
-      { id: "mist_moon", group: "MIST", name: "미문", sub: "미 · 문 (은은한 달빛)", nick: "#깊고은은한달빛", badge: "MIST · 신중·깊이", badgeClass: "mist-badge", short: "묵묵히 곁을 지키며 깊은 신뢰를 주는 타입" },
-      { id: "mist_lake", group: "MIST", name: "미레", sub: "미 · 레이크 (잔잔한 호수)", nick: "#잔잔하고단단한호수", badge: "MIST · 신중·깊이", badgeClass: "mist-badge", short: "감정 기복이 적고 안정감을 주는 버팀목형" },
-      { id: "mist_fog", group: "MIST", name: "미포", sub: "미 · 포그 (새벽 안개)", nick: "#천천히스며드는안개", badge: "MIST · 신중·깊이", badgeClass: "mist-badge", short: "천천히 마음을 열지만 한 번 열면 깊은 진국" }
+      { id: "sun_bolt", group: "SUN", name: "썬번", sub: "썬 · 번개 (한낮의 번개)", nick: "#망설임없는직진불꽃", badge: "SUN · 열정기류", badgeClass: "sun-badge", short: "꽂히면 망설임 없이 바로 직진하는 행동파" },
+      { id: "sun_shine", group: "SUN", name: "썬샤", sub: "썬 · 샤인 (아침 햇살)", nick: "#다정한아침햇살", badge: "SUN · 열정기류", badgeClass: "sun-badge", short: "밝고 따듯하게 상대를 녹이는 다정 에너지" },
+      { id: "sun_storm", group: "SUN", name: "썬스", sub: "썬 · 스톰 (열대 폭풍)", nick: "#온도높은몰입폭풍", badge: "SUN · 열정기류", badgeClass: "sun-badge", short: "감정선도 추진력도 화끈한 몰입 승부사" },
+      { id: "sun_flare", group: "SUN", name: "썬플", sub: "썬 · 플레어 (노을 불꽃)", nick: "#반전노을불꽃", badge: "SUN · 열정기류", badgeClass: "sun-badge", short: "평소엔 쿨하다가 결정적일 때 불타는 반전형" },
+      { id: "wind_breeze", group: "WIND", name: "윈브", sub: "윈 · 브리즈 (산들바람)", nick: "#편안한산들바람", badge: "WIND · 자유기류", badgeClass: "wind-badge", short: "부담 없이 자연스럽게 스며드는 편안한 매력" },
+      { id: "wind_cloud", group: "WIND", name: "윈클", sub: "윈 · 클라우드 (뭉게구름)", nick: "#여유로운뭉게구름", badge: "WIND · 자유기류", badgeClass: "wind-badge", short: "구속보다 자유로운 호흡을 즐기는 여유파" },
+      { id: "wind_rainbow", group: "WIND", name: "윈레", sub: "윈 · 레인보우 (무지개)", nick: "#센스있는무지개", badge: "WIND · 자유기류", badgeClass: "wind-badge", short: "센스 있게 분위기를 살리는 티키타카 장인" },
+      { id: "wind_sky", group: "WIND", name: "윈스", sub: "윈 · 스카이 (맑은 하늘)", nick: "#맑고담백한하늘", badge: "WIND · 자유기류", badgeClass: "wind-badge", short: "뒤끝 없이 쿨하고 솔직하게 어울리는 관계형" },
+      { id: "mist_dew", group: "MIST", name: "미듀", sub: "미 · 듀 (새벽 이슬)", nick: "#세심한새벽이슬", badge: "MIST · 안개기류", badgeClass: "mist-badge", short: "조용히 기억했다가 세심하게 챙기는 배려파" },
+      { id: "mist_moon", group: "MIST", name: "미문", sub: "미 · 문 (은은한 달빛)", nick: "#깊고은은한달빛", badge: "MIST · 안개기류", badgeClass: "mist-badge", short: "묵묵히 곁을 지키며 깊은 신뢰를 주는 타입" },
+      { id: "mist_lake", group: "MIST", name: "미레", sub: "미 · 레이크 (잔잔한 호수)", nick: "#잔잔하고단단한호수", badge: "MIST · 안개기류", badgeClass: "mist-badge", short: "감정 기복이 적고 안정감을 주는 버팀목형" },
+      { id: "mist_fog", group: "MIST", name: "미포", sub: "미 · 포그 (새벽 안개)", nick: "#천천히스며드는안개", badge: "MIST · 안개기류", badgeClass: "mist-badge", short: "천천히 마음을 열지만 한 번 열면 깊은 진국" }
     ];
 
     function getCharacterSVG(id) {
@@ -1063,7 +1129,7 @@
       { n: "02", t: "외면과 내면의 입체적 관측", d: "겉으로 보이는 다정함이나 차분함 이면에 숨은 진짜 마음과 설렘의 기준을 함께 비춰 줍니다." },
       { n: "03", t: "12가지 기류 캐릭터 세계관", d: "햇살과 바람, 이슬과 안개처럼 직관적인 날씨 캐릭터들로 나와 상대의 연애 스타일을 쉽게 떠올릴 수 있습니다." },
       { n: "04", t: "관계 속 현실적인 조율 팁", d: "막연한 칭찬이나 추측에 그치지 않고 서운함이 쌓이기 전에 서로의 호흡을 맞추는 다정한 힌트를 전합니다." },
-      { n: "05", t: "부담 없이 읽히는 따뜻한 시선", d: "누가 보더라도 다정하고 여운이 남는 문장으로 지금 내 마음의 상태를 차분히 정리할 수 있게 돕습니다." }
+      { n: "05", t: "부담 없이 읽히는 따듯한 시선", d: "누가 보더라도 다정하고 여운이 남는 문장으로 지금 내 마음의 상태를 차분히 정리할 수 있게 돕습니다." }
     ];
 
     const REVIEWS = [
@@ -1074,12 +1140,13 @@
     ];
 
     const FAQS = [
-      { q: "테스트는 어떻게 진행되나요?", a: "질문마다 가장 가까운 선택지를 고른 뒤 다음 문항 버튼을 누르며 진행하면, 12가지 기류 중 현재 내 마음과 가장 닮은 기류를 안내해 드립니다." },
+      { q: "테스트는 어떻게 진행되나요?", a: "25문항에서 가장 가까운 선택지를 고른 뒤 다음 버튼을 누르며 진행하면, 12가지 기류 중 현재 내 마음과 가장 닮은 기류를 안내해 드립니다." },
       { q: "같은 기류끼리 만나면 어떤 특징이 있나요?", a: "서로의 감정 속도와 표현 온도를 빠르게 알아차려 편안한 공감을 나누기 쉽고, 서로가 닮은 만큼 놓치기 쉬운 지점도 함께 살필 수 있습니다." },
       { q: "결과는 어디에 저장되나요?", a: "별도 회원가입 없이 브라우저 안에서 바로 결과를 확인하실 수 있으며, 언제든 다시 관측을 진행해 보실 수 있습니다." },
       { q: "궁합 결과는 절대적인 기준인가요?", a: "아닙니다. 기류 궁합은 두 사람이 서로를 이해할 때 유용한 참고 지도이며, 실제 관계의 온도는 대화와 배려로 함께 만들어 갑니다." }
     ];
 
+    /* 25문항 전체 구성 */
     const QUESTIONS = [
       { q: "마음에 드는 사람이 생기면 나는 보통 어떻게 움직이나요?", a: [
         { text: "기다리기보다 먼저 다가가고 내 마음을 솔직하게 표현하는 편이다.", g: "SUN" },
@@ -1088,7 +1155,7 @@
       ]},
       { q: "연락 템포에서 내가 가장 편안함을 느끼는 순간은 언제인가요?", a: [
         { text: "서로의 안부와 감정이 자주 오가며 온도가 이어질 때 마음이 놓인다.", g: "SUN" },
-        { text: "각자 일상을 보내다가 문득 떠오를 때 가볍고 편하게 톡할 때 좋다.", g: "WIND" },
+        { text: "각자 일상을 보내다가 문득 떠오를 때 가볍고 편하게 연락할 때 좋다.", g: "WIND" },
         { text: "짧더라도 진심이 담긴 메시지가 조용히 이어질 때 깊은 안정감을 느낀다.", g: "MIST" }
       ]},
       { q: "서운하거나 마음이 걸리는 일이 생겼을 때 나의 반응은?", a: [
@@ -1097,7 +1164,7 @@
         { text: "혼자만의 시간을 가지며 내 감정의 진짜 이유를 차분히 정리한다.", g: "MIST" }
       ]},
       { q: "연애에서 가장 소중하다고 느끼는 가치는 무엇인가요?", a: [
-        { text: "서로를 향한 뜨거운 애정과 망설임 없는 진심의 표현이다.", g: "SUN" },
+        { text: "서로를 향한 따듯한 애정과 망설임 없는 진심의 표현이다.", g: "SUN" },
         { text: "서로의 개성과 자유를 존중하며 함께 웃을 수 있는 편안함이다.", g: "WIND" },
         { text: "말하지 않아도 온도가 통하는 깊은 신뢰와 조용한 배려다.", g: "MIST" }
       ]},
@@ -1105,6 +1172,106 @@
         { text: "사랑에 빠지면 눈빛부터 달라지고 행동으로 다 티가 나는 사람이다.", g: "SUN" },
         { text: "누구와 있어도 어색하지 않고 연애도 자연스럽게 흘려보내는 사람이다.", g: "WIND" },
         { text: "조용한 것 같지만 한 번 마음을 주면 끝까지 깊게 챙기는 사람이다.", g: "MIST" }
+      ]},
+      { q: "데이트 코스를 짤 때 나는 주로 어떤 역할을 하나요?", a: [
+        { text: "가고 싶은 곳과 먹고 싶은 메뉴를 적극적으로 제안하며 이끈다.", g: "SUN" },
+        { text: "그날의 기분과 날씨에 맞춰 유연하게 움직이며 함께 정한다.", g: "WIND" },
+        { text: "상대가 좋아할 만한 디테일을 미리 떠올리며 조용히 준비한다.", g: "MIST" }
+      ]},
+      { q: "썸 단계에서 상대가 답장이 조금 늦어질 때 내 마음은?", a: [
+        { text: "무슨 일 있나 궁금해지고 내 마음이 먼저 앞서서 표현하고 싶어진다.", g: "SUN" },
+        { text: "바쁜 일이 있겠거니 하고 크게 신경 쓰지 않고 내 할 일을 한다.", g: "WIND" },
+        { text: "말투나 맥락을 차분히 살피며 조급해하지 않으려 마음을 다잡는다.", g: "MIST" }
+      ]},
+      { q: "상대에게 애정을 표현할 때 내가 자주 쓰는 방식은?", a: [
+        { text: "보고 싶다는 말과 다정한 스킨십, 행동으로 직접 보여 준다.", g: "SUN" },
+        { text: "함께 웃을 수 있는 장난과 편한 대화로 친밀감을 쌓는다.", g: "WIND" },
+        { text: "작은 습관을 기억해 두었다가 꼭 필요한 순간에 챙겨 준다.", g: "MIST" }
+      ]},
+      { q: "연애 중 혼자만의 시간이 필요할 때 나는 어떻게 하나요?", a: [
+        { text: "혼자 있기보다 좋아하는 사람과 함께 에너지를 나누는 편이다.", g: "SUN" },
+        { text: "자연스럽게 각자의 시간을 가지면서 다시 만나면 반갑게 웃는다.", g: "WIND" },
+        { text: "조용히 혼자만의 공간에서 마음을 정리해야 다음 날도 다정할 수 있다.", g: "MIST" }
+      ]},
+      { q: "대화할 때 내가 가장 중요하게 여기는 분위기는?", a: [
+        { text: "서로의 마음을 숨기지 않고 솔직하게 주고받는 생생함이다.", g: "SUN" },
+        { text: "눈치 보지 않고 편안하게 웃으며 이야기가 흘러가는 자유로움이다.", g: "WIND" },
+        { text: "서로의 말 끝을 존중하며 깊은 맥락을 이해하는 차분함이다.", g: "MIST" }
+      ]},
+      { q: "상대가 힘들어할 때 내가 먼저 해 주고 싶은 말은?", a: [
+        { text: "내가 옆에 있으니 걱정 말라며 힘내라고 다독여 주고 싶다.", g: "SUN" },
+        { text: "잠시 기분 전환할 수 있게 가볍고 편안한 숨을 틔워 주고 싶다.", g: "WIND" },
+        { text: "말없이 곁에 머물며 네 마음을 충분히 이해한다고 전하고 싶다.", g: "MIST" }
+      ]},
+      { q: "상대방의 어떤 행동에서 가장 큰 설렘을 느끼나요?", a: [
+        { text: "나를 향한 확신과 망설임 없는 다정한 표현을 느낄 때 설렌다.", g: "SUN" },
+        { text: "함께 있을 때 꾸밈없이 편하고 자연스럽게 웃음이 날 때 설렌다.", g: "WIND" },
+        { text: "내가 말하지 않은 작은 부분까지 기억해 줄 때 깊은 설렘이 온다.", g: "MIST" }
+      ]},
+      { q: "갈등이 길어질 것 같을 때 내가 택하는 방법은?", a: [
+        { text: "어색한 공기를 오래 두지 않고 직접 다가가 마음을 풀려 한다.", g: "SUN" },
+        { text: "한걸음 물러나 숨을 고른 뒤 부드럽게 대화의 물꼬를 튼다.", g: "WIND" },
+        { text: "내 감정이 가라앉을 때까지 기다린 뒤 진심을 담아 차분히 말한다.", g: "MIST" }
+      ]},
+      { q: "연애 초기에 나는 마음이 커지는 속도가 어떤 편인가요?", a: [
+        { text: "호감이 생기면 온도가 빠르게 올라가며 금방 집중하는 편이다.", g: "SUN" },
+        { text: "서서히 알아가며 부담 없는 흐름 속에서 마음이 자리 잡는다.", g: "WIND" },
+        { text: "신중하게 관찰하다가 깊은 신뢰가 쌓였을 때 단단해진다.", g: "MIST" }
+      ]},
+      { q: "기념일이나 특별한 날을 맞이할 때 내 태도는?", a: [
+        { text: "기념일을 챙기며 함께 특별한 추억을 만드는 걸 좋아한다.", g: "SUN" },
+        { text: "형식적인 이벤트보다 평소처럼 편하고 즐겁게 보내는 게 좋다.", g: "WIND" },
+        { text: "거창하지 않아도 진심이 담긴 작은 선물이나 편지로 마음을 전한다.", g: "MIST" }
+      ]},
+      { q: "상대가 내 마음을 몰라 줄 때 가장 서운한 지점은?", a: [
+        { text: "내가 이만큼 표현했는데 알아채 주지 못할 때 서운하다.", g: "SUN" },
+        { text: "내 자유로운 성향과 호흡을 답답해하거나 오해할 때 서운하다.", g: "WIND" },
+        { text: "조용히 배려한 마음을 당연하게만 여길 때 서운하다.", g: "MIST" }
+      ]},
+      { q: "오래 만난 연인 사이에서 가장 이상적이라고 생각하는 모습은?", a: [
+        { text: "시간이 지나도 서로에게 설레고 다정한 온도가 식지 않는 관계다.", g: "SUN" },
+        { text: "오래 만나도 친구처럼 편하고 서로를 구속하지 않는 관계다.", g: "WIND" },
+        { text: "말하지 않아도 눈빛과 온도로 서로를 깊이 믿는 관계다.", g: "MIST" }
+      ]},
+      { q: "내 감정 기류가 가장 잘 살아나는 계절·날씨 이미지는?", a: [
+        { text: "햇살이 환하게 비추고 바람이 힘차게 부는 맑은 날이다.", g: "SUN" },
+        { text: "선선한 바람이 불고 구름이 여유롭게 흘러가는 날이다.", g: "WIND" },
+        { text: "새벽 이슬과 안개가 차분하게 내려앉은 고요한 아침이다.", g: "MIST" }
+      ]},
+      { q: "상대와의 의견 차이가 생겼을 때 내 중심은 어디에 있나요?", a: [
+        { text: "서로의 마음을 솔직하게 나누며 결론을 내리는 데 중심이 있다.", g: "SUN" },
+        { text: "어느 한쪽만 애쓰지 않고 자연스럽게 조율되는 데 중심이 있다.", g: "WIND" },
+        { text: "상대의 입장을 깊이 헤아리며 상처 없는 균형을 찾는 데 중심이 있다.", g: "MIST" }
+      ]},
+      { q: "연애 중 내가 가장 경계하는 감정은 무엇인가요?", a: [
+        { text: "내 마음이 식거나 상대의 온도가 차갑게 멀어지는 느낌이다.", g: "SUN" },
+        { text: "서로의 기대와 요구 때문에 숨이 막히고 얽매이는 느낌이다.", g: "WIND" },
+        { text: "내 진심이 가볍게 소비되거나 오해받는 느낌이다.", g: "MIST" }
+      ]},
+      { q: "좋아하는 사람과 단둘이 있을 때 나는 주로 어떤 표정인가요?", a: [
+        { text: "기분이 바로 드러나고 밝은 표정과 생기가 살아난다.", g: "SUN" },
+        { text: "여유롭고 편안하게 웃으며 자연스러운 대화를 이어 간다.", g: "WIND" },
+        { text: "차분한 미소 속에 상대의 말을 귀 기울여 듣는 눈빛이 담긴다.", g: "MIST" }
+      ]},
+      { q: "상대가 나에게 어떤 사람으로 기억되길 바라나요?", a: [
+        { text: "누구보다 따듯하고 열정적으로 마음을 다해 준 사람으로 남고 싶다.", g: "SUN" },
+        { text: "함께 있으면 늘 편하고 기분 좋아지는 사람으로 남고 싶다.", g: "WIND" },
+        { text: "깊고 잔잔한 신뢰를 남겨 오래도록 생각나는 사람으로 남고 싶다.", g: "MIST" }
+      ]},
+      { q: "일상 속 작은 다툼 뒤에 나는 어떻게 화해하나요?", a: [
+        { text: "먼저 말을 걸고 따듯하게 풀며 다시 밝은 온도로 돌아온다.", g: "SUN" },
+        { text: "어색함을 길게 끌지 않고 가볍게 웃으며 넘어가려 한다.", g: "WIND" },
+        { text: "진심이 담긴 말로 서로의 마음을 확인하며 조용히 화해한다.", g: "MIST" }
+      ]},
+      { q: "내 연애 기류가 지칠 때 가장 필요한 회복은?", a: [
+        { text: "상대의 따듯한 공감과 다정한 확인을 받는 것이다.", g: "SUN" },
+        { text: "부담 없는 휴식과 나만의 자유로운 호흡을 되찾는 것이다.", g: "WIND" },
+        { text: "조용한 시간 속에서 내 마음을 천천히 가라앉히는 것이다.", g: "MIST" }
+      ]},
+      { q: "지금 내 연애 기류를 한 문장으로 요약한다면?", a: [
+        { text: "마음이 닿는 순간 망설임 없이 온도를 높이는 불꽃 같은 기류다.", g: "SUN" },
+        { text: "자연스러운 호흡과 편안함으로 관계를 살리는 바람 같은 기류다.", g: "WIND" },
+        { text: "조용하지만 깊게 스며들어 오래가는 온도를 남기는 기류다.", g: "MIST" }
       ]}
     ];
 
@@ -1112,6 +1279,14 @@
     let currentFilter = "ALL";
     let quizIndex = 0;
     let selectedAnswers = [];
+    let lastMatchedType = TYPES[1];
+
+    function goHomeClean() {
+      document.getElementById("quizSection").style.display = "none";
+      document.getElementById("resultSection").style.display = "none";
+      document.getElementById("homeLandingContent").style.display = "block";
+      switchTab("home");
+    }
 
     function switchTab(tabName) {
       document.querySelectorAll(".tab-panel").forEach((el) => el.classList.remove("active"));
@@ -1171,8 +1346,8 @@
       const doubled = [...TYPES, ...TYPES];
       document.getElementById("walkTrack").innerHTML = doubled.map((t) => `
         <div class="walk-rect-card">
-          ${getCharacterSVG(t.id).replace('width="80" height="80"', 'width="58" height="58"')}
-          <div>
+          ${getCharacterSVG(t.id).replace('width="80" height="80"', 'width="56" height="56"')}
+          <div class="walk-rect-body">
             <div class="walk-rect-title">${t.name}</div>
             <div class="walk-rect-desc">${balanceTextOrphan(t.short)}</div>
           </div>
@@ -1209,9 +1384,9 @@
       selA.innerHTML = opts;
       selB.innerHTML = opts;
       selA.value = "sun_shine";
-      selB.value = "mist_dew";
+      selB.value = "sun_storm";
       renderCompatibilityDetail();
-      render3x3Matrix();
+      render3x3FlowCombos();
     }
 
     function renderCompatibilityDetail() {
@@ -1226,7 +1401,7 @@
         : `${a.name}와 ${b.name}, 서로 다른 기류가 채워 주는 다정한 균형`;
 
       const story = sameGroup
-        ? balanceTextOrphan(`${a.name}(${a.short})과 ${b.name}(${b.short})이 만나면 감정이 움직이는 속도와 온도를 굳이 길게 설명하지 않아도 먼저 알아차리는 순간이 많습니다. 닮은 기류 덕분에 마음이 통할 때의 기쁨이 크지만, 같은 방향으로만 치우칠 때의 여백도 함께 챙겨 주면 훨씬 오래 따뜻하게 이어집니다.`)
+        ? balanceTextOrphan(`${a.name}(${a.short})과 ${b.name}(${b.short})이 만나면 감정이 움직이는 속도와 온도를 굳이 길게 설명하지 않아도 먼저 알아차리는 순간이 많습니다. 닮은 기류 덕분에 마음이 통할 때의 기쁨이 크지만, 같은 방향으로만 치우칠 때의 여백도 함께 챙겨 주면 훨씬 오래 따듯하게 이어집니다.`)
         : balanceTextOrphan(`${a.name}(${a.short})의 기류가 ${b.name}(${b.short})의 호흡과 만나면 각자가 혼자일 때 놓치기 쉬운 감정의 온도를 서로 보완해 줍니다. 표현의 방식과 속도가 조금 다를 수 있지만, 그 다름을 서두르지 않고 다정한 대화로 풀어 갈 때 두 사람만의 사랑스러운 리듬이 만들어집니다.`);
 
       document.getElementById("compatDetailCard").innerHTML = `
@@ -1246,18 +1421,21 @@
       `;
     }
 
-    function render3x3Matrix() {
+    function render3x3FlowCombos() {
       const cells = [
-        { title: "열정기류 × 열정기류", res: true, desc: "따뜻한 온기와 진심이 겹쳐 설렘이 빠르게 피어오르며, 서로의 마음을 숨김없이 나누는 활기찬 호흡을 보여 줍니다." },
+        { title: "열정기류 × 열정기류", res: true, desc: "따듯한 온기와 진심이 겹쳐 설렘이 빠르게 피어오르며, 서로의 마음을 숨김없이 나누는 활기찬 호흡을 보여 줍니다." },
         { title: "열정기류 × 자유기류", res: false, desc: "다가가는 다정함과 숨통이 트이는 여유가 만나 긴장 없이 자연스럽게 가까워지는 균형을 만듭니다." },
         { title: "열정기류 × 안개기류", res: false, desc: "밝게 손을 내미는 온도와 조용히 깊이를 더하는 마음이 어우러져 시간이 갈수록 단단한 신뢰를 쌓습니다." },
+        { title: "자유기류 × 열정기류", res: false, desc: "가벼운 숨결이 열정의 속도를 부드럽게 받쳐 주어 서로가 지치지 않고 즐겁게 이어지는 흐름입니다." },
         { title: "자유기류 × 자유기류", res: true, desc: "구속 없는 편안함과 유쾌한 대화가 닮아 친구처럼 연인처럼 가볍고 산뜻하게 어울리는 흐름입니다." },
         { title: "자유기류 × 안개기류", res: false, desc: "부드러운 바람결과 차분한 물결이 만나 서로의 속도를 재촉하지 않고 각자의 기류를 존중하게 됩니다." },
+        { title: "안개기류 × 열정기류", res: false, desc: "깊은 속마음이 따듯한 표현을 만나면서 서로의 온도를 차분하고 단단하게 키워 가는 조합입니다." },
+        { title: "안개기류 × 자유기류", res: false, desc: "조용한 여백과 편안한 대화가 어우러져 각자의 시간을 소중히 지키면서도 다정히 가까워집니다." },
         { title: "안개기류 × 안개기류", res: true, desc: "말보다 온도로 마음을 읽는 신중함이 닮아 조용하지만 깊은 정서적 유대가 천천히 차오르는 조합입니다." }
       ];
 
-      document.getElementById("matrix3x3").innerHTML = cells.map((c) => `
-        <article class="matrix-cell ${c.res ? "same-resonance" : ""}">
+      document.getElementById("flowComboGrid").innerHTML = cells.map((c) => `
+        <article class="combo-cell ${c.res ? "same-resonance" : ""}">
           <h4 style="margin:0 0 8px; font-size:16.5px; font-weight:800;">${c.title}</h4>
           <p style="margin:0; font-size:14px; color:var(--ink-soft); text-align:center;">${balanceTextOrphan(c.desc)}</p>
         </article>
@@ -1273,7 +1451,6 @@
       `).join("");
     }
 
-    /* 테스트 시작: 듀오링고 스타일 뷰 전환 & 선택지 클릭 시 즉시 넘어가지 않고 다음 버튼으로 진행 */
     function startQuiz() {
       switchTab("home");
       quizIndex = 0;
@@ -1295,20 +1472,19 @@
       const quizEl = document.getElementById("quizSection");
       const qObj = QUESTIONS[quizIndex];
       const currentPicked = selectedAnswers[quizIndex];
-      const pct = Math.round(((quizIndex + (currentPicked ? 0.5 : 0)) / QUESTIONS.length) * 100);
+      const pct = Math.round(((quizIndex + (currentPicked ? 1 : 0)) / QUESTIONS.length) * 100);
       const isLast = quizIndex === QUESTIONS.length - 1;
 
       quizEl.innerHTML = `
-        <div class="duo-progress-wrap">
+        <div class="progress-wrap">
           <button type="button" class="cta-secondary" style="padding: 6px 14px; font-size: 13px;" onclick="exitQuizToHome()">닫기</button>
-          <div class="duo-progress-track">
-            <div class="duo-progress-fill" style="width: ${pct}%;"></div>
+          <div class="progress-track">
+            <div class="progress-fill" style="width: ${pct}%;"></div>
           </div>
           <span style="font-size: 13px; font-weight: 800; color: var(--rose);">${quizIndex + 1} / ${QUESTIONS.length}</span>
         </div>
 
-        <span class="duo-badge-pill">DUO OBSERVATION · 기류 관측 단계</span>
-        <h3 style="margin: 0 0 22px; font-size: 22px; font-weight: 900;">${balanceTextOrphan(qObj.q)}</h3>
+        <h3 style="margin: 0 0 22px; font-size: 22px; font-weight: 900;">Q${quizIndex + 1}. ${balanceTextOrphan(qObj.q)}</h3>
 
         <div>
           ${qObj.a.map((opt, idx) => `
@@ -1318,10 +1494,10 @@
           `).join("")}
         </div>
 
-        <div class="duo-footer-bar">
-          <button type="button" class="cta-secondary" ${quizIndex === 0 ? "disabled style='opacity:0.4;'" : ""} onclick="prevQuestion()">이전 문항</button>
+        <div class="quiz-footer-bar">
+          <button type="button" class="cta-secondary" ${quizIndex === 0 ? "disabled style='opacity:0.4;'" : ""} onclick="prevQuestion()">이전</button>
           <button type="button" class="cta-primary" ${!currentPicked ? "disabled style='opacity:0.45; cursor:not-allowed;'" : ""} onclick="nextQuestion()">
-            ${isLast ? "관측 결과 보기" : "다음 문항"}
+            ${isLast ? "결과 보기" : "다음"}
           </button>
         </div>
       `;
@@ -1356,6 +1532,7 @@
       const topGroup = Object.entries(scores).sort((a, b) => b[1] - a[1])[0][0];
       const candidates = TYPES.filter((t) => t.group === topGroup);
       const matched = candidates[(scores.SUN + scores.WIND + scores.MIST) % candidates.length] || TYPES[1];
+      lastMatchedType = matched;
 
       const bestMatch = TYPES.find((t) => t.group !== topGroup && t.id !== matched.id) || TYPES[4];
       const cautionMatch = TYPES.find((t) => t.id !== matched.id && t.id !== bestMatch.id) || TYPES[8];
@@ -1378,7 +1555,7 @@
       );
 
       const innerReport = balanceTextOrphan(
-        `하지만 겉으로 보이는 잔잔함 안쪽에는 누구보다 섬세하게 흔들리고 깊게 애정하는 속마음이 자리하고 있습니다. 한 번 마음이 닿은 사람에게는 말로 다 하지 못한 생각과 기대까지 조용히 품게 되며, 때로는 '어, 이거 내 마음인데?' 싶을 만큼 여린 구석과 단단한 진심이 공존합니다. 내 안의 이 섬세한 기류를 스스로 알아차리고 다독여 줄 때, 연애의 감정선도 훨씬 자유롭고 따뜻하게 흘러갑니다.`
+        `하지만 겉으로 보이는 잔잔함 안쪽에는 누구보다 섬세하게 흔들리고 깊게 애정하는 속마음이 자리하고 있습니다. 한 번 마음이 닿은 사람에게는 말로 다 하지 못한 생각과 기대까지 조용히 품게 되며, 때로는 '어, 이거 내 마음인데?' 싶을 만큼 여린 구석과 단단한 진심이 공존합니다. 내 안의 이 섬세한 기류를 스스로 알아차리고 다독여 줄 때, 연애의 감정선도 훨씬 자유롭고 따듯하게 흘러갑니다.`
       );
 
       const twelveGuideHtml = TYPES.map((other) => {
@@ -1407,6 +1584,15 @@
             <button type="button" class="cta-secondary" onclick="startQuiz()">다시 관측하기</button>
             <button type="button" class="cta-secondary" onclick="exitQuizToHome()">메인 화면 보기</button>
           </div>
+        </div>
+
+        <div class="share-bar-box">
+          <div style="font-weight: 900; font-size: 16px; margin-bottom: 12px;">내 결과 공유하기</div>
+          <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+            <button type="button" class="cta-primary" onclick="shareMyResult()">내 결과 공유</button>
+            <button type="button" class="cta-secondary" onclick="copyShareLink()">링크 보내기 · 링크 복사</button>
+          </div>
+          <div id="shareStatusMsg" class="share-status-msg"></div>
         </div>
 
         <div class="result-4grid">
@@ -1457,6 +1643,77 @@
         <div class="twelve-match-list">${twelveGuideHtml}</div>
       `;
       window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function getSharePayloadText() {
+      const shareUrl = window.location.href;
+      const msg = `기상관측소 · 나의 연애 기류 결과: ${lastMatchedType.name} (${lastMatchedType.nick}) — ${lastMatchedType.short}`;
+      return { msg, shareUrl };
+    }
+
+    async function shareMyResult() {
+      const { msg, shareUrl } = getSharePayloadText();
+      const statusEl = document.getElementById("shareStatusMsg");
+      if (navigator.share) {
+        try {
+          await navigator.share({ title: "기상관측소 · 나의 연애 기류", text: msg, url: shareUrl });
+          if (statusEl) statusEl.textContent = "결과 공유 창을 열었습니다.";
+          return;
+        } catch (_) {}
+      }
+      copyShareLink();
+    }
+
+    async function copyShareLink() {
+      const { msg, shareUrl } = getSharePayloadText();
+      const statusEl = document.getElementById("shareStatusMsg");
+      const fullText = `${msg}\n${shareUrl}`;
+      try {
+        await navigator.clipboard.writeText(fullText);
+      } catch (_) {
+        const ta = document.createElement("textarea");
+        ta.value = fullText;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+      }
+      if (statusEl) statusEl.textContent = "결과와 링크가 복사되었습니다. 보내고 싶은 곳에 붙여넣어 보세요!";
+    }
+
+    function openPolicyModal(kind) {
+      const modal = document.getElementById("policyModal");
+      const titleEl = document.getElementById("policyModalTitle");
+      const bodyEl = document.getElementById("policyModalBody");
+
+      if (kind === "terms") {
+        titleEl.textContent = "이용약관";
+        bodyEl.innerHTML = `
+          <p>${balanceTextOrphan("기상관측소 · 나의 연애 기류는 연애 성향과 관계 소통 방식을 날씨와 기류 캐릭터로 살펴보는 웹 콘텐츠입니다.")}</p>
+          <p>${balanceTextOrphan("제공되는 캐릭터와 해설 문구 등 콘텐츠의 저작권은 운영자에게 있으며, 무단 복제나 상업적 재배포를 삼가 주시기 바랍니다.")}</p>
+        `;
+      } else if (kind === "privacy") {
+        titleEl.textContent = "개인정보 처리방침";
+        bodyEl.innerHTML = `
+          <p>${balanceTextOrphan("본 서비스는 별도의 회원가입을 요구하지 않으며, 테스트 응답과 결과는 이용자의 브라우저 내에서만 처리됩니다.")}</p>
+          <p>${balanceTextOrphan("문의 메일(beaverjh@gmail.com)로 직접 연락 주시는 경우 문의 응대 목적으로만 확인합니다.")}</p>
+        `;
+      } else {
+        titleEl.textContent = "쿠키 정책";
+        bodyEl.innerHTML = `
+          <p>${balanceTextOrphan("서비스 화면 쾌적성과 이용 통계, 광고 제공 환경 구성을 위해 브라우저 쿠키 또는 유사 저장 기술이 사용될 수 있습니다.")}</p>
+          <p>${balanceTextOrphan("이용자는 언제든 브라우저 설정을 통해 쿠키 저장을 관리하거나 삭제할 수 있습니다.")}</p>
+        `;
+      }
+      modal.classList.add("open");
+    }
+
+    function closePolicyModal() {
+      document.getElementById("policyModal").classList.remove("open");
+    }
+
+    function closePolicyModalOnBackdrop(e) {
+      if (e.target.id === "policyModal") closePolicyModal();
     }
 
     renderHomeSections();
